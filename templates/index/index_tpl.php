@@ -343,9 +343,9 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li�
                     $ctaLabel = !empty($opt['cta_text']) ? $opt['cta_text'] : ('Tư vấn ' . $bs['ten' . $lang]);
                 ?>
                 <article class="svc-bento-card <?= $sizeClass ?>">
-                    <div class="svc-bento-visual" aria-hidden="true">
+                    <div class="svc-bento-visual<?= !empty($bs['photo']) ? ' has-photo' : '' ?>" aria-hidden="true">
                         <?php if (!empty($bs['photo'])) { ?>
-                        <img src="<?= UPLOAD_NEWS_L . $bs['photo'] ?>" alt="<?= htmlspecialchars($bs['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" style="max-width:100%;max-height:92px;object-fit:contain;border-radius:10px;display:block;" />
+                        <img src="<?= UPLOAD_NEWS_L . $bs['photo'] ?>" alt="<?= htmlspecialchars($bs['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" />
                         <?php } else { ?>
                         <div class="bento-icon-stage">
                             <?php if ($iconKey === 'branding') { ?>
