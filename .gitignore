@@ -1,0 +1,16 @@
+# Cache & Logs
+caches/*
+!caches/.gitkeep
+logs/*
+!logs/.gitkeep
+*.log
+
+# Backup & OS files
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
