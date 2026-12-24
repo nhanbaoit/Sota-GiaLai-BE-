@@ -717,8 +717,9 @@
 }
 .pagination-home .pagination {
   display: flex;
+  align-items: center;
   list-style: none;
-  gap: 6px;
+  gap: 8px;
   padding: 0;
   margin: 0;
 }
@@ -726,20 +727,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 38px;
+  width: 38px;
   height: 38px;
-  padding: 0 12px;
+  padding: 0;
   border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background: #fff;
-  color: #374151;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #4b5563;
   text-decoration: none;
+  font-size: 14px;
   font-weight: 600;
   transition: all 0.2s ease;
+}
+.pagination-home .page-nav .page-link {
+  border-color: #e5e7eb;
+  background: #ffffff;
 }
 .pagination-home .page-link:hover {
   border-color: #d4a843;
   color: #b4852a;
+  background: #fdfaf2;
 }
 .pagination-home .page-item.active .page-link {
   background: #14120c;

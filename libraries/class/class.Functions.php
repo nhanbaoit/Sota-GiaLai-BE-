@@ -512,10 +512,8 @@
 			$url = ($urlpos) ? $url."&" : $url."?";
 			$total = $totalq;
 			$adjacents = "2";
-			$firstlabel = "First";
-			$prevlabel = "Prev";
-			$nextlabel = "Next";
-			$lastlabel = "Last";
+			$prevlabel = "&larr;";
+			$nextlabel = "&rarr;";
 			$page = ($page == 0 ? 1 : $page);
 			$start = ($page - 1) * $per_page;
 			$prev = $page - 1;
@@ -527,12 +525,10 @@
 			if($lastpage > 1)
 			{
 				$pagination .= "<ul class='pagination justify-content-center mb-0'>";
-				$pagination .= "<li class='page-item'><a class='page-link'>Page {$page} / {$lastpage}</a></li>";
 
 				if($page > 1)
 				{
-					$pagination.= "<li class='page-item'><a class='page-link' href='{$this->getCurrentPageURL()}'>{$firstlabel}</a></li>";
-					$pagination.= "<li class='page-item'><a class='page-link' href='{$url}p={$prev}'>{$prevlabel}</a></li>";
+					$pagination.= "<li class='page-item page-nav'><a class='page-link' href='{$url}p={$prev}' aria-label='Trang trước'>{$prevlabel}</a></li>";
 				}
 
 				if($lastpage < 7 + ($adjacents * 2))
@@ -589,8 +585,7 @@
 
 				if($page < $counter - 1)
 				{
-					$pagination.= "<li class='page-item'><a class='page-link' href='{$url}p={$next}'>{$nextlabel}</a></li>";
-					$pagination.= "<li class='page-item'><a class='page-link' href='{$url}p=$lastpage'>{$lastlabel}</a></li>";
+					$pagination.= "<li class='page-item page-nav'><a class='page-link' href='{$url}p={$next}' aria-label='Trang sau'>{$nextlabel}</a></li>";
 				}
 
 				$pagination.= "</ul>";
