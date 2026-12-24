@@ -804,8 +804,8 @@
 /* Contact page (Gold-Cream Redesign) */
 .wrap-contact {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 36px;
   background: #ffffff;
   border: 1px solid #efeae0;
   border-radius: 22px;
@@ -816,6 +816,18 @@
 .article-contact {
   display: flex;
   flex-direction: column;
+}
+.contact-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #92681b;
+  background: #fdf6e4;
+  border: 1px solid rgba(212, 168, 67, 0.4);
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 14px;
 }
 .contact-panel-title {
   font-size: 24px;
@@ -828,14 +840,14 @@
   font-size: 14.5px;
   color: #6b7280;
   line-height: 1.65;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
 }
 .contact-cms-content {
   background: #fdfaf2;
   border: 1px solid #efe6ce;
   border-radius: 14px;
-  padding: 16px 18px;
-  margin-bottom: 20px;
+  padding: 15px 18px;
+  margin-bottom: 22px;
   font-size: 14px;
   color: #374151;
   line-height: 1.7;
@@ -846,8 +858,46 @@
 .contact-info-list {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
   gap: 14px;
-  margin-top: auto;
+}
+.contact-info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fdf6e4;
+  border: 1px solid rgba(212, 168, 67, 0.35);
+  color: #b4852a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.contact-info-text strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #14120c;
+}
+.contact-info-text a,
+.contact-info-text span {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  text-decoration: none;
+  word-break: break-word;
+}
+.contact-info-text a:hover {
+  color: #b4852a;
 }
 .contact-form-grid {
   display: grid;
