@@ -76,7 +76,7 @@
 
         <div class="editorial-grid">
             <?php foreach ($news as $v) {
-                $cardBadge = ($isServiceType && !empty($v['id_list']) && isset($dvCatMap[(int)$v['id_list']])) ? $dvCatMap[(int)$v['id_list']] : $badgeLabel;
+                $cardBadge = ($isServiceType && !empty($v['id_list']) && isset($dvCatMap[(int)$v['id_list']])) ? $dvCatMap[(int)$v['id_list']] : '';
             ?>
                 <article class="editorial-card">
                     <a class="editorial-card-thumb" href="<?= $v[$sluglang] ?>" title="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
@@ -85,7 +85,9 @@
                              alt="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
                     </a>
                         <div class="editorial-card-body">
+                            <?php if ($cardBadge !== '') { ?>
                             <span class="editorial-pill is-light"><i class="dot"></i><?= htmlspecialchars($cardBadge, ENT_QUOTES, 'UTF-8', false) ?></span>
+                            <?php } ?>
                             <h3 class="editorial-card-title">
                                 <a href="<?= $v[$sluglang] ?>" title="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>"><?= $v['ten' . $lang] ?></a>
                             </h3>

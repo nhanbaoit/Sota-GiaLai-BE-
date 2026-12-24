@@ -453,6 +453,9 @@
   line-height: 1.42;
   margin: 12px 0 8px;
 }
+.editorial-card-title:first-child {
+  margin-top: 2px;
+}
 .editorial-card-title a {
   color: #111827;
   text-decoration: none;
