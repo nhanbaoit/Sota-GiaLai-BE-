@@ -1,83 +1,45 @@
-<!-- 1. Hero Banner Tuyển dụng -->
+<!-- 1. Hero Banner Tuyển dụng (Light Gold-Cream Editorial) -->
 <section class="career-hero">
     <div class="career-hero-inner">
         <span class="career-eyebrow">TUYỂN DỤNG SOTA GIA LAI</span>
-        <h1 class="career-hero-title">GIA NHẬP SOTA &mdash; <span>CÙNG KIẾN TẠO TƯƠNG LAI SỐ</span></h1>
+        <h1 class="career-hero-title">Gia nhập SOTA &mdash; <span>Cùng kiến tạo tương lai số</span></h1>
         <p class="career-hero-desc">
             SOTA là nơi những bạn trẻ sáng tạo, nhiệt huyết tìm thấy môi trường để bứt phá. Chúng tôi không chỉ tuyển nhân sự &mdash; chúng tôi tìm đồng đội cùng xây dựng giải pháp số cho doanh nghiệp Việt.
         </p>
 
-        <div class="career-stats">
-            <div class="career-stat-item">
-                <strong>10+</strong>
-                <span>Năm hoạt động</span>
-            </div>
-            <div class="career-stat-item">
-                <strong>11.000+</strong>
-                <span>Khách hàng tin dùng</span>
-            </div>
-            <div class="career-stat-item">
-                <strong>50+</strong>
-                <span>Nhân sự tài năng</span>
-            </div>
-            <div class="career-stat-item">
-                <strong>26T</strong>
-                <span>Độ tuổi trung bình</span>
-            </div>
-        </div>
-
         <div class="career-hero-actions">
-            <a href="#apply-form" class="career-btn-gold">Ứng tuyển ngay</a>
-            <a href="#jobs-list" class="career-btn-outline">Xem vị trí tuyển dụng</a>
+            <a href="#jobs-list" class="career-btn-gold">Xem vị trí đang tuyển</a>
+            <a href="#apply-form" class="career-btn-outline">Gửi CV ứng tuyển</a>
+        </div>
+    </div>
+
+    <div class="career-stats">
+        <div class="career-stat-item">
+            <strong>10+</strong>
+            <span>Năm hoạt động</span>
+        </div>
+        <div class="career-stat-item">
+            <strong>11.000+</strong>
+            <span>Khách hàng tin dùng</span>
+        </div>
+        <div class="career-stat-item">
+            <strong>50+</strong>
+            <span>Nhân sự tài năng</span>
+        </div>
+        <div class="career-stat-item">
+            <strong>26T</strong>
+            <span>Độ tuổi trung bình</span>
         </div>
     </div>
 </section>
 
-<!-- 2. Đội ngũ SOTA -->
-<section class="career-section">
-    <div class="career-section-head">
-        <h2>Đội ngũ SOTA</h2>
-        <p>Trẻ, năng động, không ngừng học hỏi &mdash; đây là những người bạn sẽ đồng hành cùng mỗi ngày.</p>
-    </div>
-    <div class="career-teams-grid">
-        <div class="career-team-card">
-            <div class="career-team-icon"><i class="fas fa-chess-king"></i></div>
-            <h3>Ban điều hành</h3>
-            <span>Leadership Team</span>
-            <p>Định hướng chiến lược và xây dựng tầm nhìn dài hạn cho SOTA.</p>
-        </div>
-        <div class="career-team-card">
-            <div class="career-team-icon"><i class="fas fa-handshake"></i></div>
-            <h3>Team kinh doanh</h3>
-            <span>Sales Team</span>
-            <p>Tư vấn giải pháp website, marketing &amp; đồng hành tăng trưởng cùng khách hàng.</p>
-        </div>
-        <div class="career-team-card">
-            <div class="career-team-icon"><i class="fas fa-pen-nib"></i></div>
-            <h3>Team thiết kế</h3>
-            <span>Design Team</span>
-            <p>Sáng tạo giao diện UI/UX hiện đại, bộ nhận diện thương hiệu ấn tượng.</p>
-        </div>
-        <div class="career-team-card">
-            <div class="career-team-icon"><i class="fas fa-code"></i></div>
-            <h3>Team kỹ thuật</h3>
-            <span>Tech Team</span>
-            <p>Phát triển hệ thống web, tối ưu tốc độ, bảo mật và vận hành ổn định 24/7.</p>
-        </div>
-        <div class="career-team-card">
-            <div class="career-team-icon"><i class="fas fa-bullhorn"></i></div>
-            <h3>Team marketing</h3>
-            <span>Marketing Team</span>
-            <p>Triển khai chiến dịch SEO, Ads, Content đa kênh bứt phá doanh thu.</p>
-        </div>
-    </div>
-</section>
-
-<!-- 3. Các vị trí đang tuyển dụng -->
+<!-- 2. Các vị trí đang tuyển dụng (Đưa lên trước để ứng viên thấy ngay cơ hội) -->
 <section class="career-section" id="jobs-list">
     <div class="career-section-head">
-        <h2>Các vị trí đang tuyển dụng</h2>
-        <p>Chọn vị trí phù hợp với năng lực của bạn để xem mô tả chi tiết hoặc ứng tuyển nhanh trong 2 phút.</p>
+        <div>
+            <h2>Các vị trí đang tuyển dụng</h2>
+            <p>Chọn vị trí phù hợp để xem chi tiết hoặc ứng tuyển nhanh trong 2 phút.</p>
+        </div>
     </div>
 
     <?php if (!empty($job_lists)) { ?>
@@ -109,20 +71,19 @@
                         $jobName = $job['ten' . $lang];
                     ?>
                         <article class="career-job-card">
-                            <div class="career-job-top">
-                                <span class="career-job-icon"><i class="fas fa-briefcase"></i></span>
+                            <div class="career-job-main">
                                 <div class="career-job-tags">
                                     <span class="career-tag"><?= htmlspecialchars($hinhthuc, ENT_QUOTES, 'UTF-8', false) ?></span>
                                     <span class="career-tag is-gold"><?= htmlspecialchars($thunhap, ENT_QUOTES, 'UTF-8', false) ?></span>
                                 </div>
+                                <h4 class="career-job-title">
+                                    <a href="<?= $job[$sluglang] ?>" title="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a>
+                                </h4>
+                                <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
                             </div>
-                            <h4 class="career-job-title">
-                                <a href="<?= $job[$sluglang] ?>" title="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a>
-                            </h4>
-                            <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
                             <div class="career-job-actions">
-                                <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển ngay</button>
-                                <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Chi tiết &rarr;</a>
+                                <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Xem chi tiết &rarr;</a>
+                                <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển</button>
                             </div>
                         </article>
                     <?php } ?>
@@ -135,11 +96,13 @@
                 $jobName = $job['ten' . $lang];
             ?>
                 <article class="career-job-card">
-                    <h4 class="career-job-title"><a href="<?= $job[$sluglang] ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a></h4>
-                    <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
+                    <div class="career-job-main">
+                        <h4 class="career-job-title"><a href="<?= $job[$sluglang] ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a></h4>
+                        <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
+                    </div>
                     <div class="career-job-actions">
-                        <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển ngay</button>
-                        <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Chi tiết &rarr;</a>
+                        <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Xem chi tiết &rarr;</a>
+                        <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển</button>
                     </div>
                 </article>
             <?php } ?>
@@ -149,78 +112,90 @@
     <?php } ?>
 </section>
 
-<!-- 4. Quyền lợi khi làm việc tại SOTA -->
-<section class="career-section">
+<!-- 3. Quyền lợi & Đội ngũ (Gọn, thoáng, không nhồi khung) -->
+<section class="career-section career-perks-band">
     <div class="career-section-head">
-        <h2>Quyền lợi khi làm việc tại SOTA</h2>
-        <p>Môi trường minh bạch, ghi nhận xứng đáng và luôn tạo điều kiện để bạn phát triển sự nghiệp.</p>
+        <h2>Quyền lợi &amp; Môi trường tại SOTA</h2>
+        <p>Minh bạch trong đãi ngộ, chủ động trong công việc và luôn có mentor đồng hành.</p>
     </div>
     <div class="career-benefits-grid">
         <div class="career-benefit-card">
             <span class="career-benefit-num">01</span>
-            <h3>Thu nhập hấp dẫn</h3>
-            <p>Lương cứng + hoa hồng không giới hạn. Review định kỳ và thưởng hiệu suất theo quý/năm.</p>
+            <div>
+                <h3>Thu nhập hấp dẫn</h3>
+                <p>Lương cứng + hoa hồng không giới hạn. Review định kỳ và thưởng hiệu suất theo quý/năm.</p>
+            </div>
         </div>
         <div class="career-benefit-card">
             <span class="career-benefit-num">02</span>
-            <h3>Chế độ rõ ràng</h3>
-            <p>BHXH, BHYT đầy đủ, hợp đồng minh bạch, nghỉ phép năm và thưởng lễ Tết theo quy định.</p>
+            <div>
+                <h3>Chế độ rõ ràng</h3>
+                <p>BHXH, BHYT đầy đủ, hợp đồng minh bạch, nghỉ phép năm và thưởng lễ Tết theo quy định.</p>
+            </div>
         </div>
         <div class="career-benefit-card">
             <span class="career-benefit-num">03</span>
-            <h3>Team &amp; Party</h3>
-            <p>Teambuilding định kỳ, tiệc cuối năm, sinh nhật, các hoạt động gắn kết đội nhóm.</p>
+            <div>
+                <h3>Học hỏi &amp; Mentor 1-1</h3>
+                <p>Đào tạo nội bộ thực chiến từ senior, tiếp cận công nghệ và quy trình chuẩn agency.</p>
+            </div>
         </div>
         <div class="career-benefit-card">
             <span class="career-benefit-num">04</span>
-            <h3>Học hỏi không giới hạn</h3>
-            <p>Chương trình đào tạo nội bộ, chia sẻ kiến thức thực chiến, mentor 1-1 từ senior.</p>
+            <div>
+                <h3>Lộ trình thăng tiến</h3>
+                <p>Cơ hội lên Team Lead, Quản lý trong 6&ndash;12 tháng dựa trên năng lực và kết quả thực tế.</p>
+            </div>
         </div>
         <div class="career-benefit-card">
             <span class="career-benefit-num">05</span>
-            <h3>Lộ trình thăng tiến</h3>
-            <p>Cơ hội lên Team Lead, Quản lý trong 6&ndash;12 tháng nếu đạt kết quả tốt và chủ động.</p>
+            <div>
+                <h3>Team &amp; Culture</h3>
+                <p>Teambuilding định kỳ, sinh nhật, tiệc cuối năm và văn hóa hỗ trợ lẫn nhau mỗi ngày.</p>
+            </div>
+        </div>
+        <div class="career-benefit-card">
+            <span class="career-benefit-num">06</span>
+            <div>
+                <h3>5 Khối chuyên môn</h3>
+                <p>Ban điều hành, Kinh doanh, Thiết kế UI/UX, Kỹ thuật Web/App và Digital Marketing.</p>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- 5. Văn hóa SOTA -->
+<!-- 4. Văn hóa SOTA -->
 <section class="career-culture-band">
-    <div class="career-section-head is-dark">
+    <div class="career-section-head">
         <h2>Văn hóa SOTA</h2>
-        <p>3 giá trị cốt lõi định hình cách chúng tôi làm việc và phát triển mỗi ngày.</p>
+        <p>3 giá trị cốt lõi định hình cách chúng tôi làm việc mỗi ngày.</p>
     </div>
     <div class="career-culture-grid">
         <div class="career-culture-card">
-            <span>TINH THẦN</span>
+            <span>01 &bull; TINH THẦN</span>
             <h3>Kết quả là thước đo duy nhất</h3>
             <p>Mọi nỗ lực đều hướng đến giá trị thực tế cho khách hàng và doanh nghiệp.</p>
         </div>
         <div class="career-culture-card">
-            <span>TẬN TÂM</span>
+            <span>02 &bull; TẬN TÂM</span>
             <h3>Đồng hành trong từng bước</h3>
             <p>Tận tâm với công việc, trách nhiệm với đồng đội và khách hàng trong mọi dự án.</p>
         </div>
         <div class="career-culture-card">
-            <span>TỐC ĐỘ</span>
+            <span>03 &bull; TỐC ĐỘ</span>
             <h3>Luôn sẵn sàng, mọi lúc</h3>
             <p>Tinh thần linh hoạt, công cụ hiện đại, hỗ trợ 24/7 để bạn làm việc hiệu quả nhất.</p>
         </div>
     </div>
 </section>
 
-<!-- 6. Đăng ký ứng tuyển -->
+<!-- 5. Đăng ký ứng tuyển -->
 <section class="career-section" id="apply-form">
-    <div class="career-section-head">
-        <h2>Đăng ký ứng tuyển</h2>
-        <p>Điền form ứng tuyển bên dưới hoặc liên hệ trực tiếp bộ phận nhân sự &mdash; chúng tôi sẽ phản hồi trong vòng 24 giờ.</p>
-    </div>
-
     <div class="career-apply-wrap">
         <div class="career-apply-info">
-            <div class="career-apply-badge"><i class="fas fa-bolt"></i> Phản hồi nhanh trong 24h</div>
-            <h3>Ứng tuyển trực tiếp tại SOTA Gia Lai</h3>
-            <p>Chuẩn bị sẵn CV (PDF/DOCX) hoặc để lại thông tin cơ bản, đội ngũ nhân sự sẽ liên hệ trao đổi lịch phỏng vấn sớm nhất.</p>
+            <div class="career-apply-badge">Phản hồi nhanh trong 24h</div>
+            <h2>Đăng ký ứng tuyển</h2>
+            <p>Điền thông tin và đính kèm CV bên cạnh &mdash; bộ phận nhân sự SOTA Gia Lai sẽ liên hệ hẹn lịch trao đổi sớm nhất.</p>
 
             <ul class="career-contact-list">
                 <li>
@@ -291,8 +266,12 @@
             </div>
 
             <div class="career-field">
-                <label for="ut-cv">Hồ sơ ứng tuyển (PDF / Word / Ảnh, tối đa 5MB)</label>
-                <input id="ut-cv" name="cv_file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="career-file-input">
+                <label for="ut-cv">Hồ sơ ứng tuyển / CV (PDF, Word, Ảnh &bull; tối đa 5MB)</label>
+                <label for="ut-cv" class="career-dropzone" id="career-dropzone-label">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span id="career-file-text">Nhấn để chọn file CV từ máy tính</span>
+                </label>
+                <input id="ut-cv" name="cv_file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="career-file-hidden">
             </div>
 
             <div id="career-form-feedback" class="career-form-feedback" aria-live="polite"></div>
@@ -313,32 +292,35 @@
             filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
             btn.classList.add('is-active');
             jobGroups.forEach(function (g) {
-                if (target === 'all' || g.getAttribute('data-job-group') === target) {
-                    g.style.display = '';
-                } else {
-                    g.style.display = 'none';
-                }
+                g.style.display = (target === 'all' || g.getAttribute('data-job-group') === target) ? '' : 'none';
             });
         });
     });
 
-    // 2. Click "Ứng tuyển ngay" -> pre-select position & scroll to form
+    // 2. Click "Ứng tuyển" -> pre-select position & scroll to form
     var selectEl = document.getElementById('ut-vitri');
     var formEl = document.getElementById('career-apply-form');
     document.querySelectorAll('[data-apply-job]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var jobName = btn.getAttribute('data-apply-job');
-            if (selectEl && jobName) {
-                selectEl.value = jobName;
-            }
+            if (selectEl && jobName) selectEl.value = jobName;
             var targetEl = document.getElementById('apply-form');
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     });
 
-    // 3. Submit application via AJAX
+    // 3. File input display name
+    var fileInput = document.getElementById('ut-cv');
+    var fileText = document.getElementById('career-file-text');
+    if (fileInput && fileText) {
+        fileInput.addEventListener('change', function () {
+            fileText.textContent = (fileInput.files && fileInput.files.length > 0)
+                ? ('Đã chọn: ' + fileInput.files[0].name)
+                : 'Nhấn để chọn file CV từ máy tính';
+        });
+    }
+
+    // 4. Submit application via AJAX
     if (formEl) {
         formEl.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -361,6 +343,7 @@
                 feedback.className = 'career-form-feedback ' + (res.ok ? 'is-success' : 'is-error');
                 if (res.ok) {
                     formEl.reset();
+                    if (fileText) fileText.textContent = 'Nhấn để chọn file CV từ máy tính';
                 }
             })
             .catch(function () {
