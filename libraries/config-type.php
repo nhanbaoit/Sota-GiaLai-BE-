@@ -1,12 +1,15 @@
 <?php
     /* Config type - Group */
     $config['group'] = array(
-        "Trang chủ & Thương hiệu" => array(
-            "static" => array("hero-home", "cta-strip", "gioi-thieu", "footer", "lienhe"),
-            "news" => array("dich-vu-mo-rong", "quy-trinh", "thanh-tuu", "thong-so-hosting")
+        "Nội dung Trang chủ" => array(
+            "static" => array("hero-home", "cta-strip"),
+            "news" => array("dich-vu-mo-rong", "quy-trinh", "thanh-tuu")
         ),
         "Tên miền & Hosting" => array(
-            "news" => array("bang-gia-ten-mien", "goi-hosting")
+            "news" => array("bang-gia-ten-mien", "goi-hosting", "thong-so-hosting")
+        ),
+        "Trang tĩnh & Chân trang" => array(
+            "static" => array("gioi-thieu", "lienhe", "footer")
         ),
         "Quản lý Dự án" => array(
             "news" => array("du-an")
