@@ -1,7 +1,12 @@
-<div class="title"><?= $title_crumb ?></div>
-<div class="main_news"><span><?= $row_detail['ten' . $lang] ?></span></div>
-<?php /*<div class="time-main"><i class="fas fa-calendar-week"></i><span><?=ngaydang?>:
-<?=date("d/m/Y h:i A",$row_detail['ngaytao'])?></span></div>*/ ?>
+<header class="article-header">
+    <h1 class="article-title"><?= $row_detail['ten' . $lang] ?></h1>
+    <div class="article-meta">
+        <span><i class="far fa-calendar-alt"></i> <?= date('d/m/Y', $row_detail['ngaytao']) ?></span>
+        <?php if (!empty($row_detail['luotxem'])) { ?>
+        <span><i class="far fa-eye"></i> Lượt xem: <?= number_format($row_detail['luotxem']) ?></span>
+        <?php } ?>
+    </div>
+</header>
 <?php if (isset($row_detail['noidung' . $lang]) && $row_detail['noidung' . $lang] != '') { ?>
 <div class="meta-toc">
     <div class="box-readmore">
