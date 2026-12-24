@@ -314,9 +314,10 @@ if ($id != '') {
 
 	$seo->setSeo('h1', $title_crumb);
 	if (!empty($seopage['title' . $seolang])) $seo->setSeo('title', $seopage['title' . $seolang]);
-	else $seo->setSeo('title', $title_crumb);
+	else $seo->setSeo('title', $title_crumb . ' — Giải pháp Website & Digital | SOTA Gia Lai');
 	if (!empty($seopage['keywords' . $seolang])) $seo->setSeo('keywords', $seopage['keywords' . $seolang]);
 	if (!empty($seopage['description' . $seolang])) $seo->setSeo('description', $seopage['description' . $seolang]);
+	else $seo->setSeo('description', 'Tổng hợp ' . mb_strtolower($title_crumb, 'UTF-8') . ' từ SOTA Gia Lai: thiết kế website chuẩn SEO, hosting NVMe, tên miền chính chủ và giải pháp marketing doanh nghiệp.');
 	$seo->setSeo('url', $func->getPageURL());
 	$img_json_bar = (isset($seopage['options']) && $seopage['options'] != '') ? json_decode($seopage['options'], true) : null;
 	if (!empty($seopage['photo'])) {
