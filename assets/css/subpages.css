@@ -313,9 +313,9 @@
   width: fit-content;
 }
 .editorial-pill.is-light {
-  background: #fdf6e4;
-  border: 1px solid rgba(212, 168, 67, 0.35);
-  color: #92681b;
+  background: #14120c;
+  border: 1px solid rgba(212, 168, 67, 0.45);
+  color: #f3d078;
 }
 .editorial-pill .dot {
   width: 7px;
