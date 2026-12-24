@@ -588,7 +588,7 @@ if (!empty($seopage['photo'])) {
 	}
 }
 
-$lienhe = $d->rawQueryOne("select noidung$lang from #_static where type = ? limit 0,1", array('lienhe'));
+$lienhe = $d->rawQueryOne("select noidung$lang from #_static where type = ? and hienthi > 0 limit 0,1", array('lienhe'));
 
 /* breadCrumbs */
 if (isset($title_crumb) && $title_crumb != '') $breadcr->setBreadCrumbs($com, $title_crumb);

@@ -13,9 +13,13 @@
             <h2 class="contact-panel-title">Kết nối với SOTA Gia Lai</h2>
             <p class="contact-panel-lead">Để lại thông tin hoặc ghé trực tiếp văn phòng — đội ngũ tư vấn &amp; kỹ thuật của SOTA sẽ hỗ trợ bạn nhanh nhất.</p>
 
-            <?php if (!empty($lienhe['noidung' . $lang])) { ?>
+            <?php
+                $lienheHtml = !empty($lienhe['noidung' . $lang]) ? htmlspecialchars_decode($lienhe['noidung' . $lang]) : '';
+                $lienhePlain = trim(str_replace(array("\xc2\xa0", '&nbsp;'), ' ', strip_tags($lienheHtml)));
+                if ($lienhePlain !== '') {
+            ?>
                 <div class="contact-cms-content">
-                    <?= htmlspecialchars_decode($lienhe['noidung' . $lang]) ?>
+                    <?= $lienheHtml ?>
                 </div>
             <?php } ?>
 
