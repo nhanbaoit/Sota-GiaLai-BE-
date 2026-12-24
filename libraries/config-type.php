@@ -6,9 +6,9 @@
             "news" => array("dich-vu-mo-rong", "quy-trinh", "thanh-tuu")
         ),
         "Tên miền & Hosting" => array(
-            "news" => array("bang-gia-ten-mien", "goi-hosting", "thong-so-hosting")
+            "news" => array( "goi-hosting", "thong-so-hosting", "bang-gia-ten-mien")
         ),
-        "Trang tĩnh & Chân trang" => array(
+        "Trang tĩnh" => array(
             "static" => array("gioi-thieu", "lienhe", "footer")
         ),
         "Quản lý Dự án" => array(
@@ -23,7 +23,7 @@
             "photo_static" => array("logo", "favicon")
         ),
         "Khách hàng đăng ký" => array(
-            "newsletter" => array("tu-van", "newsletter")
+            "newsletter" => array("tu-van", "ung-tuyen", "newsletter")
         )
     );
 

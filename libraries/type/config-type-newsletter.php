@@ -17,6 +17,24 @@
     $config['newsletter'][$nametype]['showngaytao'] = true;
     $config['newsletter'][$nametype]['file_type'] = 'doc|docx|pdf|rar|zip';
 
+    /* Hồ sơ ứng tuyển */
+    $nametype = "ung-tuyen";
+    $config['newsletter'][$nametype]['title_main'] = "Hồ sơ ứng tuyển";
+    $config['newsletter'][$nametype]['file'] = true;
+    $config['newsletter'][$nametype]['email'] = true;
+    $config['newsletter'][$nametype]['guiemail'] = true;
+    $config['newsletter'][$nametype]['ten'] = true;
+    $config['newsletter'][$nametype]['dienthoai'] = true;
+    $config['newsletter'][$nametype]['diachi'] = false;
+    $config['newsletter'][$nametype]['chude'] = true;
+    $config['newsletter'][$nametype]['noidung'] = true;
+    $config['newsletter'][$nametype]['ghichu'] = true;
+    $config['newsletter'][$nametype]['tinhtrang'] = array("1" => "Mới nộp", "2" => "Hẹn phỏng vấn", "3" => "Đạt", "4" => "Không đạt");
+    $config['newsletter'][$nametype]['showten'] = true;
+    $config['newsletter'][$nametype]['showdienthoai'] = true;
+    $config['newsletter'][$nametype]['showngaytao'] = true;
+    $config['newsletter'][$nametype]['file_type'] = 'doc|docx|pdf|jpg|png|jpeg|DOC|DOCX|PDF|JPG|PNG|JPEG';
+
     /* Đăng ký nhận tin */
     $nametype = "newsletter";
     $config['newsletter'][$nametype]['title_main'] = "Đăng ký nhận tin";

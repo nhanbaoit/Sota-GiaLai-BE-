@@ -350,6 +350,41 @@
     $config['news']['hinh-thuc-thanh-toan']['check'] = array();
     $config['news']['hinh-thuc-thanh-toan']['mota'] = true;
 
+    /* Tuyển dụng */
+    $nametype = "tuyen-dung";
+    $config['news'][$nametype]['title_main'] = "Tuyển dụng";
+    $config['news'][$nametype]['dropdown'] = true;
+    $config['news'][$nametype]['list'] = true;
+    $config['news'][$nametype]['cat'] = false;
+    $config['news'][$nametype]['item'] = false;
+    $config['news'][$nametype]['sub'] = false;
+    $config['news'][$nametype]['tags'] = false;
+    $config['news'][$nametype]['view'] = true;
+    $config['news'][$nametype]['copy'] = true;
+    $config['news'][$nametype]['copy_image'] = false;
+    $config['news'][$nametype]['slug'] = true;
+    $config['news'][$nametype]['check'] = array('noibat' => 'Nổi bật');
+    $config['news'][$nametype]['images'] = true;
+    $config['news'][$nametype]['show_images'] = false;
+    $config['news'][$nametype]['gallery'] = array();
+    $config['news'][$nametype]['mota'] = true;
+    $config['news'][$nametype]['noidung'] = true;
+    $config['news'][$nametype]['noidung_cke'] = true;
+    $config['news'][$nametype]['seo'] = true;
+    $config['news'][$nametype]['width'] = 420;
+    $config['news'][$nametype]['height'] = 260;
+    $config['news'][$nametype]['thumb'] = '100x100x1';
+    $config['news'][$nametype]['img_type'] = '.jpg|.gif|.png|.jpeg|.webp|.JPG|.PNG|.JPEG|.WEBP';
+    $config['news'][$nametype]['title_main_list'] = "Nhóm vị trí";
+    $config['news'][$nametype]['images_list'] = false;
+    $config['news'][$nametype]['show_images_list'] = false;
+    $config['news'][$nametype]['slug_list'] = true;
+    $config['news'][$nametype]['check_list'] = array();
+    $config['news'][$nametype]['gallery_list'] = array();
+    $config['news'][$nametype]['mota_list'] = false;
+    $config['news'][$nametype]['noidung_list'] = false;
+    $config['news'][$nametype]['seo_list'] = false;
+
     /* Quản lý mục (Không cấp) */
     if(isset($config['news']))
     {

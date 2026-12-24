@@ -93,6 +93,7 @@ $requick = array(
 	array("tbl" => "news", "field" => "id", "source" => "news", "com" => "video", "type" => "video", 'menu' => false),
 	array("tbl" => "news_list", "field" => "idl", "source" => "news", "com" => "dich-vu", "type" => "dich-vu", 'menu' => true),
 	array("tbl" => "news", "field" => "id", "source" => "news", "com" => "dich-vu", "type" => "dich-vu", 'menu' => true),
+	array("tbl" => "news", "field" => "id", "source" => "news", "com" => "tuyen-dung", "type" => "tuyen-dung", 'menu' => true),
 	array("tbl" => "news", "field" => "id", "source" => "news", "com" => "du-an", "type" => "du-an", 'menu' => true),
 	array("tbl" => "news", "field" => "id", "source" => "news", "com" => "tin-tuc", "type" => "tin-tuc", 'menu' => true),
 
@@ -105,7 +106,7 @@ $requick = array(
 );
 
 /* Find data */
-if ($com != 'tim-kiem' && $com != 'account' && $com != 'sitemap') {
+if ($com != 'tim-kiem' && $com != 'account' && $com != 'sitemap' && $com != 'tuyen-dung') {
 	foreach ($requick as $k => $v) {
 		$url_tbl = (isset($v['tbl']) && $v['tbl'] != '') ? $v['tbl'] : '';
 		$url_tbltag = (isset($v['tbltag']) && $v['tbltag'] != '') ? $v['tbltag'] : '';
@@ -164,6 +165,14 @@ switch ($com) {
 		$seo->setSeo('type', isset($_GET['id']) ? "article" : "object");
 		$type = $com;
 		$title_crumb = "Dịch vụ";
+		break;
+
+	case 'tuyen-dung':
+		$source = isset($_GET['id']) ? "news" : "tuyendung";
+		$template = isset($_GET['id']) ? "news/news_detail" : "tuyendung/tuyendung";
+		$seo->setSeo('type', isset($_GET['id']) ? "article" : "object");
+		$type = "tuyen-dung";
+		$title_crumb = "Tuyển dụng";
 		break;
 
 	case 'video':
