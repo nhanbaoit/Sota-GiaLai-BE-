@@ -593,13 +593,21 @@ document.addEventListener("DOMContentLoaded", () => {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (!reducedMotion) {
-      const sampleDomains = [
+      let sampleDomains = [
         "Nhập tên miền của bạn...",
         "sotagialai.vn",
         "thuonghieu.com",
         "quynhon.com.vn",
         "doanhnghiep.io.vn",
       ];
+      if (domainInputEl.dataset.typewriter) {
+        try {
+          const parsed = JSON.parse(domainInputEl.dataset.typewriter);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            sampleDomains = parsed;
+          }
+        } catch (e) {}
+      }
       let wordIdx = 0;
       let charIdx = 0;
       let isDeleting = false;

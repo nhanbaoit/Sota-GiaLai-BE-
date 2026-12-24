@@ -3,6 +3,16 @@ $heroKicker = !empty($heroStatic['mota' . $lang]) ? $heroStatic['mota' . $lang] 
 $heroTitle = !empty($heroStatic['ten' . $lang]) ? htmlspecialchars_decode($heroStatic['ten' . $lang]) : 'Khởi tạo thương hiệu trực tuyến.<br />Đăng ký tên miền &amp; Website chuẩn SEO.';
 $heroBtn = !empty($heroStatic['noidung' . $lang]) ? $heroStatic['noidung' . $lang] : 'Kiểm tra ngay';
 
+$typewriterDomains = array('Nhập tên miền của bạn...', 'sotagialai.vn', 'thuonghieu.com', 'quynhon.com.vn', 'doanhnghiep.io.vn');
+if (!empty($heroStatic['options'])) {
+    $rawDomains = preg_split('/[\r\n,]+/', htmlspecialchars_decode($heroStatic['options']));
+    $parsedDomains = array_values(array_filter(array_map('trim', $rawDomains), function ($v) { return $v !== ''; }));
+    if (!empty($parsedDomains)) {
+        $typewriterDomains = $parsedDomains;
+    }
+}
+$typewriterJson = htmlspecialchars(json_encode($typewriterDomains, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8', false);
+
 $ctaText = !empty($ctaStatic['ten' . $lang]) ? htmlspecialchars_decode($ctaStatic['ten' . $lang]) : 'Bạn cần tư vấn giải pháp phù hợp? Liên hệ ngay đội ngũ<br />chuyên gia tên miền &amp; website SOTA Gia Lai.';
 $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Liên hệ ngay';
 ?>
@@ -15,7 +25,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li�
 
             <form class="spaceship-giant-form" id="domain-search-form">
                 <div class="spaceship-input-box">
-                    <input type="text" id="domain-input" class="spaceship-giant-input" placeholder="sotagialai.vn" autocomplete="off" spellcheck="false" />
+                    <input type="text" id="domain-input" class="spaceship-giant-input" placeholder="sotagialai.vn" data-typewriter='<?= $typewriterJson ?>' autocomplete="off" spellcheck="false" />
                     <span class="spaceship-input-tooltip" id="domain-tooltip" role="status" aria-live="polite">
                         Vui lòng nhập tên miền (vd: sotagialai.vn)
                     </span>

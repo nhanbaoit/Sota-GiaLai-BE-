@@ -7,6 +7,7 @@
     $config['static'][$nametype]['mota_cke'] = false;
     $config['static'][$nametype]['noidung'] = true;
     $config['static'][$nametype]['noidung_cke'] = false;
+    $config['static'][$nametype]['typewriter_domains'] = true;
 
     /* Khối CTA cuối trang */
     $nametype = "cta-strip";

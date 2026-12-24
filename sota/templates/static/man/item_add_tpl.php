@@ -112,6 +112,13 @@ if(isset($config['static'][$type]['gallery']) && count($config['static'][$type][
                                 <label for="hienthi-checkbox" class="custom-control-label"></label>
                             </div>
                         </div>
+                        <?php if(isset($config['static'][$type]['typewriter_domains']) && $config['static'][$type]['typewriter_domains'] == true) { ?>
+                            <div class="form-group">
+                                <label for="typewriter_domains">Danh sách tên miền chạy chữ Typewriter:</label>
+                                <textarea class="form-control" name="data[options]" id="typewriter_domains" rows="3" placeholder="Nhập tên miền của bạn..., sotagialai.vn, thuonghieu.com, quynhon.com.vn, doanhnghiep.io.vn"><?=htmlspecialchars_decode(@$item['options'])?></textarea>
+                                <small class="form-text text-muted">Nhập các tên miền mẫu cách nhau bởi <strong>dấu phẩy (,)</strong> hoặc <strong>xuống dòng</strong>. Để trống sẽ dùng danh sách mặc định.</small>
+                            </div>
+                        <?php } ?>
                         <?php if(
                             (isset($config['static'][$type]['tieude']) && $config['static'][$type]['tieude'] == true) || 
                             (isset($config['static'][$type]['mota']) && $config['static'][$type]['mota'] == true) || 
