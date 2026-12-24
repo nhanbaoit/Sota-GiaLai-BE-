@@ -344,6 +344,9 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 ?>
                 <article class="svc-bento-card <?= $sizeClass ?>">
                     <div class="svc-bento-visual" aria-hidden="true">
+                        <?php if (!empty($bs['photo'])) { ?>
+                        <img src="<?= UPLOAD_NEWS_L . $bs['photo'] ?>" alt="<?= htmlspecialchars($bs['ten' . $lang]) ?>" style="max-width:100%;max-height:92px;object-fit:contain;border-radius:10px;display:block;" />
+                        <?php } else { ?>
                         <div class="bento-icon-stage">
                             <?php if ($iconKey === 'branding') { ?>
                             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -363,6 +366,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             </svg>
                             <?php } ?>
                         </div>
+                        <?php } ?>
                     </div>
                     <div class="svc-bento-body">
                         <h3><?= htmlspecialchars($bs['ten' . $lang]) ?></h3>
@@ -388,11 +392,15 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 ?>
                 <article class="morph-step <?= ($i === 0) ? 'is-active' : '' ?>" tabindex="0" data-step="<?= $i ?>">
                     <div class="morph-bg-art" aria-hidden="true">
+                        <?php if (!empty($qt['photo'])) { ?>
+                        <img src="<?= UPLOAD_NEWS_L . $qt['photo'] ?>" alt="<?= htmlspecialchars($qt['ten' . $lang]) ?>" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                        <?php } else { ?>
                         <svg viewBox="0 0 420 260" preserveAspectRatio="xMaxYMax slice">
                             <path fill="currentColor" fill-opacity="0.16" d="M0,185 C110,145 210,220 320,170 C365,150 395,162 420,152 L420,260 L0,260 Z" />
                             <text x="388" y="138" text-anchor="end" fill="currentColor" fill-opacity="0.14" font-size="96" font-weight="800"><?= $stepNum ?></text>
                             <path fill="currentColor" fill-opacity="0.24" d="M0,220 C140,185 260,245 420,202 L420,260 L0,260 Z" />
                         </svg>
+                        <?php } ?>
                     </div>
                     <div class="morph-step-head">
                         <span class="morph-num"><?= $stepNum ?></span>
