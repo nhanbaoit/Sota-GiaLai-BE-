@@ -45,7 +45,7 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, id_list, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
 	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
@@ -96,16 +96,17 @@ if ($id != '') {
 } else if ($idl != '') {
 	/* Lấy cấp 1 detail */
 	$news_list = $d->rawQueryOne("select id, ten$lang, tenkhongdauvi, tenkhongdauen, type, photo, options,noidung$lang,mota$lang from #_news_list where id = ? and type = ? limit 0,1", array($idl, $type));
-	$noidung_page = $pro_list['noidung' . $lang];
-	$mota_page = $pro_list['mota' . $lang];
+	$noidung_page = $news_list['noidung' . $lang] ?? '';
+	$mota_page = $news_list['mota' . $lang] ?? '';
 	/* SEO */
 	$title_cat = $news_list['ten' . $lang];
 	$seoDB = $seo->getSeoDB($news_list['id'], 'news', 'man_list', $news_list['type']);
 	$seo->setSeo('h1', $news_list['ten' . $lang]);
 	if (!empty($seoDB['title' . $seolang])) $seo->setSeo('title', $seoDB['title' . $seolang]);
-	else $seo->setSeo('title', $news_list['ten' . $lang]);
+	else $seo->setSeo('title', $news_list['ten' . $lang] . ' | SOTA Gia Lai');
 	if (!empty($seoDB['keywords' . $seolang])) $seo->setSeo('keywords', $seoDB['keywords' . $seolang]);
 	if (!empty($seoDB['description' . $seolang])) $seo->setSeo('description', $seoDB['description' . $seolang]);
+	else $seo->setSeo('description', 'Dịch vụ ' . $news_list['ten' . $lang] . ' chuyên nghiệp tại SOTA Gia Lai — chuẩn SEO, tối ưu chuyển đổi và hỗ trợ kỹ thuật 24/7.');
 	$seo->setSeo('url', $func->getPageURL());
 	$img_json_bar = (isset($news_list['options']) && $news_list['options'] != '') ? json_decode($news_list['options'], true) : null;
 	if ($img_json_bar == null || ($img_json_bar['p'] != $news_list['photo'])) {
@@ -128,7 +129,7 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, id_list, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
 	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
@@ -157,7 +158,7 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, id_list, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
 	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
@@ -211,7 +212,7 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, id_list, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
 	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
@@ -269,7 +270,7 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, id_list, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
 	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
@@ -342,7 +343,7 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, id_list, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
 	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
