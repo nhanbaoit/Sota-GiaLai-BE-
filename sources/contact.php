@@ -2,22 +2,21 @@
 if (!defined('SOURCES')) die("Error");
 
 if (isset($_POST['submit-contact'])) {
-	$responseCaptcha = $_POST['recaptcha_response_contact'];
-	$resultCaptcha = $func->checkRecaptcha($responseCaptcha);
-	$scoreCaptcha = (isset($resultCaptcha['score'])) ? $resultCaptcha['score'] : 0;
-	$actionCaptcha = (isset($resultCaptcha['action'])) ? $resultCaptcha['action'] : '';
-	$testCaptcha = (isset($resultCaptcha['test'])) ? $resultCaptcha['test'] : false;
+	$recaptchaPassed = true;
+	if (!empty($config['googleAPI']['recaptcha']['active'])) {
+		$responseCaptcha = $_POST['recaptcha_response_contact'] ?? '';
+		$resultCaptcha = $func->checkRecaptcha($responseCaptcha);
+		$testCaptcha = isset($resultCaptcha['test']) ? $resultCaptcha['test'] : false;
+		$secret = $config['googleAPI']['recaptcha']['secretkey'];
+		$response = $_POST['g-recaptcha-response'] ?? '';
+		$verify = @file_get_contents(
+			"https://www.google.com/recaptcha/api/siteverify?secret=$secret&response=$response"
+		);
+		$result = ($verify !== false) ? json_decode($verify) : null;
+		$recaptchaPassed = ((!empty($result->success)) || $testCaptcha == false);
+	}
 
-	$secret = $config['googleAPI']['recaptcha']['secretkey'];
-	$response = $_POST['g-recaptcha-response'];
-
-	$verify = file_get_contents(
-		"https://www.google.com/recaptcha/api/siteverify?secret=$secret&response=$response"
-	);
-
-	$result = json_decode($verify);
-
-	if (($result->success) || $testCaptcha == false) {
+	if ($recaptchaPassed) {
 		$data = array();
 
 		if (isset($_FILES["file"])) {
@@ -573,6 +572,7 @@ if (!empty($seopage['title' . $seolang])) $seo->setSeo('title', $seopage['title'
 else $seo->setSeo('title', $title_crumb);
 if (!empty($seopage['keywords' . $seolang])) $seo->setSeo('keywords', $seopage['keywords' . $seolang]);
 if (!empty($seopage['description' . $seolang])) $seo->setSeo('description', $seopage['description' . $seolang]);
+else $seo->setSeo('description', 'Liên hệ SOTA Group Chi nhánh Gia Lai - Tư vấn thiết kế website chuẩn SEO, đăng ký tên miền, hosting và marketing online.');
 $seo->setSeo('url', $func->getPageURL());
 $img_json_bar = (isset($seopage['options']) && $seopage['options'] != '') ? json_decode($seopage['options'], true) : null;
 if (!empty($seopage['photo'])) {

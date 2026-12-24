@@ -15,6 +15,10 @@
 		else $seo->setSeo('title',$static['ten'.$lang]);
 		if(!empty($seoDB['keywords'.$seolang])) $seo->setSeo('keywords',$seoDB['keywords'.$seolang]);
 		if(!empty($seoDB['description'.$seolang])) $seo->setSeo('description',$seoDB['description'.$seolang]);
+		else {
+			$fallbackDesc = trim(strip_tags(htmlspecialchars_decode($static['noidung'.$lang] ?? '')));
+			if($fallbackDesc != '') $seo->setSeo('description', mb_substr($fallbackDesc, 0, 160, 'UTF-8'));
+		}
 		$seo->setSeo('url',$func->getPageURL());
 		$img_json_bar = (isset($static['options']) && $static['options'] != '') ? json_decode($static['options'],true) : null;
 		if($img_json_bar == null || ($img_json_bar['p'] != $static['photo']))
