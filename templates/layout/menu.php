@@ -26,19 +26,19 @@
             </a>
         </div>
         <nav class="topbar-right" aria-label="Liên kết nhanh">
-            <a href="<?= $anchorPrefix ?>#why-sota">Về Sota</a>
+            <a href="gioi-thieu">Về Sota</a>
             <span>|</span>
-            <a href="<?= $anchorPrefix ?>#domain-pricing">Tiện Ích</a>
+            <a href="san-pham">Sản Phẩm</a>
             <span>|</span>
-            <a href="<?= $anchorPrefix ?>#projects">Case Study</a>
+            <a href="dich-vu">Dịch Vụ</a>
             <span>|</span>
-            <a href="<?= $anchorPrefix ?>#process">Kiến Thức</a>
+            <a href="tin-tuc">Kiến Thức</a>
             <span>|</span>
-            <a href="<?= $anchorPrefix ?>#partners">Tuyển Dụng</a>
+            <a href="tuyen-dung">Tuyển Dụng</a>
             <span>|</span>
             <a href="<?= $anchorPrefix ?>#partners">Hoạt Động</a>
             <span>|</span>
-            <a href="<?= $anchorPrefix ?>#contact">Liên Hệ</a>
+            <a href="lien-he">Liên Hệ</a>
         </nav>
     </div>
 </div>
@@ -61,52 +61,52 @@
             </div>
             <ul class="nav-list">
                 <li class="nav-item has-dropdown">
-                    <a href="<?= $anchorPrefix ?>#services-showcase" class="nav-link" aria-haspopup="true" aria-expanded="false">BRANDING</a>
+                    <a href="dich-vu" class="nav-link" aria-haspopup="true" aria-expanded="false">BRANDING</a>
                     <ul class="nav-dropdown" aria-label="Menu con Branding">
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Phát Triển Web</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Cải tạo Website cũ</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Thiết kế hồ sơ năng lực</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Phát triển App</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Quảng Cáo</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Build Social</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Quảng cáo thương hiệu</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Ấn phẩm Marketing</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Digital Marketing</a></li>
+                        <li><a href="phat-trien-web">Phát Triển Web</a></li>
+                        <li><a href="cai-tao-website-cu">Cải tạo Website cũ</a></li>
+                        <li><a href="thiet-ke-profile-cong-ty">Thiết kế hồ sơ năng lực</a></li>
+                        <li><a href="phat-trien-app">Phát triển App</a></li>
+                        <li><a href="dich-vu-quang-cao">Quảng Cáo</a></li>
+                        <li><a href="build-social">Build Social</a></li>
+                        <li><a href="tu-van-quang-cao-thuong-hieu">Quảng cáo thương hiệu</a></li>
+                        <li><a href="an-pham-marketing">Ấn phẩm Marketing</a></li>
+                        <li><a href="digital-marketing">Digital Marketing</a></li>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown">
-                    <a href="<?= $anchorPrefix ?>#projects" class="nav-link" aria-haspopup="true" aria-expanded="false">GIẢI PHÁP +</a>
+                    <a href="san-pham" class="nav-link" aria-haspopup="true" aria-expanded="false">GIẢI PHÁP +</a>
                     <ul class="nav-dropdown nav-dropdown--caps" aria-label="Menu con Giải pháp">
-                        <li><a href="<?= $anchorPrefix ?>#projects">THIẾT KẾ WEBSITE</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">THIẾT KẾ HỒ SƠ NĂNG LỰC</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#projects">THIẾT KẾ PHẦN MỀM</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">TIẾP THỊ SỐ AI</a></li>
+                        <li><a href="thiet-ke-web-tron-goi-sota-group">THIẾT KẾ WEBSITE</a></li>
+                        <li><a href="thiet-ke-profile-cong-ty">THIẾT KẾ HỒ SƠ NĂNG LỰC</a></li>
+                        <li><a href="thiet-ke-phan-mem">THIẾT KẾ PHẦN MỀM</a></li>
+                        <li><a href="dich-vu-thiet-ke-app-di-dong-tron-goi">PHÁT TRIỂN APP MOBILE</a></li>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown">
                     <a href="<?= $anchorPrefix ?>#domain-pricing" class="nav-link" aria-haspopup="true" aria-expanded="false">TÊN MIỀN</a>
                     <ul class="nav-dropdown" aria-label="Menu con Tên miền">
-                        <li><a href="<?= $anchorPrefix ?>#domain-pricing">Đăng ký tên miền .edu.vn</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#domain-pricing">Gia hạn tên miền</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#domain-search">Đặt tên miền chuẩn SEO</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#domain-pricing">Vòng đời của tên miền Quốc tế</a></li>
+                        <li><a href="dich-vu-dang-ky-ten-mien-edu-vn">Đăng ký tên miền .edu.vn</a></li>
+                        <li><a href="gia-han-ten-mien">Gia hạn tên miền</a></li>
+                        <li><a href="dat-ten-mien-chuan-seo">Đặt tên miền chuẩn SEO</a></li>
+                        <li><a href="vong-doi-cua-ten-mien-quoc-te-moi-nhat-2024">Vòng đời của tên miền Quốc tế</a></li>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown">
                     <a href="<?= $anchorPrefix ?>#pricing" class="nav-link" aria-haspopup="true" aria-expanded="false">HOSTING</a>
                     <ul class="nav-dropdown nav-dropdown--compact" aria-label="Menu con Hosting">
-                        <li><a href="<?= $anchorPrefix ?>#pricing">Hosting Pro</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#pricing">Email Server</a></li>
+                        <li><a href="mua-hosting-gia-re-tang-website-mien-phi">Hosting Pro</a></li>
+                        <li><a href="email-server">Email Server</a></li>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown has-mega">
-                    <a href="<?= $anchorPrefix ?>#services-showcase" class="nav-link" aria-haspopup="true" aria-expanded="false">MARCOM</a>
+                    <a href="digital-marketing" class="nav-link" aria-haspopup="true" aria-expanded="false">MARCOM</a>
                     <div class="nav-dropdown nav-dropdown--mega" role="region" aria-label="Menu con Marcom">
-                        <a href="<?= $anchorPrefix ?>#services-showcase" class="mega-card">
+                        <a href="digital-marketing" class="mega-card">
                             <span class="mega-card-icon" aria-hidden="true">
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                                     <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" fill="#e5e7eb" />
@@ -116,7 +116,7 @@
                             </span>
                             <span class="mega-card-label">TOTAL MARKETING</span>
                         </a>
-                        <a href="<?= $anchorPrefix ?>#services-showcase" class="mega-card">
+                        <a href="dich-vu-viet-bai-chuan-seo-gia-re-sota-group" class="mega-card">
                             <span class="mega-card-icon" aria-hidden="true">
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                                     <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" fill="#e5e7eb" />
@@ -126,7 +126,7 @@
                             </span>
                             <span class="mega-card-label">DỊCH VỤ SEO</span>
                         </a>
-                        <a href="<?= $anchorPrefix ?>#services-showcase" class="mega-card">
+                        <a href="quang-cao-google" class="mega-card">
                             <span class="mega-card-icon" aria-hidden="true">
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                                     <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" fill="#e5e7eb" />
@@ -136,7 +136,7 @@
                             </span>
                             <span class="mega-card-label">QUẢNG CÁO GOOGLE</span>
                         </a>
-                        <a href="<?= $anchorPrefix ?>#services-showcase" class="mega-card">
+                        <a href="kien-thuc-google-maps" class="mega-card">
                             <span class="mega-card-icon" aria-hidden="true">
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                                     <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" fill="#e5e7eb" />
@@ -150,43 +150,37 @@
                 </li>
 
                 <li class="nav-item has-dropdown">
-                    <a href="<?= $anchorPrefix ?>#process" class="nav-link" aria-haspopup="true" aria-expanded="false">QUẢN TRỊ</a>
+                    <a href="quan-tri" class="nav-link" aria-haspopup="true" aria-expanded="false">QUẢN TRỊ</a>
                     <ul class="nav-dropdown nav-dropdown--compact" aria-label="Menu con Quản trị">
-                        <li><a href="<?= $anchorPrefix ?>#process">Quản trị website</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Quản trị fanpage</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Quản trị Zalo OA</a></li>
+                        <li><a href="quan-tri">Quản trị website</a></li>
+                        <li><a href="seo-fanpage-facebook-len-google">Quản trị fanpage</a></li>
+                        <li><a href="quan-tri-zalo-oa">Quản trị Zalo OA</a></li>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown">
-                    <a href="<?= $anchorPrefix ?>#why-sota" class="nav-link" aria-haspopup="true" aria-expanded="false">TÀI NGUYÊN</a>
+                    <a href="tin-tuc" class="nav-link" aria-haspopup="true" aria-expanded="false">TÀI NGUYÊN</a>
                     <ul class="nav-dropdown" aria-label="Menu con Tài nguyên">
-                        <li><a href="<?= $anchorPrefix ?>#contact">Tin tuyển dụng</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#why-sota">Diễn đàn SOTA</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#domain-pricing">Khuyến Mãi</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#process">Blog</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Nhận diện thương hiệu</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#why-sota">Thẻ thành viên</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#reviews">Thông Báo</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#process">Hướng dẫn</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#contact">Cẩm nang Sales</a></li>
+                        <li><a href="tuyen-dung">Tin tuyển dụng</a></li>
+                        <li><a href="tin-tuc">Blog & Kiến thức</a></li>
+                        <li><a href="goi-dich-vu-xay-dung-thuong-hieu-doanh-nghiep">Nhận diện thương hiệu</a></li>
+                        <li><a href="gioi-thieu">Về SOTA Group</a></li>
+                        <li><a href="khach-che-gia-cao-thi-phai-lam-sao-15-cach-xu-ly-khi-khach-che-gia-cao">Cẩm nang Sales</a></li>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown">
-                    <a href="<?= $anchorPrefix ?>#pricing" class="nav-link" aria-haspopup="true" aria-expanded="false">BẢNG GIÁ</a>
+                    <a href="san-pham" class="nav-link" aria-haspopup="true" aria-expanded="false">BẢNG GIÁ</a>
                     <ul class="nav-dropdown nav-dropdown--right" aria-label="Menu con Bảng giá">
-                        <li><a href="<?= $anchorPrefix ?>#pricing">Bảng giá dịch vụ Website</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng giá dịch vụ App</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#pricing">Bảng giá dịch vụ Mail Server</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng giá dịch vụ Zalo OA</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng giá dịch vụ Google Maps</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng giá dịch vụ Facebook</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng giá phần mềm</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng Giá Dịch Vụ In Profile</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng giá chụp ảnh sản phẩm</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng Giá Dịch Vụ Tik Tok</a></li>
-                        <li><a href="<?= $anchorPrefix ?>#services-showcase">Bảng Giá Dịch Vụ Folder</a></li>
+                        <li><a href="thiet-ke-web-tron-goi-sota-group">Bảng giá dịch vụ Website</a></li>
+                        <li><a href="dich-vu-thiet-ke-app-di-dong-tron-goi">Bảng giá dịch vụ App</a></li>
+                        <li><a href="email-server">Bảng giá dịch vụ Mail Server</a></li>
+                        <li><a href="dich-vu-tao-zalo-oa">Bảng giá dịch vụ Zalo OA</a></li>
+                        <li><a href="kien-thuc-google-maps">Bảng giá dịch vụ Google Maps</a></li>
+                        <li><a href="dich-vu-quang-cao-cua-facebook">Bảng giá dịch vụ Facebook</a></li>
+                        <li><a href="thiet-ke-phan-mem">Bảng giá phần mềm</a></li>
+                        <li><a href="bang-gia-in-hosonangluc">Bảng Giá Dịch Vụ In Profile</a></li>
+                        <li><a href="dich-vu-quang-cao-tiktok">Bảng Giá Dịch Vụ Tik Tok</a></li>
                     </ul>
                 </li>
             </ul>
