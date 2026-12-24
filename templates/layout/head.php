@@ -23,8 +23,8 @@
 <!-- Open Graph / Social Share -->
 <meta property="og:type" content="<?= $seo->getSeo('type') ?: 'website' ?>" />
 <meta property="og:locale" content="vi_VN" />
-<meta property="og:site_name" content="<?= htmlspecialchars($setting['ten' . $lang] ?? 'Sota Group') ?>" />
-<meta property="og:title" content="<?= $seo->getSeo('title') ?: htmlspecialchars($setting['ten' . $lang] ?? '') ?>" />
+<meta property="og:site_name" content="<?= htmlspecialchars($setting['ten' . $lang] ?? 'Sota Group', ENT_QUOTES, 'UTF-8', false) ?>" />
+<meta property="og:title" content="<?= $seo->getSeo('title') ?: htmlspecialchars($setting['ten' . $lang] ?? '', ENT_QUOTES, 'UTF-8', false) ?>" />
 <meta property="og:description" content="<?= $seo->getSeo('description') ?>" />
 <meta property="og:url" content="<?= $seo->getSeo('url') ?: $func->getCurrentPageURL() ?>" />
 <meta property="og:image" content="<?= $seo->getSeo('photo') ?>" />
@@ -32,7 +32,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="<?= $seo->getSeo('title') ?: htmlspecialchars($setting['ten' . $lang] ?? '') ?>" />
+<meta name="twitter:title" content="<?= $seo->getSeo('title') ?: htmlspecialchars($setting['ten' . $lang] ?? '', ENT_QUOTES, 'UTF-8', false) ?>" />
 <meta name="twitter:description" content="<?= $seo->getSeo('description') ?>" />
 <meta name="twitter:image" content="<?= $seo->getSeo('photo') ?>" />
 

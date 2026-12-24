@@ -11,7 +11,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
 <section class="hero-spaceship" id="hero">
     <div class="container">
         <div class="spaceship-hero-center" id="domain-search">
-            <label class="spaceship-kicker" for="domain-input"><?= htmlspecialchars($heroKicker) ?></label>
+            <label class="spaceship-kicker" for="domain-input"><?= htmlspecialchars($heroKicker, ENT_QUOTES, 'UTF-8', false) ?></label>
 
             <form class="spaceship-giant-form" id="domain-search-form">
                 <div class="spaceship-input-box">
@@ -24,7 +24,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 <h1 class="spaceship-tagline"><?= $heroTitle ?></h1>
 
                 <div class="spaceship-cta-group">
-                    <button type="submit" class="btn btn-gold spaceship-search-btn"><?= htmlspecialchars($heroBtn) ?></button>
+                    <button type="submit" class="btn btn-gold spaceship-search-btn"><?= htmlspecialchars($heroBtn, ENT_QUOTES, 'UTF-8', false) ?></button>
                 </div>
             </form>
 
@@ -49,10 +49,10 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             $priceOld = $opt['gia_cu'] ?? '';
                         ?>
                         <div class="tld-card">
-                            <strong><?= htmlspecialchars($tldName) ?></strong>
-                            <span class="tld-price"><?= htmlspecialchars($priceInit) ?></span>
-                            <?php if ($priceOld !== '') { ?><del><?= htmlspecialchars($priceOld) ?></del><?php } ?>
-                            <span class="tld-tag">T√™n mi·ªÅn <?= htmlspecialchars($tldName) ?></span>
+                            <strong><?= htmlspecialchars($tldName, ENT_QUOTES, 'UTF-8', false) ?></strong>
+                            <span class="tld-price"><?= htmlspecialchars($priceInit, ENT_QUOTES, 'UTF-8', false) ?></span>
+                            <?php if ($priceOld !== '') { ?><del><?= htmlspecialchars($priceOld, ENT_QUOTES, 'UTF-8', false) ?></del><?php } ?>
+                            <span class="tld-tag">T√™n mi·ªÅn <?= htmlspecialchars($tldName, ENT_QUOTES, 'UTF-8', false) ?></span>
                         </div>
                         <?php } ?>
                     </div>
@@ -94,18 +94,18 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 ?>
                 <article class="domain-feat-card">
                     <div class="domain-feat-top">
-                        <h3><?= htmlspecialchars($tldName) ?></h3>
+                        <h3><?= htmlspecialchars($tldName, ENT_QUOTES, 'UTF-8', false) ?></h3>
                         <?php if (!empty($opt['badge'])) { ?>
-                        <span class="domain-feat-badge"><?= htmlspecialchars($opt['badge']) ?></span>
+                        <span class="domain-feat-badge"><?= htmlspecialchars($opt['badge'], ENT_QUOTES, 'UTF-8', false) ?></span>
                         <?php } ?>
                     </div>
-                    <p class="domain-feat-desc"><?= htmlspecialchars($dm['mota' . $lang]) ?></p>
+                    <p class="domain-feat-desc"><?= htmlspecialchars($dm['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></p>
                     <div class="domain-feat-price">
-                        <strong><?= htmlspecialchars($opt['gia_khoitao'] ?? '') ?></strong>
-                        <span>Gia h·∫°n <?= htmlspecialchars($opt['gia_duytri'] ?? '') ?>/nƒÉm</span>
+                        <strong><?= htmlspecialchars($opt['gia_khoitao'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></strong>
+                        <span>Gia h·∫°n <?= htmlspecialchars($opt['gia_duytri'] ?? '', ENT_QUOTES, 'UTF-8', false) ?>/nƒÉm</span>
                     </div>
-                    <button type="button" class="domain-feat-btn" data-tld="<?= htmlspecialchars(strtolower($tldName)) ?>">
-                        Ki·ªÉm tra <?= htmlspecialchars($tldName) ?>
+                    <button type="button" class="domain-feat-btn" data-tld="<?= htmlspecialchars(strtolower($tldName), ENT_QUOTES, 'UTF-8', false) ?>">
+                        Ki·ªÉm tra <?= htmlspecialchars($tldName, ENT_QUOTES, 'UTF-8', false) ?>
                     </button>
                 </article>
                 <?php } ?>
@@ -169,8 +169,8 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 <div class="filter-bar filter-bar--sota" role="tablist" aria-label="L·ªçc d·ª± √°n theo ng√†nh">
                     <button type="button" class="filter-btn is-active" data-filter="all">T·∫•t c·∫£</button>
                     <?php foreach ($duan_list as $dl) { ?>
-                    <button type="button" class="filter-btn" data-filter="<?= htmlspecialchars($dl['tenkhongdauvi']) ?>">
-                        <?= htmlspecialchars($dl['ten' . $lang]) ?>
+                    <button type="button" class="filter-btn" data-filter="<?= htmlspecialchars($dl['tenkhongdauvi'], ENT_QUOTES, 'UTF-8', false) ?>">
+                        <?= htmlspecialchars($dl['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>
                     </button>
                     <?php } ?>
                 </div>
@@ -182,13 +182,13 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                         $catSlug = $duan_list_map[$p['id_list']] ?? 'all';
                         $projImg = !empty($p['photo']) ? UPLOAD_NEWS_L . $p['photo'] : 'assets/images/noimage.png';
                     ?>
-                    <article class="project-card" data-category="<?= htmlspecialchars($catSlug) ?>">
+                    <article class="project-card" data-category="<?= htmlspecialchars($catSlug, ENT_QUOTES, 'UTF-8', false) ?>">
                         <div class="project-screen">
-                            <img src="<?= $projImg ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($p['ten' . $lang]) ?>" class="project-scroll-img" />
+                            <img src="<?= $projImg ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($p['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" class="project-scroll-img" />
                         </div>
                         <div class="project-body">
-                            <h3><?= htmlspecialchars($p['ten' . $lang]) ?></h3>
-                            <p><?= htmlspecialchars($p['mota' . $lang]) ?></p>
+                            <h3><?= htmlspecialchars($p['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></h3>
+                            <p><?= htmlspecialchars($p['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></p>
                         </div>
                     </article>
                     <?php } ?>
@@ -211,8 +211,8 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 <div class="pricing-tabs" role="tablist">
                     <span class="pricing-tab-glider" aria-hidden="true"></span>
                     <?php foreach ($hosting_list as $idx => $hl) { ?>
-                    <button type="button" class="tab-btn <?= ($idx === 0) ? 'is-active' : '' ?>" data-tab="<?= htmlspecialchars($hl['tenkhongdauvi']) ?>">
-                        <?= htmlspecialchars($hl['ten' . $lang]) ?>
+                    <button type="button" class="tab-btn <?= ($idx === 0) ? 'is-active' : '' ?>" data-tab="<?= htmlspecialchars($hl['tenkhongdauvi'], ENT_QUOTES, 'UTF-8', false) ?>">
+                        <?= htmlspecialchars($hl['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>
                     </button>
                     <?php } ?>
                 </div>
@@ -228,9 +228,9 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                     }
                 }
             ?>
-            <div class="pricing-panel <?= ($idx === 0) ? 'is-active' : '' ?>" id="tab-<?= htmlspecialchars($hl['tenkhongdauvi']) ?>">
+            <div class="pricing-panel <?= ($idx === 0) ? 'is-active' : '' ?>" id="tab-<?= htmlspecialchars($hl['tenkhongdauvi'], ENT_QUOTES, 'UTF-8', false) ?>">
                 <div class="hosting-matrix-wrap">
-                    <table class="hosting-matrix" aria-label="B·∫£ng so s√°nh g√≥i Hosting <?= htmlspecialchars($hl['ten' . $lang]) ?>">
+                    <table class="hosting-matrix" aria-label="B·∫£ng so s√°nh g√≥i Hosting <?= htmlspecialchars($hl['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
                         <thead>
                             <tr>
                                 <th class="hm-feature-head">
@@ -243,11 +243,11 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                                 ?>
                                 <th class="<?= $isFeat ? 'is-col-featured' : '' ?>">
                                     <?php if (!empty($opt['badge'])) { ?>
-                                    <span class="hm-badge"><?= htmlspecialchars($opt['badge']) ?></span>
+                                    <span class="hm-badge"><?= htmlspecialchars($opt['badge'], ENT_QUOTES, 'UTF-8', false) ?></span>
                                     <?php } ?>
-                                    <h3><?= htmlspecialchars($pk['ten' . $lang]) ?></h3>
-                                    <p class="hm-sub"><?= htmlspecialchars($pk['mota' . $lang]) ?></p>
-                                    <div class="hm-price"><?= htmlspecialchars($opt['gia'] ?? '') ?><span><?= htmlspecialchars($opt['donvi'] ?? '/th√°ng') ?></span></div>
+                                    <h3><?= htmlspecialchars($pk['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></h3>
+                                    <p class="hm-sub"><?= htmlspecialchars($pk['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></p>
+                                    <div class="hm-price"><?= htmlspecialchars($opt['gia'] ?? '', ENT_QUOTES, 'UTF-8', false) ?><span><?= htmlspecialchars($opt['donvi'] ?? '/th√°ng', ENT_QUOTES, 'UTF-8', false) ?></span></div>
                                     <a href="#contact" class="btn <?= $isFeat ? 'btn-gold' : 'btn-outline' ?> btn-full">ƒêƒÉng k√Ω ngay</a>
                                 </th>
                                 <?php } ?>
@@ -257,13 +257,13 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             <tr>
                                 <td>Dung l∆∞·ª£ng NVMe</td>
                                 <?php foreach ($pkgs as $pk) { ?>
-                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><strong><?= htmlspecialchars($pk['_opt']['nvme'] ?? '') ?></strong></td>
+                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><strong><?= htmlspecialchars($pk['_opt']['nvme'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></strong></td>
                                 <?php } ?>
                             </tr>
                             <tr>
                                 <td>BƒÉng th√¥ng</td>
                                 <?php foreach ($pkgs as $pk) { ?>
-                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['bandwidth'] ?? '') ?></td>
+                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['bandwidth'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></td>
                                 <?php } ?>
                             </tr>
                             <?php if ($hasEmailRow) { ?>
@@ -273,7 +273,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                                     $em = $pk['_opt']['email_dn'] ?? '';
                                 ?>
                                 <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>">
-                                    <?= ($em === '‚Äî' || $em === '') ? '<span class="hm-dash">‚Äî</span>' : htmlspecialchars($em) ?>
+                                    <?= ($em === '‚Äî' || $em === '') ? '<span class="hm-dash">‚Äî</span>' : htmlspecialchars($em, ENT_QUOTES, 'UTF-8', false) ?>
                                 </td>
                                 <?php } ?>
                             </tr>
@@ -281,25 +281,25 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             <tr>
                                 <td>Sub Domain</td>
                                 <?php foreach ($pkgs as $pk) { ?>
-                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['subdomain'] ?? '') ?></td>
+                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['subdomain'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></td>
                                 <?php } ?>
                             </tr>
                             <tr>
                                 <td>MySQL Database</td>
                                 <?php foreach ($pkgs as $pk) { ?>
-                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['mysql'] ?? '') ?></td>
+                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['mysql'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></td>
                                 <?php } ?>
                             </tr>
                             <tr>
                                 <td>Addon Domain</td>
                                 <?php foreach ($pkgs as $pk) { ?>
-                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['addon_domain'] ?? '') ?></td>
+                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['addon_domain'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></td>
                                 <?php } ?>
                             </tr>
                             <tr>
                                 <td>Park Domain</td>
                                 <?php foreach ($pkgs as $pk) { ?>
-                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['park_domain'] ?? '') ?></td>
+                                <td class="<?= !empty($pk['noibat']) ? 'is-col-featured' : '' ?>"><?= htmlspecialchars($pk['_opt']['park_domain'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></td>
                                 <?php } ?>
                             </tr>
                         </tbody>
@@ -317,8 +317,8 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                     <div class="specs-grid">
                         <?php foreach ($hosting_specs as $spec) { ?>
                         <div class="spec-item">
-                            <strong><?= htmlspecialchars($spec['ten' . $lang]) ?></strong>
-                            <span><?= htmlspecialchars($spec['mota' . $lang]) ?></span>
+                            <strong><?= htmlspecialchars($spec['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></strong>
+                            <span><?= htmlspecialchars($spec['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></span>
                         </div>
                         <?php } ?>
                     </div>
@@ -429,10 +429,10 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 $pad = (int)($opt['pad'] ?? 0);
             ?>
             <div class="stat-col">
-                <strong class="count-num" data-target="<?= $target ?>" <?= $suffix !== '' ? 'data-suffix="' . htmlspecialchars($suffix) . '"' : '' ?> <?= $pad > 0 ? 'data-pad="' . $pad . '"' : '' ?>>
+                <strong class="count-num" data-target="<?= $target ?>" <?= $suffix !== '' ? 'data-suffix="' . htmlspecialchars($suffix, ENT_QUOTES, 'UTF-8', false) . '"' : '' ?> <?= $pad > 0 ? 'data-pad="' . $pad . '"' : '' ?>>
                     <?= ($pad > 0) ? str_repeat('0', $pad) : '0' ?>
                 </strong>
-                <span><?= htmlspecialchars($st['ten' . $lang]) ?></span>
+                <span><?= htmlspecialchars($st['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></span>
             </div>
             <?php } ?>
         </div>
@@ -466,8 +466,8 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             $angle = round(($idx * 360) / $cnt1, 1);
                         ?>
                         <div class="orbit-node orbit-r1" style="--a: <?= $angle ?>deg">
-                            <div class="orbit-badge" data-label="<?= htmlspecialchars($dt['ten' . $lang]) ?>">
-                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($dt['ten' . $lang]) ?>" />
+                            <div class="orbit-badge" data-label="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
+                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" />
                             </div>
                         </div>
                         <?php } ?>
@@ -481,8 +481,8 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             $angle = round(-75 + ($idx * 360) / $cnt2, 1);
                         ?>
                         <div class="orbit-node orbit-r2" style="--a: <?= $angle ?>deg">
-                            <div class="orbit-badge" data-label="<?= htmlspecialchars($dt['ten' . $lang]) ?>">
-                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($dt['ten' . $lang]) ?>" />
+                            <div class="orbit-badge" data-label="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
+                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" />
                             </div>
                         </div>
                         <?php } ?>
@@ -498,9 +498,9 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 <?php foreach ($hoatdong as $hd) { ?>
                 <figure class="sota-gallery-card">
                     <div class="sota-gallery-thumb">
-                        <img src="<?= UPLOAD_PHOTO_L . $hd['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($hd['ten' . $lang]) ?>" loading="lazy" />
+                        <img src="<?= UPLOAD_PHOTO_L . $hd['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($hd['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" loading="lazy" />
                     </div>
-                    <figcaption><?= htmlspecialchars($hd['ten' . $lang]) ?></figcaption>
+                    <figcaption><?= htmlspecialchars($hd['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></figcaption>
                 </figure>
                 <?php } ?>
             </div>
@@ -529,12 +529,12 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                             ?>
                             <article class="review-card">
                                 <div class="review-stars" <?= $loop === 0 ? 'aria-label="' . $rev['_stars'] . ' sao"' : '' ?>><?= $stars ?></div>
-                                <p><?= htmlspecialchars($rev['mota' . $lang]) ?></p>
+                                <p><?= htmlspecialchars($rev['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></p>
                                 <div class="reviewer">
-                                    <span class="rev-avatar"><?= htmlspecialchars($avatarChar) ?></span>
+                                    <span class="rev-avatar"><?= htmlspecialchars($avatarChar, ENT_QUOTES, 'UTF-8', false) ?></span>
                                     <div>
-                                        <strong><?= htmlspecialchars($authorName) ?></strong>
-                                        <span><?= htmlspecialchars($rev['diachi']) ?></span>
+                                        <strong><?= htmlspecialchars($authorName, ENT_QUOTES, 'UTF-8', false) ?></strong>
+                                        <span><?= htmlspecialchars($rev['diachi'], ENT_QUOTES, 'UTF-8', false) ?></span>
                                     </div>
                                 </div>
                             </article>
@@ -556,7 +556,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
         <div class="container cta-strip-inner">
             <p class="cta-strip-text"><?= $ctaText ?></p>
             <button type="button" class="btn-cta-dark" id="open-contact-modal">
-                <?= htmlspecialchars($ctaBtn) ?> <span aria-hidden="true">&rsaquo;</span>
+                <?= htmlspecialchars($ctaBtn, ENT_QUOTES, 'UTF-8', false) ?> <span aria-hidden="true">&rsaquo;</span>
             </button>
         </div>
     </section>

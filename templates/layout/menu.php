@@ -16,13 +16,13 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
                 </svg>
-                Kỹ thuật: <?= htmlspecialchars($hotlineKt) ?>
+                Kỹ thuật: <?= htmlspecialchars($hotlineKt, ENT_QUOTES, 'UTF-8', false) ?>
             </a>
             <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineKetoan) ?>">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
                 </svg>
-                Kế toán: <?= htmlspecialchars($hotlineKetoan) ?>
+                Kế toán: <?= htmlspecialchars($hotlineKetoan, ENT_QUOTES, 'UTF-8', false) ?>
             </a>
         </div>
         <nav class="topbar-right" aria-label="Liên kết nhanh">
@@ -46,13 +46,13 @@
 <!-- Navbar 1 hàng -->
 <header class="site-header">
     <div class="container header-inner">
-        <a href="<?= ($source == 'index') ? '#hero' : $config_base ?>" class="brand" aria-label="<?= htmlspecialchars($siteName) ?>">
-            <img src="<?= $logoSrc ?>" onerror="this.src='assets/images/sota/sota-logo.png';" alt="<?= htmlspecialchars($siteName) ?>" class="brand-logo" />
+        <a href="<?= ($source == 'index') ? '#hero' : $config_base ?>" class="brand" aria-label="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8', false) ?>">
+            <img src="<?= $logoSrc ?>" onerror="this.src='assets/images/sota/sota-logo.png';" alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8', false) ?>" class="brand-logo" />
         </a>
 
         <nav class="main-nav" id="main-nav" aria-label="Menu chính">
             <div class="mobile-drawer-head">
-                <img src="<?= $logoSrc ?>" alt="<?= htmlspecialchars($siteName) ?>" class="drawer-logo" />
+                <img src="<?= $logoSrc ?>" alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8', false) ?>" class="drawer-logo" />
                 <button type="button" class="drawer-back-btn" id="drawer-back" aria-label="Quay lại menu chính">
                     <span aria-hidden="true">&#8249;</span>
                     <span id="drawer-back-label"></span>
@@ -198,9 +198,9 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                <span><?= htmlspecialchars($hotlineMain) ?></span>
+                <span><?= htmlspecialchars($hotlineMain, ENT_QUOTES, 'UTF-8', false) ?></span>
             </a>
-            <a href="<?= $anchorPrefix ?>#contact" class="header-cta"><?= htmlspecialchars($tuvanBtnText) ?></a>
+            <a href="<?= $anchorPrefix ?>#contact" class="header-cta"><?= htmlspecialchars($tuvanBtnText, ENT_QUOTES, 'UTF-8', false) ?></a>
             <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu">
                 <span></span><span></span><span></span>
             </button>

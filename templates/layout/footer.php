@@ -37,10 +37,10 @@
         <div class="footer-top-bar">
             <div class="footer-top-brand">
                 <a href="<?= ($source == 'index') ? '#hero' : $config_base ?>" class="footer-logo-wrap" aria-label="Trang chủ Sota Group">
-                    <img src="<?= $logoSrc ?>" onerror="this.src='assets/images/sota/sota-logo.png';" alt="<?= htmlspecialchars($siteName) ?>" class="footer-logo" loading="lazy" />
+                    <img src="<?= $logoSrc ?>" onerror="this.src='assets/images/sota/sota-logo.png';" alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8', false) ?>" class="footer-logo" loading="lazy" />
                 </a>
                 <div>
-                    <strong><?= htmlspecialchars($siteName) ?></strong>
+                    <strong><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8', false) ?></strong>
                 </div>
             </div>
         </div>
@@ -50,25 +50,25 @@
                 <h4>Tổng đài hỗ trợ</h4>
                 <ul class="footer-hotlines">
                     <li>
-                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineMain) ?>"><span>Hotline</span><strong><?= htmlspecialchars($hotlineMain) ?></strong></a>
+                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineMain) ?>"><span>Hotline</span><strong><?= htmlspecialchars($hotlineMain, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                     <li>
-                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineKt) ?>"><span>Hotline kỹ thuật</span><strong><?= htmlspecialchars($hotlineKt) ?></strong></a>
+                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineKt) ?>"><span>Hotline kỹ thuật</span><strong><?= htmlspecialchars($hotlineKt, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                     <li>
-                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineKetoan) ?>"><span>Hotline kế toán</span><strong><?= htmlspecialchars($hotlineKetoan) ?></strong></a>
+                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineKetoan) ?>"><span>Hotline kế toán</span><strong><?= htmlspecialchars($hotlineKetoan, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                     <li>
-                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineCskh) ?>"><span>Hotline CSKH</span><strong><?= htmlspecialchars($hotlineCskh) ?></strong></a>
+                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineCskh) ?>"><span>Hotline CSKH</span><strong><?= htmlspecialchars($hotlineCskh, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                     <li>
-                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineTd) ?>"><span>Hotline tuyển dụng</span><strong><?= htmlspecialchars($hotlineTd) ?></strong></a>
+                        <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineTd) ?>"><span>Hotline tuyển dụng</span><strong><?= htmlspecialchars($hotlineTd, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                     <li>
-                        <a href="mailto:<?= htmlspecialchars($email) ?>"><span>Email</span><strong><?= htmlspecialchars($email) ?></strong></a>
+                        <a href="mailto:<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8', false) ?>"><span>Email</span><strong><?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                     <li>
-                        <a href="<?= htmlspecialchars($websiteUrl) ?>" target="_blank" rel="noopener noreferrer"><span>Website</span><strong><?= htmlspecialchars($website) ?></strong></a>
+                        <a href="<?= htmlspecialchars($websiteUrl, ENT_QUOTES, 'UTF-8', false) ?>" target="_blank" rel="noopener noreferrer"><span>Website</span><strong><?= htmlspecialchars($website, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
                     </li>
                 </ul>
             </div>
@@ -96,16 +96,16 @@
             <div>
                 <h4>Hệ thống văn phòng</h4>
                 <ul>
-                    <li><strong>MST / GPKD:</strong> <?= htmlspecialchars($mst) ?></li>
-                    <li><strong>Trụ sở TP.HCM:</strong> <?= htmlspecialchars($truso) ?></li>
-                    <li><strong>VP Chi nhánh:</strong> <?= htmlspecialchars($diachi) ?></li>
-                    <li><strong>Giờ làm việc:</strong> <?= htmlspecialchars($worktime) ?></li>
+                    <li><strong>MST / GPKD:</strong> <?= htmlspecialchars($mst, ENT_QUOTES, 'UTF-8', false) ?></li>
+                    <li><strong>Trụ sở TP.HCM:</strong> <?= htmlspecialchars($truso, ENT_QUOTES, 'UTF-8', false) ?></li>
+                    <li><strong>VP Chi nhánh:</strong> <?= htmlspecialchars($diachi, ENT_QUOTES, 'UTF-8', false) ?></li>
+                    <li><strong>Giờ làm việc:</strong> <?= htmlspecialchars($worktime, ENT_QUOTES, 'UTF-8', false) ?></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <span><?= htmlspecialchars($copyright) ?> Design by
+            <span><?= htmlspecialchars($copyright, ENT_QUOTES, 'UTF-8', false) ?> Design by
                 <a href="https://sotagroup.vn/thiet-ke-website" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Thiết kế Web SOTA</a>
             </span>
 
@@ -115,12 +115,12 @@
                     <?php if (!empty($social1)) { foreach ($social1 as $v) {
                         $isExternal = (strpos($v['link'], 'http') === 0);
                     ?>
-                    <a href="<?= htmlspecialchars($v['link']) ?>"
+                    <a href="<?= htmlspecialchars($v['link'], ENT_QUOTES, 'UTF-8', false) ?>"
                         <?= $isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
                         class="footer-social-btn"
-                        title="<?= htmlspecialchars($v['ten' . $lang]) ?>"
-                        aria-label="<?= htmlspecialchars($v['ten' . $lang]) ?>">
-                        <img src="<?= UPLOAD_PHOTO_L . $v['photo'] ?>" onerror="this.src='assets/images/sota/sota-logo.png';" alt="<?= htmlspecialchars($v['ten' . $lang]) ?>" loading="lazy" />
+                        title="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>"
+                        aria-label="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
+                        <img src="<?= UPLOAD_PHOTO_L . $v['photo'] ?>" onerror="this.src='assets/images/sota/sota-logo.png';" alt="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" loading="lazy" />
                     </a>
                     <?php } } ?>
                 </div>
