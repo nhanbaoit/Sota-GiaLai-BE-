@@ -45,8 +45,9 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
+	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
 	$total = $count['num'];
@@ -127,8 +128,9 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
+	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
 	$total = $count['num'];
@@ -155,8 +157,9 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
+	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
 	$total = $count['num'];
@@ -208,8 +211,9 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
+	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
 	$total = $count['num'];
@@ -265,8 +269,9 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
+	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
 	$total = $count['num'];
@@ -336,8 +341,9 @@ if ($id != '') {
 	$per_page = 6;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, mota$lang from #_news where $where order by stt,id desc $limit";
+	$sql = "select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by stt,id desc $limit";
 	$news = $d->rawQuery($sql, $params);
+	$news_featured = ($curPage == 1) ? $d->rawQuery("select id, ten$lang, tenkhongdauvi, tenkhongdauen, photo, ngaytao, luotxem, mota$lang from #_news where $where order by noibat desc, stt, id desc limit 0,5", $params) : array();
 	$sqlNum = "select count(*) as 'num' from #_news where $where order by stt,id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
 	$total = $count['num'];

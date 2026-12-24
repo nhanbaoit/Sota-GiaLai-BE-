@@ -7,15 +7,14 @@
 
 <div class="content-main w-clear">
     <?php if (isset($news) && count($news) > 0) { ?>
-        <?php if ($isFirstPage && count($news) >= 5) {
-            $featured = $news[0];
-            $latestList = array_slice($news, 1, 4);
-            $gridList = array_slice($news, 5);
+        <?php if ($isFirstPage && isset($news_featured) && count($news_featured) >= 5) {
+            $featured = $news_featured[0];
+            $latestList = array_slice($news_featured, 1, 4);
         ?>
             <section class="editorial-hero">
                 <a class="editorial-featured" href="<?= $featured[$sluglang] ?>" title="<?= htmlspecialchars($featured['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
-                    <img onerror="this.src='<?= THUMBS ?>/760x480x1/assets/images/noimage.png';"
-                         src="<?= THUMBS ?>/760x480x1/<?= UPLOAD_NEWS_L . $featured['photo'] ?>"
+                    <img onerror="this.src='<?= THUMBS ?>/760x480x2/assets/images/noimage.png';"
+                         src="<?= THUMBS ?>/760x480x2/<?= UPLOAD_NEWS_L . $featured['photo'] ?>"
                          alt="<?= htmlspecialchars($featured['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
                     <div class="editorial-featured-overlay">
                         <span class="editorial-pill"><i class="dot"></i><?= htmlspecialchars($badgeLabel, ENT_QUOTES, 'UTF-8', false) ?></span>
@@ -34,8 +33,8 @@
                         <?php foreach ($latestList as $item) { ?>
                             <a class="editorial-latest-item" href="<?= $item[$sluglang] ?>" title="<?= htmlspecialchars($item['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
                                 <div class="editorial-latest-thumb">
-                                    <img onerror="this.src='<?= THUMBS ?>/160x160x1/assets/images/noimage.png';"
-                                         src="<?= THUMBS ?>/160x160x1/<?= UPLOAD_NEWS_L . $item['photo'] ?>"
+                                    <img onerror="this.src='<?= THUMBS ?>/160x160x2/assets/images/noimage.png';"
+                                         src="<?= THUMBS ?>/160x160x2/<?= UPLOAD_NEWS_L . $item['photo'] ?>"
                                          alt="<?= htmlspecialchars($item['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
                                 </div>
                                 <div class="editorial-latest-info">
@@ -52,24 +51,19 @@
                 </aside>
             </section>
 
-            <?php if (count($gridList) > 0) { ?>
-                <div class="editorial-section-head">
-                    <h2>Khám phá thêm</h2>
-                </div>
-            <?php } ?>
-        <?php } else {
-            $gridList = $news;
-        } ?>
+            <div class="editorial-section-head">
+                <h2>Tất cả bài viết</h2>
+            </div>
+        <?php } ?>
 
-        <?php if (count($gridList) > 0) { ?>
-            <div class="editorial-grid">
-                <?php foreach ($gridList as $v) { ?>
-                    <article class="editorial-card">
-                        <a class="editorial-card-thumb" href="<?= $v[$sluglang] ?>" title="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
-                            <img onerror="this.src='<?= THUMBS ?>/420x260x1/assets/images/noimage.png';"
-                                 src="<?= THUMBS ?>/420x260x1/<?= UPLOAD_NEWS_L . $v['photo'] ?>"
-                                 alt="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
-                        </a>
+        <div class="editorial-grid">
+            <?php foreach ($news as $v) { ?>
+                <article class="editorial-card">
+                    <a class="editorial-card-thumb" href="<?= $v[$sluglang] ?>" title="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
+                        <img onerror="this.src='<?= THUMBS ?>/420x260x2/assets/images/noimage.png';"
+                             src="<?= THUMBS ?>/420x260x2/<?= UPLOAD_NEWS_L . $v['photo'] ?>"
+                             alt="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
+                    </a>
                         <div class="editorial-card-body">
                             <span class="editorial-pill is-light"><i class="dot"></i><?= htmlspecialchars($badgeLabel, ENT_QUOTES, 'UTF-8', false) ?></span>
                             <h3 class="editorial-card-title">
@@ -84,7 +78,6 @@
                     </article>
                 <?php } ?>
             </div>
-        <?php } ?>
 
         <div class="clear"></div>
         <div class="pagination-home"><?= (isset($paging) && $paging != '') ? $paging : '' ?></div>
