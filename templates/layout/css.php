@@ -15,6 +15,15 @@
     }
     echo $css->getCss();
 ?>
+<?php
+    $rawH1Color = trim($optsetting['background']['color_main'] ?? '');
+    if ($rawH1Color === '' || strtolower(ltrim($rawH1Color, '#')) === '000000') {
+        $h1Color = '#b4852a';
+    } else {
+        $h1Color = (strpos($rawH1Color, '#') === 0) ? $rawH1Color : ('#' . $rawH1Color);
+    }
+?>
+<style>:root { --sota-h1-color: <?= htmlspecialchars($h1Color, ENT_QUOTES, 'UTF-8') ?>; }</style>
 
 <!-- Js Google Analytic -->
 <?= htmlspecialchars_decode($setting['analytics'] ?? '') ?>

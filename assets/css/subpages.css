@@ -71,7 +71,7 @@
 .subpage-container .title-main span {
   font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 800;
-  color: #111827;
+  color: var(--sota-h1-color, #b4852a);
   margin: 0 0 24px;
   line-height: 1.25;
   position: relative;
@@ -244,7 +244,7 @@
 .main_news {
   font-size: clamp(24px, 3vw, 34px);
   font-weight: 800;
-  color: #111827;
+  color: var(--sota-h1-color, #b4852a);
   margin: 0 0 10px;
   line-height: 1.28;
 }

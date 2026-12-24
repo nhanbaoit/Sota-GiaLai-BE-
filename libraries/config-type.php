@@ -80,7 +80,7 @@
     $config['setting']['toado'] = true;
     $config['setting']['slogan'] = false;
     $config['setting']['toado_iframe'] = true;
-    $config['setting']['mausac'] = false;
+    $config['setting']['mausac'] = true;
 
     /* Quản lý import */
     $config['import']['images'] = false;
