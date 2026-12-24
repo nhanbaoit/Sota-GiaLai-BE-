@@ -2,7 +2,7 @@
 if (!defined('SOURCES')) die("Error");
 
 /* 1. Trang tĩnh trang chủ */
-$heroStatic = $d->rawQueryOne("select ten$lang, mota$lang, noidung$lang from #_static where type = ? and hienthi > 0 limit 0,1", array('hero-home'));
+$heroStatic = $d->rawQueryOne("select ten$lang, mota$lang, noidung$lang, options from #_static where type = ? and hienthi > 0 limit 0,1", array('hero-home'));
 $ctaStatic = $d->rawQueryOne("select ten$lang, mota$lang, noidung$lang from #_static where type = ? and hienthi > 0 limit 0,1", array('cta-strip'));
 
 /* 2. Bảng giá tên miền */
