@@ -8,8 +8,11 @@
         "Tên miền & Hosting" => array(
             "news" => array("bang-gia-ten-mien", "goi-hosting")
         ),
-        "Dự án & Đối tác" => array(
-            "news" => array("du-an", "feedback"),
+        "Quản lý Dự án" => array(
+            "news" => array("du-an")
+        ),
+        "Đối tác & Khách hàng" => array(
+            "news" => array("feedback"),
             "photo" => array("doi-tac-truong", "doi-tac-dn", "hoat-dong")
         ),
         "Hình ảnh & Mạng xã hội" => array(

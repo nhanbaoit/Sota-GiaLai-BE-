@@ -43,7 +43,7 @@
 
     /* Khách hàng doanh nghiệp (Vòng ngoài Orbit) */
     $nametype = "doi-tac-dn";
-    $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Khách hàng Doanh nghiệp (Vòng ngoài)";
+    $config['photo']['man_photo'][$nametype]['title_main_photo'] = "KH Doanh nghiệp (Vòng ngoài)";
     $config['photo']['man_photo'][$nametype]['number_photo'] = 2;
     $config['photo']['man_photo'][$nametype]['images_photo'] = true;
     $config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
