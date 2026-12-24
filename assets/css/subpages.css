@@ -1,0 +1,416 @@
+/* =========================================================
+   SOTA Gia Lai — Subpages Styling (Gold / Dark / Clean Light)
+   ========================================================= */
+
+.subpage-shell {
+  padding-top: 96px;
+  padding-bottom: 72px;
+  background: #fafafa;
+  min-height: 70vh;
+}
+
+.subpage-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Breadcrumb */
+.breadCrumbs {
+  background: transparent;
+  padding: 16px 0 12px;
+  margin-bottom: 12px;
+}
+.breadCrumbs .wrap-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.breadCrumbs .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 13px;
+  color: #6b7280;
+}
+.breadCrumbs .breadcrumb-item + .breadcrumb-item::before {
+  content: "/";
+  margin-right: 8px;
+  color: #9ca3af;
+}
+.breadCrumbs .breadcrumb-item a {
+  color: #4b5563;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.breadCrumbs .breadcrumb-item a:hover,
+.breadCrumbs .breadcrumb-item.active {
+  color: #b4852a;
+  font-weight: 600;
+}
+
+/* Page Title */
+.subpage-container .title,
+.subpage-container .title-main h2,
+.subpage-container .title-main span {
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 24px;
+  line-height: 1.25;
+  position: relative;
+  padding-bottom: 14px;
+}
+.subpage-container .title::after,
+.subpage-container .title-main::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, #d4a843, #f3d078);
+  border-radius: 3px;
+  margin-top: 10px;
+}
+
+/* Product Grid */
+.loadkhung_product1.mainkhung_product {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.boxproduct_item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.boxproduct_item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(17, 24, 39, 0.08);
+  border-color: rgba(212, 168, 67, 0.6);
+}
+.boxproduct_img {
+  display: block;
+  aspect-ratio: 380 / 270;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+.boxproduct_img span,
+.boxproduct_img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.boxproduct_item:hover .boxproduct_img img {
+  transform: scale(1.04);
+}
+.boxproduct_info {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.boxproduct_name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.boxproduct_name a {
+  color: #111827;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.boxproduct_name a:hover {
+  color: #b4852a;
+}
+.boxproduct_price {
+  margin-top: auto;
+  font-size: 14px;
+  color: #6b7280;
+}
+.boxproduct_price span {
+  color: #b4852a;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+/* News & Services Grid */
+.subpage-container .content-main > .content-main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.subpage-container .news {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.subpage-container .news:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(17, 24, 39, 0.08);
+  border-color: rgba(212, 168, 67, 0.6);
+}
+.subpage-container .pic-news {
+  margin: 0;
+  aspect-ratio: 320 / 240;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+.subpage-container .pic-news img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.subpage-container .news:hover .pic-news img {
+  transform: scale(1.04);
+}
+.subpage-container .info-news {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.subpage-container .name-news {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+.subpage-container .name-news a {
+  color: #111827;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.subpage-container .name-news a:hover {
+  color: #b4852a;
+}
+.subpage-container .time-news {
+  font-size: 12.5px;
+  color: #9ca3af;
+  margin: 0 0 8px;
+}
+.subpage-container .desc-news {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Detail Articles & Product Detail */
+.main_news {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+#toc-content,
+.noidung_page,
+.noidung_page_product {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 28px 32px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #1f2937;
+  margin-bottom: 28px;
+}
+#toc-content img {
+  max-width: 100%;
+  height: auto !important;
+  border-radius: 10px;
+  margin: 14px auto;
+  display: block;
+}
+#toc-content h2,
+#toc-content h3 {
+  color: #111827;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+#toc-content ul,
+#toc-content ol {
+  padding-left: 22px;
+  margin-bottom: 16px;
+}
+.meta-toc {
+  background: #fffbeb;
+  border: 1px solid rgba(212, 168, 67, 0.4);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.meta-toc .icon_open {
+  font-weight: 700;
+  color: #92681b;
+  margin-bottom: 8px;
+}
+.meta-toc .toc-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.grid-pro-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.left-pro-detail img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.title-pro-detail {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 12px;
+}
+.attr-pro-detail {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+.attr-pro-detail li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.price-new-pro-detail {
+  font-size: 22px;
+  font-weight: 800;
+  color: #b4852a;
+}
+
+/* Other news & Pagination */
+.share.othernews {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 22px 26px;
+}
+.list-news-other {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+.list-news-other li {
+  margin-bottom: 8px;
+}
+.list-news-other a {
+  color: #374151;
+  text-decoration: none;
+}
+.list-news-other a:hover {
+  color: #b4852a;
+}
+
+.pagination-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.pagination-home .pagination {
+  display: flex;
+  list-style: none;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+}
+.pagination-home .page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+  text-decoration: none;
+  font-weight: 600;
+}
+.pagination-home .page-item.active .page-link {
+  background: #d4a843;
+  border-color: #d4a843;
+  color: #111827;
+}
+
+/* Contact page */
+.wrap-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 28px;
+}
+.form-contact .form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+@media (max-width: 991px) {
+  .loadkhung_product1.mainkhung_product,
+  .subpage-container .content-main > .content-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-pro-detail,
+  .wrap-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .loadkhung_product1.mainkhung_product,
+  .subpage-container .content-main > .content-main {
+    grid-template-columns: 1fr;
+  }
+  #toc-content,
+  .noidung_page,
+  .noidung_page_product {
+    padding: 18px;
+  }
+}

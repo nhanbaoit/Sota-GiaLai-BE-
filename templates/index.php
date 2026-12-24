@@ -13,9 +13,15 @@
         include TEMPLATE . LAYOUT . "menu.php";
     ?>
 
-    <main id="main-content">
-        <?php if ($source != 'index') include TEMPLATE . LAYOUT . "breadcrumb.php"; ?>
-        <?php include TEMPLATE . $template . "_tpl.php"; ?>
+    <main id="main-content" class="<?= ($source != 'index') ? 'subpage-shell' : '' ?>">
+        <?php if ($source != 'index') { ?>
+            <?php include TEMPLATE . LAYOUT . "breadcrumb.php"; ?>
+            <div class="subpage-container">
+                <?php include TEMPLATE . $template . "_tpl.php"; ?>
+            </div>
+        <?php } else { ?>
+            <?php include TEMPLATE . $template . "_tpl.php"; ?>
+        <?php } ?>
     </main>
 
     <?php

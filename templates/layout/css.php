@@ -11,6 +11,7 @@
     $css->setCss("./assets/css/sota-gialai.css");
     if ($source != 'index') {
         $css->setCss("./assets/css/font-awesome.css");
+        $css->setCss("./assets/css/subpages.css");
     }
     echo $css->getCss();
 ?>
