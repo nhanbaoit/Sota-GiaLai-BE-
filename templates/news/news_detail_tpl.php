@@ -14,7 +14,18 @@
         <ul class="toc-list toc_news" data-toc="article" data-toc-headings="h1, h2, h3"></ul>
     </div>
 </div>
-<div class="content-main w-clear" id="toc-content"><?= htmlspecialchars_decode($row_detail['noidung' . $lang]) ?></div>
+<?php
+    $articleContent = htmlspecialchars_decode($row_detail['noidung' . $lang]);
+    $fallbackAlt = htmlspecialchars($row_detail['ten' . $lang], ENT_QUOTES, 'UTF-8', false);
+    $articleContent = preg_replace_callback('/<img\b[^>]*>/i', function ($m) use ($fallbackAlt) {
+        $tag = $m[0];
+        if (!preg_match('/\balt\s*=/i', $tag)) {
+            return preg_replace('/\/?>$/', ' alt="' . $fallbackAlt . '"$0', $tag);
+        }
+        return preg_replace('/\balt\s*=\s*(["\'])\s*\1/i', 'alt="' . $fallbackAlt . '"', $tag);
+    }, $articleContent);
+?>
+<div class="content-main w-clear" id="toc-content"><?= $articleContent ?></div>
 <div>
     <!-- <img src="<?= $qrFile ?>" alt="" srcset=""> -->
 </div>
@@ -25,7 +36,7 @@
             <div class="zalo-share-button" data-href="<?= $func->getCurrentPageURL() ?>"
                 data-oaid="<?= ($optsetting['oaidzalo'] != '') ? $optsetting['oaidzalo'] : '579745863508352884' ?>"
                 data-layout="1" data-color="blue" data-customize=true>
-                <img width="20" height="20" src="../../assets/images/zalo1.png">
+                <img width="20" height="20" src="../../assets/images/zalo1.png" alt="Chia sẻ Zalo">
                 <span style="color: #fff; font-size: 11px; font-weight: 500;letter-spacing: 0.5px">Share</span>
             </div>
         </div>

@@ -3623,10 +3623,12 @@ select:focus-visible {
   padding-bottom: 32px;
   border-bottom: 1px solid rgba(20, 18, 12, 0.08);
 }
-.site-footer h4 {
+.site-footer h4,
+.site-footer .footer-col-title {
   color: var(--gold-text);
   margin: 0 0 14px;
   font-size: 12.5px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

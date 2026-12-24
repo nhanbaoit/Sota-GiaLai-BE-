@@ -47,7 +47,7 @@
 
         <div class="footer-grid">
             <div>
-                <h4>Tổng đài hỗ trợ</h4>
+                <div class="footer-col-title">Tổng đài hỗ trợ</div>
                 <ul class="footer-hotlines">
                     <li>
                         <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineMain) ?>"><span>Hotline</span><strong><?= htmlspecialchars($hotlineMain, ENT_QUOTES, 'UTF-8', false) ?></strong></a>
@@ -74,7 +74,7 @@
             </div>
 
             <div>
-                <h4>Dịch vụ cốt lõi</h4>
+                <div class="footer-col-title">Dịch vụ cốt lõi</div>
                 <ul>
                     <li><a href="<?= $anchorPrefix ?>#projects">Thiết kế Website chuẩn SEO</a></li>
                     <li><a href="<?= $anchorPrefix ?>#domain-pricing">Đăng ký Tên miền chính chủ</a></li>
@@ -84,7 +84,7 @@
             </div>
 
             <div>
-                <h4>Thông tin &amp; Quy trình</h4>
+                <div class="footer-col-title">Thông tin &amp; Quy trình</div>
                 <ul>
                     <li><a href="<?= $anchorPrefix ?>#process">Quy trình thiết kế 6 bước</a></li>
                     <li><a href="<?= $anchorPrefix ?>#why-sota">Năng lực &amp; Đối tác SOTA</a></li>
@@ -94,7 +94,7 @@
             </div>
 
             <div>
-                <h4>Hệ thống văn phòng</h4>
+                <div class="footer-col-title">Hệ thống văn phòng</div>
                 <ul>
                     <li><strong>MST / GPKD:</strong> <?= htmlspecialchars($mst, ENT_QUOTES, 'UTF-8', false) ?></li>
                     <li><strong>Trụ sở TP.HCM:</strong> <?= htmlspecialchars($truso, ENT_QUOTES, 'UTF-8', false) ?></li>

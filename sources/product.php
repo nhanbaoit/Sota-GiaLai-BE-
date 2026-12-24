@@ -115,10 +115,21 @@ if ($id != '') {
 	/* SEO */
 	$seoDB = $seo->getSeoDB($row_detail['id'], 'product', 'man', $row_detail['type']);
 	$seo->setSeo('h1', $row_detail['ten' . $lang]);
-	if (!empty($seoDB['title' . $seolang])) $seo->setSeo('title', $seoDB['title' . $seolang]);
-	else $seo->setSeo('title', $row_detail['ten' . $lang]);
+	if (!empty($seoDB['title' . $seolang])) {
+		$seo->setSeo('title', $seoDB['title' . $seolang]);
+	} else {
+		$fallbackTitle = $row_detail['ten' . $lang];
+		if (mb_strlen($fallbackTitle, 'UTF-8') < 40) $fallbackTitle .= ' | SOTA Gia Lai';
+		$seo->setSeo('title', $fallbackTitle);
+	}
 	if (!empty($seoDB['keywords' . $seolang])) $seo->setSeo('keywords', $seoDB['keywords' . $seolang]);
-	if (!empty($seoDB['description' . $seolang])) $seo->setSeo('description', $seoDB['description' . $seolang]);
+	if (!empty($seoDB['description' . $seolang])) {
+		$seo->setSeo('description', $seoDB['description' . $seolang]);
+	} else {
+		$fallbackDesc = trim(preg_replace('/\s+/', ' ', strip_tags(htmlspecialchars_decode(!empty($row_detail['mota' . $lang]) ? $row_detail['mota' . $lang] : $row_detail['noidung' . $lang]))));
+		if (mb_strlen($fallbackDesc, 'UTF-8') > 155) $fallbackDesc = mb_substr($fallbackDesc, 0, 152, 'UTF-8') . '...';
+		if ($fallbackDesc !== '') $seo->setSeo('description', $fallbackDesc);
+	}
 	$seo->setSeo('url', $func->getPageURL());
 	$img_json_bar = (isset($row_detail['options']) && $row_detail['options'] != '') ? json_decode($row_detail['options'], true) : null;
 	if ($img_json_bar == null || ($img_json_bar['p'] != $row_detail['photo'])) {
