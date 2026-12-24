@@ -52,10 +52,10 @@ foreach ($hosting_raw as $hr) {
 $hosting_specs = $d->rawQuery("select ten$lang, mota$lang from #_news where type = ? and hienthi > 0 order by stt, id asc", array('thong-so-hosting'));
 
 /* 5. Dịch vụ mở rộng (Bento Grid) */
-$bento_services = $d->rawQuery("select id, ten$lang, mota$lang, options from #_news where type = ? and hienthi > 0 order by stt, id asc", array('dich-vu-mo-rong'));
+$bento_services = $d->rawQuery("select id, ten$lang, mota$lang, photo, options from #_news where type = ? and hienthi > 0 order by stt, id asc", array('dich-vu-mo-rong'));
 
 /* 6. Quy trình thiết kế */
-$quytrinh = $d->rawQuery("select id, ten$lang, mota$lang from #_news where type = ? and hienthi > 0 order by stt, id asc", array('quy-trinh'));
+$quytrinh = $d->rawQuery("select id, ten$lang, mota$lang, photo from #_news where type = ? and hienthi > 0 order by stt, id asc", array('quy-trinh'));
 
 /* 7. Thành tựu (Stats) */
 $thanhtuu = $d->rawQuery("select id, ten$lang, options from #_news where type = ? and hienthi > 0 order by stt, id asc", array('thanh-tuu'));

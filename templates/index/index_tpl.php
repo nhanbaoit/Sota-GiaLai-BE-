@@ -345,7 +345,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 <article class="svc-bento-card <?= $sizeClass ?>">
                     <div class="svc-bento-visual" aria-hidden="true">
                         <?php if (!empty($bs['photo'])) { ?>
-                        <img src="<?= UPLOAD_NEWS_L . $bs['photo'] ?>" alt="<?= htmlspecialchars($bs['ten' . $lang]) ?>" style="max-width:100%;max-height:92px;object-fit:contain;border-radius:10px;display:block;" />
+                        <img src="<?= UPLOAD_NEWS_L . $bs['photo'] ?>" alt="<?= htmlspecialchars($bs['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" style="max-width:100%;max-height:92px;object-fit:contain;border-radius:10px;display:block;" />
                         <?php } else { ?>
                         <div class="bento-icon-stage">
                             <?php if ($iconKey === 'branding') { ?>
@@ -369,9 +369,9 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                         <?php } ?>
                     </div>
                     <div class="svc-bento-body">
-                        <h3><?= htmlspecialchars($bs['ten' . $lang]) ?></h3>
-                        <p><?= htmlspecialchars($bs['mota' . $lang]) ?></p>
-                        <a href="#contact" class="svc-bento-link"><?= htmlspecialchars($ctaLabel) ?> <span aria-hidden="true">&rsaquo;</span></a>
+                        <h3><?= htmlspecialchars($bs['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></h3>
+                        <p><?= htmlspecialchars($bs['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></p>
+                        <a href="#contact" class="svc-bento-link"><?= htmlspecialchars($ctaLabel, ENT_QUOTES, 'UTF-8', false) ?> <span aria-hidden="true">&rsaquo;</span></a>
                     </div>
                 </article>
                 <?php } ?>
@@ -393,7 +393,7 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                 <article class="morph-step <?= ($i === 0) ? 'is-active' : '' ?>" tabindex="0" data-step="<?= $i ?>">
                     <div class="morph-bg-art" aria-hidden="true">
                         <?php if (!empty($qt['photo'])) { ?>
-                        <img src="<?= UPLOAD_NEWS_L . $qt['photo'] ?>" alt="<?= htmlspecialchars($qt['ten' . $lang]) ?>" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                        <img src="<?= UPLOAD_NEWS_L . $qt['photo'] ?>" alt="<?= htmlspecialchars($qt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" style="width:100%;height:100%;object-fit:cover;display:block;" />
                         <?php } else { ?>
                         <svg viewBox="0 0 420 260" preserveAspectRatio="xMaxYMax slice">
                             <path fill="currentColor" fill-opacity="0.16" d="M0,185 C110,145 210,220 320,170 C365,150 395,162 420,152 L420,260 L0,260 Z" />
@@ -404,10 +404,10 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li√
                     </div>
                     <div class="morph-step-head">
                         <span class="morph-num"><?= $stepNum ?></span>
-                        <h3><?= htmlspecialchars($qt['ten' . $lang]) ?></h3>
+                        <h3><?= htmlspecialchars($qt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></h3>
                     </div>
                     <div class="morph-step-body">
-                        <p><?= htmlspecialchars($qt['mota' . $lang]) ?></p>
+                        <p><?= htmlspecialchars($qt['mota' . $lang], ENT_QUOTES, 'UTF-8', false) ?></p>
                     </div>
                 </article>
                 <?php } ?>
