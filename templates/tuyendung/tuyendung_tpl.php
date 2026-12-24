@@ -108,7 +108,12 @@
             <?php } ?>
         </div>
     <?php } else { ?>
-        <div class="alert alert-warning">Hiện chưa có vị trí tuyển dụng nào được mở.</div>
+        <div class="career-empty-state">
+            <div class="career-empty-icon"><i class="fas fa-paper-plane"></i></div>
+            <h3>Hiện chưa có đợt tuyển dụng mới tại chi nhánh Gia Lai</h3>
+            <p>Bạn vẫn có thể gửi CV ứng tuyển chủ động qua form bên dưới &mdash; bộ phận nhân sự SOTA sẽ lưu hồ sơ và liên hệ ngay khi có vị trí phù hợp.</p>
+            <a href="#apply-form" class="career-btn-gold">Gửi CV ứng tuyển chủ động</a>
+        </div>
     <?php } ?>
 </section>
 
@@ -250,10 +255,17 @@
                     <label for="ut-vitri">Vị trí ứng tuyển *</label>
                     <select id="ut-vitri" name="chude" required>
                         <option value="">-- Chọn vị trí --</option>
-                        <?php foreach ($jobs_all as $job) {
-                            $jn = $job['ten' . $lang];
-                        ?>
-                            <option value="<?= htmlspecialchars($jn, ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($jn, ENT_QUOTES, 'UTF-8', false) ?></option>
+                        <?php if (!empty($jobs_all)) { ?>
+                            <?php foreach ($jobs_all as $job) {
+                                $jn = $job['ten' . $lang];
+                            ?>
+                                <option value="<?= htmlspecialchars($jn, ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($jn, ENT_QUOTES, 'UTF-8', false) ?></option>
+                            <?php } ?>
+                        <?php } else { ?>
+                            <option value="Kinh doanh / Tư vấn giải pháp">Kinh doanh / Tư vấn giải pháp</option>
+                            <option value="Thiết kế Website / UI-UX">Thiết kế Website / UI-UX</option>
+                            <option value="Digital Marketing / Content SEO">Digital Marketing / Content SEO</option>
+                            <option value="Thực tập sinh">Thực tập sinh</option>
                         <?php } ?>
                         <option value="Vị trí khác">Vị trí khác</option>
                     </select>
