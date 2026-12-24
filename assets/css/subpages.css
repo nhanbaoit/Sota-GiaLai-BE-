@@ -747,6 +747,38 @@
   color: #ffffff;
 }
 
+/* Share & Zalo button */
+.subpage-container .share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.subpage-container .share.othernews {
+  display: block;
+}
+.subpage-container .zalo-share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0068ff;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.subpage-container .zalo-share-button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.subpage-container .zalo-share-button img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
 /* Contact page */
 .wrap-contact {
   display: grid;

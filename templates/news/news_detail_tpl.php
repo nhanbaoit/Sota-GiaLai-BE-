@@ -36,7 +36,7 @@
             <div class="zalo-share-button" data-href="<?= $func->getCurrentPageURL() ?>"
                 data-oaid="<?= ($optsetting['oaidzalo'] != '') ? $optsetting['oaidzalo'] : '579745863508352884' ?>"
                 data-layout="1" data-color="blue" data-customize=true>
-                <img width="20" height="20" src="../../assets/images/zalo1.png" alt="Chia sẻ Zalo">
+                <img width="20" height="20" src="assets/images/zalo1.png" alt="Chia sẻ Zalo">
                 <span style="color: #fff; font-size: 11px; font-weight: 500;letter-spacing: 0.5px">Share</span>
             </div>
         </div>
