@@ -45,18 +45,46 @@
 		$static = $d->rawQueryOne("select * from #_static where type = ? limit 0,1",array($type));
 
 		/* Post dữ liệu */
-		$data = (isset($_POST['data'])) ? $_POST['data'] : null;
-		if($data)
+		$data = (isset($_POST['data'])) ? $_POST['data'] : array();
+		foreach($data as $column => $value)
 		{
-			foreach($data as $column => $value)
-			{
-				$data[$column] = htmlspecialchars($value);
-			}
+			$data[$column] = htmlspecialchars($value);
+		}
 
-			$data['tenkhongdauvi'] = (isset($data['tenvi'])) ? $func->changeTitle($data['tenvi']) : '';
-			$data['tenkhongdauen'] = (isset($data['tenen'])) ? $func->changeTitle($data['tenen']) : '';
-			$data['hienthi'] = (isset($data['hienthi'])) ? 1 : 0;
-			$data['type'] = $type;
+		$data['tenkhongdauvi'] = (isset($data['tenvi'])) ? $func->changeTitle($data['tenvi']) : '';
+		$data['tenkhongdauen'] = (isset($data['tenen'])) ? $func->changeTitle($data['tenen']) : '';
+		$data['hienthi'] = (isset($data['hienthi'])) ? 1 : 0;
+		$data['type'] = $type;
+
+		/* Footer Links JSON config (stored cleanly outside htmlspecialchars loop) */
+		if(isset($config['static'][$type]['footer_links']) && $config['static'][$type]['footer_links'] == true)
+		{
+			$footerCfgPost = (isset($_POST['footer_cfg']) && is_array($_POST['footer_cfg'])) ? $_POST['footer_cfg'] : array();
+			$parseFooterCol = function($titleKey, $itemsKey) use ($footerCfgPost) {
+				$title = trim((string)($footerCfgPost[$titleKey] ?? ''));
+				$labels = (isset($footerCfgPost[$itemsKey]['label']) && is_array($footerCfgPost[$itemsKey]['label'])) ? $footerCfgPost[$itemsKey]['label'] : array();
+				$urls = (isset($footerCfgPost[$itemsKey]['url']) && is_array($footerCfgPost[$itemsKey]['url'])) ? $footerCfgPost[$itemsKey]['url'] : array();
+				$items = array();
+				$max = max(count($labels), count($urls));
+				for($i = 0; $i < $max; $i++)
+				{
+					$lbl = trim((string)($labels[$i] ?? ''));
+					$u = trim((string)($urls[$i] ?? ''));
+					if($lbl !== '' && $u !== '')
+					{
+						$items[] = array('label' => $lbl, 'url' => $u);
+					}
+				}
+				return array($title, $items);
+			};
+			list($c1Title, $c1Items) = $parseFooterCol('col1_title', 'col1_items');
+			list($c2Title, $c2Items) = $parseFooterCol('col2_title', 'col2_items');
+			$data['options'] = json_encode(array(
+				'col1_title' => $c1Title,
+				'col1_items' => $c1Items,
+				'col2_title' => $c2Title,
+				'col2_items' => $c2Items,
+			), JSON_UNESCAPED_UNICODE);
 		}
 
 		/* Post Seo */
@@ -133,7 +161,8 @@
 			if(
 				(isset($data['tenvi']) && $data['tenvi'] != '') || 
 				(isset($data['motavi']) && $data['motavi'] != '') || 
-				(isset($data['noidungvi']) && $data['noidungvi'] != ''))
+				(isset($data['noidungvi']) && $data['noidungvi'] != '') ||
+				(isset($data['options']) && $data['options'] != ''))
 			{
 				$data['ngaytao'] = time();
 

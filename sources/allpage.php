@@ -9,7 +9,31 @@ $logo = $d->rawQueryOne("select id, photo from #_photo where type = ? and act = 
 $splistmenu = $d->rawQuery("select ten$lang, tenkhongdauvi, id,photo from #_product_list where type = ? and hienthi > 0 order by stt,id desc", array('san-pham'));
 $dv_listmenu = $d->rawQuery("select ten$lang, tenkhongdauvi, id,photo from #_news_list where type = ? and hienthi > 0 order by stt,id desc", array('dich-vu'));
 
-$footer = $d->rawQueryOne("select ten$lang, noidung$lang from #_static where type = ? limit 0,1", array('footer'));
+$footer = $d->rawQueryOne("select ten$lang, noidung$lang, options, hienthi from #_static where type = ? limit 0,1", array('footer'));
+$footerDefaults = $config['static']['footer']['default_links'] ?? array();
+$footerOpt = (!empty($footer['options'])) ? json_decode($footer['options'], true) : null;
+if (!is_array($footerOpt) && !empty($footer['options'])) {
+    $footerOpt = json_decode(htmlspecialchars_decode($footer['options']), true);
+}
+$footerUseSaved = (is_array($footerOpt) && (!isset($footer['hienthi']) || (int)$footer['hienthi'] > 0));
+$footerCols = array(
+    array(
+        'title' => ($footerUseSaved && isset($footerOpt['col1_title']) && trim((string)$footerOpt['col1_title']) !== '')
+            ? trim((string)$footerOpt['col1_title'])
+            : ($footerDefaults['col1_title'] ?? 'Dịch vụ cốt lõi'),
+        'items' => ($footerUseSaved && isset($footerOpt['col1_items']) && is_array($footerOpt['col1_items']))
+            ? $footerOpt['col1_items']
+            : ($footerDefaults['col1_items'] ?? array()),
+    ),
+    array(
+        'title' => ($footerUseSaved && isset($footerOpt['col2_title']) && trim((string)$footerOpt['col2_title']) !== '')
+            ? trim((string)$footerOpt['col2_title'])
+            : ($footerDefaults['col2_title'] ?? 'Thông tin & Hỗ trợ'),
+        'items' => ($footerUseSaved && isset($footerOpt['col2_items']) && is_array($footerOpt['col2_items']))
+            ? $footerOpt['col2_items']
+            : ($footerDefaults['col2_items'] ?? array()),
+    ),
+);
 $social1 = $d->rawQuery("select ten$lang, photo, link from #_photo where type = ? and hienthi > 0 order by stt,id desc", array('mxh'));
 // $socialpage = $d->rawQuery("select ten$lang, photo, link,mota$lang from #_photo where type = ? and hienthi > 0 order by stt,id desc",array('social-page'));
 

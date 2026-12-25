@@ -73,7 +73,26 @@
     /* Footer */
     $nametype = "footer";
     $config['static'][$nametype]['title_main'] = "Footer";
-    $config['static'][$nametype]['tieude'] = true;
-    $config['static'][$nametype]['noidung'] = true;
-    $config['static'][$nametype]['noidung_cke'] = true;
+    $config['static'][$nametype]['tieude'] = false;
+    $config['static'][$nametype]['noidung'] = false;
+    $config['static'][$nametype]['noidung_cke'] = false;
+    $config['static'][$nametype]['footer_links'] = true;
+    $config['static'][$nametype]['default_links'] = array(
+        'col1_title' => 'Dịch vụ cốt lõi',
+        'col1_items' => array(
+            array('label' => 'Thiết kế Website chuẩn SEO', 'url' => '#projects'),
+            array('label' => 'Đăng ký Tên miền chính chủ', 'url' => '#domain-pricing'),
+            array('label' => 'Hosting NVMe SSD', 'url' => '#pricing'),
+            array('label' => 'Branding & Quảng cáo Google', 'url' => 'dich-vu'),
+            array('label' => 'Sản phẩm & Bảng giá', 'url' => 'san-pham'),
+        ),
+        'col2_title' => 'Thông tin & Hỗ trợ',
+        'col2_items' => array(
+            array('label' => 'Về SOTA Group', 'url' => 'gioi-thieu'),
+            array('label' => 'Quy trình thiết kế 6 bước', 'url' => '#process'),
+            array('label' => 'Tin tức & Kiến thức', 'url' => 'tin-tuc'),
+            array('label' => 'Tuyển dụng Gia Lai', 'url' => 'tuyen-dung'),
+            array('label' => 'Liên hệ & Báo giá', 'url' => 'lien-he'),
+        ),
+    );
 ?>

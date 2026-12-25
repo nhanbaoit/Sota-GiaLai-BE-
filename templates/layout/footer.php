@@ -73,27 +73,29 @@
                 </ul>
             </div>
 
+            <?php foreach ($footerCols as $fCol) { ?>
             <div>
-                <div class="footer-col-title">Dịch vụ cốt lõi</div>
+                <div class="footer-col-title"><?= htmlspecialchars($fCol['title'], ENT_QUOTES, 'UTF-8', false) ?></div>
                 <ul>
-                    <li><a href="<?= $anchorPrefix ?>#projects">Thiết kế Website chuẩn SEO</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#domain-pricing">Đăng ký Tên miền chính chủ</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#pricing">Hosting NVMe SSD</a></li>
-                    <li><a href="dich-vu">Branding &amp; Quảng cáo Google</a></li>
-                    <li><a href="san-pham">Sản phẩm &amp; Bảng giá</a></li>
+                    <?php if (!empty($fCol['items']) && is_array($fCol['items'])) { foreach ($fCol['items'] as $fItem) {
+                        $fLabel = trim((string)($fItem['label'] ?? ''));
+                        $fRawUrl = trim((string)($fItem['url'] ?? ''));
+                        if ($fLabel === '' || $fRawUrl === '') continue;
+                        $fIsExt = (stripos($fRawUrl, 'http://') === 0 || stripos($fRawUrl, 'https://') === 0);
+                        $fIsSpec = ($fIsExt || stripos($fRawUrl, 'mailto:') === 0 || stripos($fRawUrl, 'tel:') === 0);
+                        if ($fRawUrl[0] === '#') {
+                            $fHref = $anchorPrefix . $fRawUrl;
+                        } elseif ($fIsSpec) {
+                            $fHref = $fRawUrl;
+                        } else {
+                            $fHref = ltrim($fRawUrl, '/');
+                        }
+                    ?>
+                    <li><a href="<?= htmlspecialchars($fHref, ENT_QUOTES, 'UTF-8', false) ?>"<?= $fIsExt ? ' target="_blank" rel="noopener noreferrer"' : '' ?>><?= htmlspecialchars($fLabel, ENT_QUOTES, 'UTF-8', false) ?></a></li>
+                    <?php } } ?>
                 </ul>
             </div>
-
-            <div>
-                <div class="footer-col-title">Thông tin &amp; Hỗ trợ</div>
-                <ul>
-                    <li><a href="gioi-thieu">Về SOTA Group</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#process">Quy trình thiết kế 6 bước</a></li>
-                    <li><a href="tin-tuc">Tin tức &amp; Kiến thức</a></li>
-                    <li><a href="tuyen-dung">Tuyển dụng Gia Lai</a></li>
-                    <li><a href="lien-he">Liên hệ &amp; Báo giá</a></li>
-                </ul>
-            </div>
+            <?php } ?>
 
             <div>
                 <div class="footer-col-title">Hệ thống văn phòng</div>
