@@ -42,70 +42,75 @@
         </div>
     </div>
 
-    <?php if (!empty($jobs_all)) { ?>
-        <?php if (!empty($job_lists)) { ?>
+    <?php if (!empty($jobs_all)) {
+        $careerGroups = array();
+        if (!empty($job_lists)) {
+            foreach ($job_lists as $jl) {
+                $lid = (int)$jl['id'];
+                if (!empty($jobs_by_list[$lid])) {
+                    $careerGroups[] = array(
+                        'key' => 'group-' . $lid,
+                        'title' => $jl['ten' . $lang],
+                        'jobs' => $jobs_by_list[$lid],
+                    );
+                }
+            }
+            if (!empty($jobs_by_list[0])) {
+                $careerGroups[] = array(
+                    'key' => 'group-0',
+                    'title' => 'Các vị trí khác',
+                    'jobs' => $jobs_by_list[0],
+                );
+            }
+        } else {
+            $careerGroups[] = array(
+                'key' => 'group-all',
+                'title' => '',
+                'jobs' => $jobs_all,
+            );
+        }
+    ?>
+        <?php if (!empty($job_lists) && !empty($careerGroups)) { ?>
             <div class="subpage-filter-pills career-filter-bar" role="tablist" aria-label="Lọc nhóm vị trí">
                 <button type="button" class="filter-pill is-active" data-job-filter="all">Tất cả (<?= count($jobs_all) ?>)</button>
-                <?php foreach ($job_lists as $jl) {
-                    $cnt = isset($jobs_by_list[(int)$jl['id']]) ? count($jobs_by_list[(int)$jl['id']]) : 0;
-                    if ($cnt === 0) continue;
-                ?>
-                    <button type="button" class="filter-pill" data-job-filter="group-<?= (int)$jl['id'] ?>">
-                        <?= htmlspecialchars($jl['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?> (<?= $cnt ?>)
+                <?php foreach ($careerGroups as $cg) { ?>
+                    <button type="button" class="filter-pill" data-job-filter="<?= htmlspecialchars($cg['key'], ENT_QUOTES, 'UTF-8', false) ?>">
+                        <?= htmlspecialchars($cg['title'], ENT_QUOTES, 'UTF-8', false) ?> (<?= count($cg['jobs']) ?>)
                     </button>
                 <?php } ?>
             </div>
+        <?php } ?>
 
-            <?php foreach ($job_lists as $jl) {
-                $lid = (int)$jl['id'];
-                $groupJobs = $jobs_by_list[$lid] ?? array();
-                if (empty($groupJobs)) continue;
-            ?>
-                <div class="career-group-block" data-job-group="group-<?= $lid ?>">
-                    <h3 class="career-group-title"><?= htmlspecialchars($jl['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></h3>
-                    <div class="career-jobs-grid">
-                        <?php foreach ($groupJobs as $job) {
-                            $jopt = (!empty($job['options'])) ? json_decode($job['options'], true) : array();
-                            $hinhthuc = !empty($jopt['hinhthuc']) ? $jopt['hinhthuc'] : 'Full-time';
-                            $thunhap = !empty($jopt['thunhap']) ? $jopt['thunhap'] : 'Thỏa thuận';
-                            $jobName = $job['ten' . $lang];
-                        ?>
-                            <article class="career-job-card">
-                                <div class="career-job-main">
-                                    <div class="career-job-tags">
-                                        <span class="career-tag"><?= htmlspecialchars($hinhthuc, ENT_QUOTES, 'UTF-8', false) ?></span>
-                                        <span class="career-tag is-gold"><?= htmlspecialchars($thunhap, ENT_QUOTES, 'UTF-8', false) ?></span>
-                                    </div>
-                                    <h4 class="career-job-title">
-                                        <a href="<?= $job[$sluglang] ?>" title="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a>
-                                    </h4>
-                                    <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
-                                </div>
-                                <div class="career-job-actions">
-                                    <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Xem chi tiết &rarr;</a>
-                                    <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển</button>
-                                </div>
-                            </article>
-                        <?php } ?>
-                    </div>
-                </div>
-            <?php } ?>
-        <?php } else { ?>
-            <div class="career-jobs-grid">
-                <?php foreach ($jobs_all as $job) {
-                    $jobName = $job['ten' . $lang];
-                ?>
-                    <article class="career-job-card">
-                        <div class="career-job-main">
-                            <h4 class="career-job-title"><a href="<?= $job[$sluglang] ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a></h4>
-                            <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
-                        </div>
-                        <div class="career-job-actions">
-                            <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Xem chi tiết &rarr;</a>
-                            <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển</button>
-                        </div>
-                    </article>
+        <?php foreach ($careerGroups as $cg) { ?>
+            <div class="career-group-block" data-job-group="<?= htmlspecialchars($cg['key'], ENT_QUOTES, 'UTF-8', false) ?>">
+                <?php if ($cg['title'] !== '') { ?>
+                    <h3 class="career-group-title"><?= htmlspecialchars($cg['title'], ENT_QUOTES, 'UTF-8', false) ?></h3>
                 <?php } ?>
+                <div class="career-jobs-grid">
+                    <?php foreach ($cg['jobs'] as $job) {
+                        $jopt = (!empty($job['options'])) ? json_decode($job['options'], true) : array();
+                        $hinhthuc = !empty($jopt['hinhthuc']) ? $jopt['hinhthuc'] : 'Full-time';
+                        $thunhap = !empty($jopt['thunhap']) ? $jopt['thunhap'] : 'Thỏa thuận';
+                        $jobName = $job['ten' . $lang];
+                    ?>
+                        <article class="career-job-card">
+                            <div class="career-job-main">
+                                <div class="career-job-tags">
+                                    <span class="career-tag"><?= htmlspecialchars($hinhthuc, ENT_QUOTES, 'UTF-8', false) ?></span>
+                                    <span class="career-tag is-gold"><?= htmlspecialchars($thunhap, ENT_QUOTES, 'UTF-8', false) ?></span>
+                                </div>
+                                <h4 class="career-job-title">
+                                    <a href="<?= $job[$sluglang] ?>" title="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?></a>
+                                </h4>
+                                <p class="career-job-desc"><?= htmlspecialchars(strip_tags(htmlspecialchars_decode($job['mota' . $lang])), ENT_QUOTES, 'UTF-8', false) ?></p>
+                            </div>
+                            <div class="career-job-actions">
+                                <a class="career-detail-link" href="<?= $job[$sluglang] ?>">Xem chi tiết &rarr;</a>
+                                <button type="button" class="career-apply-trigger" data-apply-job="<?= htmlspecialchars($jobName, ENT_QUOTES, 'UTF-8', false) ?>">Ứng tuyển</button>
+                            </div>
+                        </article>
+                    <?php } ?>
+                </div>
             </div>
         <?php } ?>
     <?php } else { ?>
