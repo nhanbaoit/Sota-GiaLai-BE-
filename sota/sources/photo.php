@@ -269,38 +269,39 @@
 
 			if($numberPhoto && $dataMultiTemp)
 			{
-				for($i=0;$i<count($dataMultiTemp);$i++)
+				$inserted = 0;
+				foreach($dataMultiTemp as $i => $rowMulti)
 				{
-					$dataMulti = $dataMultiTemp[$i];
-					$dataMulti['hienthi'] = (isset($dataMultiTemp[$i]['hienthi'])) ? 1 : 0;
+					$dataMulti = $rowMulti;
+					$dataMulti['hienthi'] = (isset($rowMulti['hienthi'])) ? 1 : 0;
 					$dataMulti['type'] = $type;
 					$dataMulti['act'] = 'photo_multi';
 
 					if(isset($config['photo']['man_photo'][$type]['images_photo']) && $config['photo']['man_photo'][$type]['images_photo'] == true)
 					{
-						if(isset($_FILES["file".$i]))
+						if(!empty($_FILES["file".$i]["name"]))
 						{
 							$file_name = $func->uploadName($_FILES["file".$i]["name"]);
 							if($photo = $func->uploadImage("file".$i, $config['photo']['man_photo'][$type]['img_type_photo'], UPLOAD_PHOTO,$file_name.$i))
 							{
-								$dataMulti['photo'] = $photo;								
+								$dataMulti['photo'] = $photo;
 							}
 						}
-						if(!$d->insert('photo',$dataMulti)) $func->transfer("Lưu dữ liệu bị lỗi", "index.php?com=photo&act=man_photo&type=".$type."&p=".$curPage, false);
 					}
-					else
+
+					$hasContent = !empty($dataMulti['photo'])
+						|| (!empty($dataMulti['tenvi']) && trim($dataMulti['tenvi']) !== '')
+						|| (!empty($dataMulti['tenen']) && trim($dataMulti['tenen']) !== '')
+						|| (!empty($dataMulti['link']) && trim($dataMulti['link']) !== '')
+						|| (!empty($dataMulti['link_video']) && trim($dataMulti['link_video']) !== '');
+
+					if($hasContent)
 					{
-						if(
-							(isset($dataMulti['tenvi']) && $dataMulti['tenvi'] != '') || 
-							(isset($dataMulti['link']) && $dataMulti['link'] != '') || 
-							(isset($dataMulti['link_video']) && $dataMulti['link_video'] != '')
-						)
-						{
-							if(!$d->insert('photo',$dataMulti)) $func->transfer("Lưu dữ liệu bị lỗi", "index.php?com=photo&act=man_photo&type=".$type."&p=".$curPage, false);
-						}
+						if(!$d->insert('photo',$dataMulti)) $func->transfer("Lưu dữ liệu bị lỗi", "index.php?com=photo&act=man_photo&type=".$type."&p=".$curPage, false);
+						$inserted++;
 					}
 				}
-				$func->redirect("index.php?com=photo&act=man_photo&type=".$type."&p=".$curPage);
+				if($inserted > 0) $func->redirect("index.php?com=photo&act=man_photo&type=".$type."&p=".$curPage);
 			}
 			$func->transfer("Dữ liệu rỗng", "index.php?com=photo&act=man_photo&type=".$type."&p=".$curPage, false);
 		}

@@ -30,7 +30,7 @@ $config['photo']['photo_static'][$nametype]['img_type'] = '.jpg|.gif|.png|.jpeg|
 /* Đối tác trường học (Vòng trong Orbit) */
 $nametype = "doi-tac-truong";
 $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Đối tác Trường học";
-$config['photo']['man_photo'][$nametype]['number_photo'] = 2;
+$config['photo']['man_photo'][$nametype]['number_photo'] = 1;
 $config['photo']['man_photo'][$nametype]['images_photo'] = true;
 $config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
 $config['photo']['man_photo'][$nametype]['link_photo'] = false;
@@ -44,7 +44,7 @@ $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jp
 /* Khách hàng doanh nghiệp (Vòng ngoài Orbit) */
 $nametype = "doi-tac-dn";
 $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Khách Hàng Doanh nghiệp";
-$config['photo']['man_photo'][$nametype]['number_photo'] = 2;
+$config['photo']['man_photo'][$nametype]['number_photo'] = 1;
 $config['photo']['man_photo'][$nametype]['images_photo'] = true;
 $config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
 $config['photo']['man_photo'][$nametype]['link_photo'] = false;
@@ -58,7 +58,7 @@ $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jp
 /* Hoạt động & Đội ngũ SOTA */
 $nametype = "hoat-dong";
 $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Hoạt động & Đội ngũ";
-$config['photo']['man_photo'][$nametype]['number_photo'] = 2;
+$config['photo']['man_photo'][$nametype]['number_photo'] = 1;
 $config['photo']['man_photo'][$nametype]['images_photo'] = true;
 $config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
 $config['photo']['man_photo'][$nametype]['link_photo'] = false;

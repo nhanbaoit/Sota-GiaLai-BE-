@@ -61,9 +61,9 @@ $quytrinh = $d->rawQuery("select id, ten$lang, mota$lang, photo from #_news wher
 $thanhtuu = $d->rawQuery("select id, ten$lang, options from #_news where type = ? and hienthi > 0 order by stt, id asc", array('thanh-tuu'));
 
 /* 8. Đối tác & Hoạt động */
-$doitac_truong = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 order by stt, id asc", array('doi-tac-truong', 'photo_static'));
-$doitac_dn = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 order by stt, id asc", array('doi-tac-dn', 'photo_static'));
-$hoatdong = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 order by stt, id asc", array('hoat-dong', 'photo_static'));
+$doitac_truong = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 and photo <> '' order by stt, id asc", array('doi-tac-truong', 'photo_static'));
+$doitac_dn = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 and photo <> '' order by stt, id asc", array('doi-tac-dn', 'photo_static'));
+$hoatdong = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 and photo <> '' order by stt, id asc", array('hoat-dong', 'photo_static'));
 
 /* 9. Cảm nhận khách hàng (chia 3 cột) */
 $kh = $d->rawQuery("select ten$lang, mota$lang, diachi, options from #_news where type = ? and hienthi > 0 order by stt, id asc", array('feedback'));

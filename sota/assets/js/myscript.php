@@ -1117,13 +1117,18 @@ $(document).ready(function() {
         confirmDialog("delete-all", "Bạn có chắc muốn xóa những mục này ?", url);
     });
 
-    /* Load name input file */
+    /* Load name input file & preview image */
     $('body').on('change', '.custom-file input[type=file]', function() {
         var fileName = $(this).val();
         fileName = fileName.substr(fileName.lastIndexOf('\\') + 1, fileName.length);
+        var $formGroup = $(this).closest("div.form-group");
         $(this).siblings('label').html(fileName);
-        $(this).parents("div.form-group").children(".change-photo").find("b.text-sm").html(fileName);
-        $(this).parents("div.form-group").children(".change-file").find("b.text-sm").html(fileName);
+        $formGroup.find(".change-photo b.text-sm, .change-file b.text-sm").html(fileName);
+
+        var $previewImg = $formGroup.find(".change-photo img.img-upload");
+        if ($previewImg.length && this.files && this.files[0]) {
+            readImage($(this), $previewImg);
+        }
     });
 
     /* Change status */
