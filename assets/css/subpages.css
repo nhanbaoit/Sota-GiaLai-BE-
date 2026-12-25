@@ -178,27 +178,75 @@
 }
 .boxproduct_img {
   position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #fdfaf2;
+  background: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid #f2ede2;
+}
+.boxproduct_img.is-placeholder {
+  padding: 0;
+  border-bottom: none;
 }
 .boxproduct_placeholder {
   width: 100%;
   height: 100%;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 8px;
-  background: linear-gradient(135deg, #fdfaf2 0%, #f7ecd1 100%);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212, 168, 67, 0.16), transparent 58%),
+    linear-gradient(135deg, #fdfaf2 0%, #f6e9c8 100%);
   color: #b4852a;
 }
-.boxproduct_placeholder span {
-  font-size: 11.5px;
+.boxproduct_ph_icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(180, 133, 42, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(146, 104, 27, 0.08);
+}
+.boxproduct_ph_title {
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #92681b;
+  letter-spacing: 0.03em;
+  color: #7c5614;
+}
+.boxproduct_ph_sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8f7748;
+  line-height: 1.4;
+}
+.boxproduct_meta_top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 6px;
+}
+.boxproduct_featured_tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #14120c;
+  color: #f3d27a;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .boxproduct_eyebrow {
   display: inline-block;
@@ -207,17 +255,52 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #b4852a;
-  margin-bottom: 5px;
 }
 .boxproduct_img img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 0.35s ease;
 }
 .boxproduct_item:hover .boxproduct_img img {
-  transform: scale(1.04);
+  transform: scale(1.03);
+}
+.boxproduct_item.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: stretch;
+  border-color: rgba(212, 168, 67, 0.45);
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.05);
+}
+.boxproduct_item.is-featured .boxproduct_img {
+  aspect-ratio: auto;
+  min-height: 280px;
+  height: 100%;
+  padding: 14px;
+  border-bottom: none;
+  border-right: 1px solid #f2ede2;
+}
+.boxproduct_item.is-featured .boxproduct_img.is-placeholder {
+  padding: 0;
+  border-right: none;
+}
+.boxproduct_item.is-featured .boxproduct_info {
+  padding: 26px 28px;
+}
+.boxproduct_item.is-featured .boxproduct_name {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+.boxproduct_item.is-featured .boxproduct_desc {
+  -webkit-line-clamp: 4;
+  font-size: 14.5px;
+  margin-bottom: 20px;
+}
+.boxproduct_item.is-featured .boxproduct_price .price-value {
+  font-size: 19px;
 }
 .boxproduct_info {
   padding: 18px 20px 20px;
@@ -1281,6 +1364,34 @@
   .loadkhung_product1.mainkhung_product,
   .editorial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .boxproduct_item.is-featured {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .boxproduct_item.is-featured .boxproduct_img {
+    aspect-ratio: 3 / 2;
+    min-height: 0;
+    height: auto;
+    padding: 10px;
+    border-right: none;
+    border-bottom: 1px solid #f2ede2;
+  }
+  .boxproduct_item.is-featured .boxproduct_info {
+    padding: 18px 20px 20px;
+  }
+  .boxproduct_item.is-featured .boxproduct_name {
+    font-size: 16.5px;
+    margin-bottom: 8px;
+  }
+  .boxproduct_item.is-featured .boxproduct_desc {
+    -webkit-line-clamp: 2;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+  .boxproduct_item.is-featured .boxproduct_price .price-value {
+    font-size: 16px;
   }
   .editorial-hero,
   .grid-pro-detail,

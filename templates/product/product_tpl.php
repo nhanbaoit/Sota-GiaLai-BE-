@@ -14,6 +14,39 @@
             $catNameMap[(int)$catItem['id']] = $catItem['ten' . $lang];
         }
     }
+    $curPageNum = max(1, (int)($curPage ?? 1));
+    $totalVisibleProducts = (isset($product) && is_array($product)) ? count($product) : 0;
+    $useFeaturedFirst = ($source !== 'search' && empty($pro_list) && $curPageNum === 1 && $totalVisibleProducts >= 4 && ($totalVisibleProducts % 3 === 1));
+
+    $buildPlaceholderMeta = function ($catBadge, $titleText) {
+        $haystack = mb_strtolower($catBadge . ' ' . $titleText, 'UTF-8');
+        if (strpos($haystack, 'email') !== false || strpos($haystack, 'hosting') !== false || strpos($haystack, 'server') !== false) {
+            return array(
+                'svg' => '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
+                'title' => $catBadge !== '' ? $catBadge : 'Hosting & Email Server',
+                'sub' => 'Hạ tầng Cloud & Email doanh nghiệp',
+            );
+        }
+        if (strpos($haystack, 'phần mềm') !== false || strpos($haystack, 'app') !== false || strpos($haystack, 'giải pháp') !== false) {
+            return array(
+                'svg' => '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+                'title' => $catBadge !== '' ? $catBadge : 'Phần mềm & Giải pháp Số',
+                'sub' => 'Phát triển theo quy trình riêng',
+            );
+        }
+        if (strpos($haystack, 'thương hiệu') !== false || strpos($haystack, 'branding') !== false || strpos($haystack, 'profile') !== false) {
+            return array(
+                'svg' => '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+                'title' => $catBadge !== '' ? $catBadge : 'Combo Thương hiệu & Profile',
+                'sub' => 'Thiết kế nhận diện chuyên nghiệp',
+            );
+        }
+        return array(
+            'svg' => '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+            'title' => $catBadge !== '' ? $catBadge : 'SOTA GIA LAI',
+            'sub' => 'Giải pháp website & chuyển đổi số',
+        );
+    };
 ?>
 
 <?php if (!empty($splistmenu)) { ?>
@@ -36,27 +69,38 @@
                 $priceHtml = (!empty($v['gia']) && (float)$v['gia'] > 0) ? $func->format_money($v['gia']) : 'Liên hệ báo giá';
                 $hasPhoto = (!empty($v['photo']) && is_file(UPLOAD_PRODUCT_L . $v['photo']));
                 $safeTitle = htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false);
+                $isFeaturedCard = ($useFeaturedFirst && (int)$k === 0);
+                $phMeta = $buildPlaceholderMeta($catBadge, (string)($v['ten' . $lang] ?? ''));
             ?>
-                <article class="boxproduct_item">
-                    <a class="boxproduct_img" href="<?= $v['tenkhongdauvi'] ?>" title="<?= $safeTitle ?>">
+                <article class="boxproduct_item<?= $isFeaturedCard ? ' is-featured' : '' ?>">
+                    <a class="boxproduct_img<?= $hasPhoto ? '' : ' is-placeholder' ?>" href="<?= $v['tenkhongdauvi'] ?>" title="<?= $safeTitle ?>">
                         <?php if ($hasPhoto) { ?>
-                            <img onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
-                                 src="<?= THUMBS ?>/480x300x2/<?= UPLOAD_PRODUCT_L . $v['photo'] ?>"
-                                 alt="<?= $safeTitle ?>" />
+                            <img onerror="this.style.display='none';var p=this.closest('.boxproduct_img');if(p)p.classList.add('is-placeholder');if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+                                 src="<?= THUMBS ?>/540x360x2/<?= UPLOAD_PRODUCT_L . $v['photo'] ?>"
+                                 alt="<?= $safeTitle ?>" loading="lazy" />
                             <div class="boxproduct_placeholder" style="display:none;" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                                <span>SOTA GIA LAI</span>
+                                <span class="boxproduct_ph_icon"><?= $phMeta['svg'] ?></span>
+                                <strong class="boxproduct_ph_title"><?= htmlspecialchars($phMeta['title'], ENT_QUOTES, 'UTF-8', false) ?></strong>
+                                <span class="boxproduct_ph_sub"><?= htmlspecialchars($phMeta['sub'], ENT_QUOTES, 'UTF-8', false) ?></span>
                             </div>
                         <?php } else { ?>
                             <div class="boxproduct_placeholder" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                                <span>SOTA GIA LAI</span>
+                                <span class="boxproduct_ph_icon"><?= $phMeta['svg'] ?></span>
+                                <strong class="boxproduct_ph_title"><?= htmlspecialchars($phMeta['title'], ENT_QUOTES, 'UTF-8', false) ?></strong>
+                                <span class="boxproduct_ph_sub"><?= htmlspecialchars($phMeta['sub'], ENT_QUOTES, 'UTF-8', false) ?></span>
                             </div>
                         <?php } ?>
                     </a>
                     <div class="boxproduct_info">
-                        <?php if ($showEyebrow) { ?>
-                            <span class="boxproduct_eyebrow"><?= htmlspecialchars($catBadge, ENT_QUOTES, 'UTF-8', false) ?></span>
+                        <?php if ($showEyebrow || $isFeaturedCard) { ?>
+                            <div class="boxproduct_meta_top">
+                                <?php if ($isFeaturedCard) { ?>
+                                    <span class="boxproduct_featured_tag">Gói tiêu biểu</span>
+                                <?php } ?>
+                                <?php if ($showEyebrow) { ?>
+                                    <span class="boxproduct_eyebrow"><?= htmlspecialchars($catBadge, ENT_QUOTES, 'UTF-8', false) ?></span>
+                                <?php } ?>
+                            </div>
                         <?php } ?>
                         <h2 class="boxproduct_name">
                             <a href="<?= $v['tenkhongdauvi'] ?>" title="<?= $safeTitle ?>"><?= $v['ten' . $lang] ?></a>
