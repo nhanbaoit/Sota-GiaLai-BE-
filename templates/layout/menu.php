@@ -63,25 +63,35 @@
                 <li class="nav-item has-dropdown">
                     <a href="dich-vu" class="nav-link" aria-haspopup="true" aria-expanded="false">BRANDING</a>
                     <ul class="nav-dropdown" aria-label="Menu con Branding">
-                        <li><a href="phat-trien-web">Phát Triển Web</a></li>
-                        <li><a href="cai-tao-website-cu">Cải tạo Website cũ</a></li>
-                        <li><a href="dich-vu-thiet-ke-profile-cong-ty">Thiết kế hồ sơ năng lực</a></li>
-                        <li><a href="phat-trien-app">Phát triển App</a></li>
-                        <li><a href="dich-vu-quang-cao">Quảng Cáo</a></li>
-                        <li><a href="build-social">Build Social</a></li>
-                        <li><a href="tu-van-quang-cao-thuong-hieu">Quảng cáo thương hiệu</a></li>
-                        <li><a href="an-pham-marketing">Ấn phẩm Marketing</a></li>
-                        <li><a href="digital-marketing">Digital Marketing</a></li>
+                        <?php if (!empty($brandingMenuItems)) {
+                            foreach ($brandingMenuItems as $bm) { ?>
+                            <li><a href="<?= htmlspecialchars($bm['tenkhongdauvi'], ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($bm['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></a></li>
+                        <?php } } else { ?>
+                            <li><a href="phat-trien-web">Phát Triển Web</a></li>
+                            <li><a href="cai-tao-website-cu">Cải tạo Website cũ</a></li>
+                            <li><a href="dich-vu-thiet-ke-profile-cong-ty">Thiết kế hồ sơ năng lực</a></li>
+                            <li><a href="phat-trien-app">Phát triển App</a></li>
+                            <li><a href="dich-vu-quang-cao">Quảng Cáo</a></li>
+                            <li><a href="build-social">Build Social</a></li>
+                            <li><a href="tu-van-quang-cao-thuong-hieu">Quảng cáo thương hiệu</a></li>
+                            <li><a href="an-pham-marketing">Ấn phẩm Marketing</a></li>
+                            <li><a href="digital-marketing">Digital Marketing</a></li>
+                        <?php } ?>
                     </ul>
                 </li>
 
                 <li class="nav-item has-dropdown">
                     <a href="san-pham" class="nav-link" aria-haspopup="true" aria-expanded="false">GIẢI PHÁP +</a>
                     <ul class="nav-dropdown nav-dropdown--caps" aria-label="Menu con Giải pháp">
-                        <li><a href="thiet-ke-web-tron-goi-sota-group">THIẾT KẾ WEBSITE</a></li>
-                        <li><a href="thiet-ke-profile-cong-ty">THIẾT KẾ HỒ SƠ NĂNG LỰC</a></li>
-                        <li><a href="thiet-ke-phan-mem">THIẾT KẾ PHẦN MỀM</a></li>
-                        <li><a href="dich-vu-thiet-ke-app-di-dong-tron-goi">PHÁT TRIỂN APP MOBILE</a></li>
+                        <?php if (!empty($splistmenu)) {
+                            foreach ($splistmenu as $spCat) { ?>
+                            <li><a href="<?= htmlspecialchars($spCat['tenkhongdauvi'], ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($spCat['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></a></li>
+                        <?php } } else { ?>
+                            <li><a href="thiet-ke-web-tron-goi-sota-group">THIẾT KẾ WEBSITE</a></li>
+                            <li><a href="thiet-ke-profile-cong-ty">THIẾT KẾ HỒ SƠ NĂNG LỰC</a></li>
+                            <li><a href="thiet-ke-phan-mem">THIẾT KẾ PHẦN MỀM</a></li>
+                            <li><a href="dich-vu-thiet-ke-app-di-dong-tron-goi">PHÁT TRIỂN APP MOBILE</a></li>
+                        <?php } ?>
                     </ul>
                 </li>
 
@@ -152,9 +162,14 @@
                 <li class="nav-item has-dropdown">
                     <a href="quan-tri" class="nav-link" aria-haspopup="true" aria-expanded="false">QUẢN TRỊ</a>
                     <ul class="nav-dropdown nav-dropdown--compact" aria-label="Menu con Quản trị">
-                        <li><a href="quan-tri">Quản trị website</a></li>
-                        <li><a href="seo-fanpage-facebook-len-google">Quản trị fanpage</a></li>
-                        <li><a href="quan-tri-zalo-oa">Quản trị Zalo OA</a></li>
+                        <?php if (!empty($quantriMenuItems)) {
+                            foreach ($quantriMenuItems as $qm) { ?>
+                            <li><a href="<?= htmlspecialchars($qm['tenkhongdauvi'], ENT_QUOTES, 'UTF-8', false) ?>"><?= htmlspecialchars($qm['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?></a></li>
+                        <?php } } else { ?>
+                            <li><a href="quan-tri">Quản trị website</a></li>
+                            <li><a href="seo-fanpage-facebook-len-google">Quản trị fanpage</a></li>
+                            <li><a href="quan-tri-zalo-oa">Quản trị Zalo OA</a></li>
+                        <?php } ?>
                     </ul>
                 </li>
 
@@ -189,7 +204,7 @@
 
         <div class="header-actions">
             <a href="tel:<?= preg_replace('/[^0-9]/', '', $hotlineMain) ?>" class="header-hotline" title="Hotline tư vấn Gia Lai">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
                 <span><?= htmlspecialchars($hotlineMain, ENT_QUOTES, 'UTF-8', false) ?></span>

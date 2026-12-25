@@ -108,16 +108,20 @@ if ($id != '') {
 	if (!empty($seoDB['description' . $seolang])) $seo->setSeo('description', $seoDB['description' . $seolang]);
 	else $seo->setSeo('description', 'Dịch vụ ' . $news_list['ten' . $lang] . ' chuyên nghiệp tại SOTA Gia Lai — chuẩn SEO, tối ưu chuyển đổi và hỗ trợ kỹ thuật 24/7.');
 	$seo->setSeo('url', $func->getPageURL());
-	$img_json_bar = (isset($news_list['options']) && $news_list['options'] != '') ? json_decode($news_list['options'], true) : null;
-	if ($img_json_bar == null || ($img_json_bar['p'] != $news_list['photo'])) {
-		$img_json_bar = $func->getImgSize($news_list['photo'], UPLOAD_NEWS_L . $news_list['photo']);
-		$seo->updateSeoDB(json_encode($img_json_bar), 'news_list', $news_list['id']);
-	}
-	if (count($img_json_bar) > 0) {
-		$seo->setSeo('photo', $config_base . THUMBS . '/' . $img_json_bar['w'] . 'x' . $img_json_bar['h'] . 'x2/' . UPLOAD_NEWS_L . $news_list['photo']);
-		$seo->setSeo('photo:width', $img_json_bar['w']);
-		$seo->setSeo('photo:height', $img_json_bar['h']);
-		$seo->setSeo('photo:type', $img_json_bar['m']);
+	if (!empty($news_list['photo']) && is_file(UPLOAD_NEWS_L . $news_list['photo'])) {
+		$img_json_bar = (isset($news_list['options']) && $news_list['options'] != '') ? json_decode($news_list['options'], true) : null;
+		if (!is_array($img_json_bar) || (($img_json_bar['p'] ?? '') != $news_list['photo'])) {
+			$img_json_bar = $func->getImgSize($news_list['photo'], UPLOAD_NEWS_L . $news_list['photo']);
+			if (is_array($img_json_bar)) {
+				$seo->updateSeoDB(json_encode($img_json_bar), 'news_list', $news_list['id']);
+			}
+		}
+		if (is_array($img_json_bar) && count($img_json_bar) > 0) {
+			$seo->setSeo('photo', $config_base . THUMBS . '/' . $img_json_bar['w'] . 'x' . $img_json_bar['h'] . 'x2/' . UPLOAD_NEWS_L . $news_list['photo']);
+			$seo->setSeo('photo:width', $img_json_bar['w']);
+			$seo->setSeo('photo:height', $img_json_bar['h']);
+			$seo->setSeo('photo:type', $img_json_bar['m']);
+		}
 	}
 
 	/* Lấy bài viết */

@@ -295,9 +295,10 @@
 		$savehere = (isset($_POST['save-here'])) ? true : false;
 		$id = (isset($_POST['id'])) ? htmlspecialchars($_POST['id']) : 0;
 
+		$uploadErr = '';
 		if($id && $act!='save_copy')
 		{
-			if(isset($_FILES['file']))
+			if(isset($_FILES['file']) && (!isset($_FILES['file']['error']) || (int)$_FILES['file']['error'] !== UPLOAD_ERR_NO_FILE))
 			{
 				$file_name = $func->uploadName($_FILES['file']["name"]);
 				if($photo = $func->uploadImage("file", $config['news'][$type]['img_type'], UPLOAD_NEWS,$file_name))
@@ -306,8 +307,12 @@
 					$row = $d->rawQueryOne("select id, photo from #_news where id = ? and type = ? limit 0,1",array($id,$type));
 					if($row['id']) $func->delete_file(UPLOAD_NEWS.$row['photo']);
 				}
+				else if($func->getLastUploadError() != '')
+				{
+					$uploadErr = $func->getLastUploadError();
+				}
 			}
-			if(isset($_FILES['file1']))
+			if(isset($_FILES['file1']) && (!isset($_FILES['file1']['error']) || (int)$_FILES['file1']['error'] !== UPLOAD_ERR_NO_FILE))
 			{
 				$file_name1 = $func->uploadName($_FILES['file1']["name"]);
 				if($photo = $func->uploadImage("file1", $config['news'][$type]['img_type'], UPLOAD_NEWS,$file_name1))
@@ -315,6 +320,10 @@
 					$data['icon'] = $photo;
 					$row = $d->rawQueryOne("select id, icon from #_news where id = ? and type = ? limit 0,1",array($id,$type));
 					if($row['id']) $func->delete_file(UPLOAD_NEWS.$row['icon']);
+				}
+				else if($uploadErr == '' && $func->getLastUploadError() != '')
+				{
+					$uploadErr = $func->getLastUploadError();
 				}
 			}
 
@@ -336,6 +345,7 @@
 					$d->insert('seo',$dataSeo);
 				}
 
+				if($uploadErr != '') $func->transfer("Đã lưu nội dung nhưng upload hình thất bại: " . $uploadErr, "index.php?com=news&act=edit&type=".$type.$strUrl."&id=".$id, false);
 				if($savehere) $func->redirect("index.php?com=news&act=edit&type=".$type.$strUrl."&id=".$id);
 				else $func->redirect("index.php?com=news&act=man&type=".$type.$strUrl);
 			}
@@ -347,20 +357,28 @@
 		}
 		else
 		{
-			if(isset($_FILES['file']))
+			if(isset($_FILES['file']) && (!isset($_FILES['file']['error']) || (int)$_FILES['file']['error'] !== UPLOAD_ERR_NO_FILE))
 			{
 				$file_name = $func->uploadName($_FILES['file']["name"]);
 				if($photo = $func->uploadImage("file", $config['news'][$type]['img_type'], UPLOAD_NEWS,$file_name))
 				{
 					$data['photo'] = $photo;
 				}
+				else if($func->getLastUploadError() != '')
+				{
+					$uploadErr = $func->getLastUploadError();
+				}
 			}
-			if(isset($_FILES['file1']))
+			if(isset($_FILES['file1']) && (!isset($_FILES['file1']['error']) || (int)$_FILES['file1']['error'] !== UPLOAD_ERR_NO_FILE))
 			{
 				$file_name1 = $func->uploadName($_FILES['file1']["name"]);
 				if($photo = $func->uploadImage("file1", $config['news'][$type]['img_type'], UPLOAD_NEWS,$file_name1))
 				{
 					$data['icon'] = $photo;
+				}
+				else if($uploadErr == '' && $func->getLastUploadError() != '')
+				{
+					$uploadErr = $func->getLastUploadError();
 				}
 			}
 		
@@ -387,6 +405,7 @@
 					$d->rawQuery("update #_gallery set hash = ?, id_photo = ? where hash = ?",array('',$id_insert,$hash));
 				}
 
+				if($uploadErr != '') $func->transfer("Đã tạo mục nhưng upload hình thất bại: " . $uploadErr, "index.php?com=news&act=edit&type=".$type.$strUrl."&id=".$id_insert, false);
 				if($act=='save_copy')
 				{
 					if($savehere) $func->redirect("index.php?com=news&act=edit&type=".$type.$strUrl."&id=".$id_insert);

@@ -237,96 +237,121 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Sticky Split Bảng giá Tên miền (tự đổi Quốc tế <-> Việt Nam khi lướt)
   // 4. (Đã chuyển sang hiển thị song song cả Tên miền Quốc tế & Việt Nam)
 
-  // 5. Center Spotlight Carousel cho Dự án + Đồng bộ Filter theo ngành
+  // 5. Center Spotlight Carousel cho Dự án + Lọc đúng theo danh mục ngành
   const filterBar = document.querySelector(".filter-bar--sota");
-  const filterBtns = document.querySelectorAll(".filter-btn");
+  const filterBtns = document.querySelectorAll(".filter-bar--sota .filter-btn");
   const projectCards = Array.from(document.querySelectorAll(".project-card"));
   const projPrev = document.getElementById("proj-prev");
   const projNext = document.getElementById("proj-next");
   const projCounter = document.getElementById("proj-counter");
+  const projStage = document.querySelector(".projects-stage");
+  const projNav = document.getElementById("projects-nav");
+  const projEmpty = document.getElementById("projects-empty");
+  const projEmptyCat = document.getElementById("projects-empty-cat");
+  let activeFilter = "all";
+  let activeFilterLabel = "";
   let activeProjIndex = 0;
 
+  function getVisibleProjectCards() {
+    if (activeFilter === "all") return projectCards;
+    return projectCards.filter((card) => card.dataset.category === activeFilter);
+  }
+
   function renderSpotlight() {
-    const total = projectCards.length;
-    if (!total) return;
-    projectCards.forEach((card, i) => {
-      card.classList.remove(
-        "is-center",
-        "is-prev",
-        "is-next",
-        "is-far-prev",
-        "is-far-next",
-      );
-      let diff = i - activeProjIndex;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-      if (diff === 0) card.classList.add("is-center");
-      else if (diff === -1) card.classList.add("is-prev");
-      else if (diff === 1) card.classList.add("is-next");
-      else if (diff === -2) card.classList.add("is-far-prev");
-      else if (diff === 2) card.classList.add("is-far-next");
+    if (!projectCards.length) return;
+    const slotClasses = [
+      "is-center",
+      "is-prev",
+      "is-next",
+      "is-far-prev",
+      "is-far-next",
+      "is-hidden",
+    ];
+    projectCards.forEach((card) => card.classList.remove(...slotClasses));
+
+    const visible = getVisibleProjectCards();
+    const total = visible.length;
+
+    if (projStage) projStage.classList.toggle("is-empty", total === 0);
+    if (projEmpty) projEmpty.hidden = total > 0;
+    if (projEmptyCat && total === 0) {
+      projEmptyCat.textContent = activeFilterLabel || "này";
+    }
+    if (projNav) projNav.hidden = total === 0;
+
+    if (!total) {
+      projectCards.forEach((card) => card.classList.add("is-hidden"));
+      if (projCounter) projCounter.textContent = "00 / 00";
+      if (projPrev) projPrev.disabled = true;
+      if (projNext) projNext.disabled = true;
+      return;
+    }
+
+    if (activeProjIndex >= total || activeProjIndex < 0) activeProjIndex = 0;
+
+    const visibleSet = new Set(visible);
+    projectCards.forEach((card) => {
+      if (!visibleSet.has(card)) card.classList.add("is-hidden");
     });
+
+    visible[activeProjIndex].classList.add("is-center");
+    if (total === 2) {
+      visible[(activeProjIndex + 1) % 2].classList.add("is-next");
+    } else if (total >= 3) {
+      visible[(activeProjIndex - 1 + total) % total].classList.add("is-prev");
+      visible[(activeProjIndex + 1) % total].classList.add("is-next");
+      if (total >= 5) {
+        visible[(activeProjIndex - 2 + total) % total].classList.add("is-far-prev");
+        visible[(activeProjIndex + 2) % total].classList.add("is-far-next");
+      } else if (total === 4) {
+        visible[(activeProjIndex + 2) % total].classList.add("is-far-next");
+      }
+    }
+
     if (projCounter) {
       projCounter.textContent = `${String(activeProjIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
     }
+    const canSlide = total > 1;
+    if (projPrev) projPrev.disabled = !canSlide;
+    if (projNext) projNext.disabled = !canSlide;
   }
 
-  function syncFilterBtnByIndex(idx) {
-    const cat = projectCards[idx]?.dataset.category;
-    if (!cat) return;
-    const isAllActive = document
-      .querySelector('.filter-btn[data-filter="all"]')
-      ?.classList.contains("is-active");
-    if (isAllActive) return;
-    filterBtns.forEach((b) =>
-      b.classList.toggle("is-active", b.dataset.filter === cat),
-    );
+  function stepProjectCarousel(delta) {
+    const visible = getVisibleProjectCards();
+    if (visible.length <= 1) return;
+    activeProjIndex = (activeProjIndex + delta + visible.length) % visible.length;
+    renderSpotlight();
   }
 
   if (projectCards.length) {
     renderSpotlight();
-    projPrev?.addEventListener("click", () => {
-      activeProjIndex =
-        (activeProjIndex - 1 + projectCards.length) % projectCards.length;
-      renderSpotlight();
-      syncFilterBtnByIndex(activeProjIndex);
-    });
-    projNext?.addEventListener("click", () => {
-      activeProjIndex = (activeProjIndex + 1) % projectCards.length;
-      renderSpotlight();
-      syncFilterBtnByIndex(activeProjIndex);
-    });
-    projectCards.forEach((card, i) => {
+    projPrev?.addEventListener("click", () => stepProjectCarousel(-1));
+    projNext?.addEventListener("click", () => stepProjectCarousel(1));
+    projectCards.forEach((card) => {
       card.addEventListener("click", () => {
-        if (i === activeProjIndex) return;
-        activeProjIndex = i;
+        const visible = getVisibleProjectCards();
+        const idx = visible.indexOf(card);
+        if (idx === -1 || idx === activeProjIndex) return;
+        activeProjIndex = idx;
         renderSpotlight();
-        syncFilterBtnByIndex(activeProjIndex);
       });
     });
 
     // Touch swipe cho mobile
-    const stageEl = document.querySelector(".projects-stage");
     let touchStartX = 0;
-    stageEl?.addEventListener(
+    projStage?.addEventListener(
       "touchstart",
       (e) => {
         touchStartX = e.changedTouches[0].screenX;
       },
       { passive: true },
     );
-    stageEl?.addEventListener(
+    projStage?.addEventListener(
       "touchend",
       (e) => {
         const dx = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(dx) > 40) {
-          activeProjIndex =
-            dx < 0
-              ? (activeProjIndex + 1) % projectCards.length
-              : (activeProjIndex - 1 + projectCards.length) %
-                projectCards.length;
-          renderSpotlight();
-          syncFilterBtnByIndex(activeProjIndex);
+          stepProjectCarousel(dx < 0 ? 1 : -1);
         }
       },
       { passive: true },
@@ -349,20 +374,19 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      const filter = btn.dataset.filter;
-      if (filter === "all") {
-        activeProjIndex = 0;
-        renderSpotlight();
-        return;
-      }
-      const targetIdx = projectCards.findIndex(
-        (card) => card.dataset.category === filter,
-      );
-      if (targetIdx !== -1) {
-        activeProjIndex = targetIdx;
-        renderSpotlight();
-      }
+      activeFilter = btn.dataset.filter || "all";
+      activeFilterLabel = btn.textContent.trim();
+      activeProjIndex = 0;
+      renderSpotlight();
     });
+  });
+  projEmpty?.querySelector(".projects-reset-btn")?.addEventListener("click", () => {
+    filterBar?.querySelector('.filter-btn[data-filter="all"]')?.click();
+  });
+  projEmpty?.querySelector(".projects-consult-btn")?.addEventListener("click", () => {
+    const svc = document.getElementById("c-service");
+    if (svc) svc.value = "Thiết kế Website chuẩn SEO";
+    if (typeof openModal === "function") openModal();
   });
 
   // 6. Tab Bảng giá (Website / Hosting) + Sliding Gold Pill Glider

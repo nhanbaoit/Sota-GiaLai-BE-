@@ -3,6 +3,7 @@
 	{
 		private $d;
 		private $hash;
+		private $lastUploadError = '';
 
 		function __construct($d)
 		{
@@ -1124,65 +1125,121 @@
 			return $resource;
 		}
 
+		/* Parse PHP ini shorthand bytes (e.g. 2M, 512K, 1G) */
+		public function parseIniSize($size='')
+		{
+			$size = trim((string)$size);
+			if($size === '' || $size === '-1') return 0;
+			$unit = strtolower(substr($size, -1));
+			$value = (float)$size;
+			if($unit === 'g') return (int)round($value * 1073741824);
+			if($unit === 'm') return (int)round($value * 1048576);
+			if($unit === 'k') return (int)round($value * 1024);
+			return (int)round($value);
+		}
+
+		/* Effective max single-file upload limit in bytes */
+		public function getMaxUploadBytes()
+		{
+			$uploadMax = $this->parseIniSize(ini_get('upload_max_filesize'));
+			$postMax = $this->parseIniSize(ini_get('post_max_size'));
+			if($uploadMax > 0 && $postMax > 0) return min($uploadMax, $postMax);
+			if($uploadMax > 0) return $uploadMax;
+			if($postMax > 0) return $postMax;
+			return 2097152;
+		}
+
+		public function getLastUploadError()
+		{
+			return $this->lastUploadError;
+		}
+
 		public function uploadImage($file='', $extension='', $folder='', $newname='')
 		{
 			global $config;
+			$this->lastUploadError = '';
 
-			if(isset($_FILES[$file]) && !$_FILES[$file]['error'])
+			if(!isset($_FILES[$file])) return false;
+
+			$uploadErr = isset($_FILES[$file]['error']) ? (int)$_FILES[$file]['error'] : UPLOAD_ERR_NO_FILE;
+			if($uploadErr === UPLOAD_ERR_NO_FILE) return false;
+
+			if($uploadErr !== UPLOAD_ERR_OK)
 			{
-				$postMaxSize = ini_get('post_max_size');
-				$MaxSize = explode('M', $postMaxSize);
-				$MaxSize = $MaxSize[0];
-				if($_FILES[$file]['size'] > $MaxSize*1048576)
+				$origName = !empty($_FILES[$file]['name']) ? htmlspecialchars($_FILES[$file]['name'], ENT_QUOTES, 'UTF-8') : 'file';
+				if($uploadErr === UPLOAD_ERR_INI_SIZE || $uploadErr === UPLOAD_ERR_FORM_SIZE)
 				{
-					$this->alert('Dung lÆ°á»£ng file khĂ´ng Ä‘Æ°á»£c vÆ°á»£t quĂ¡ '.$postMaxSize);
-					return false;
+					$this->lastUploadError = 'Dung lượng "' . $origName . '" vượt quá giới hạn máy chủ (' . ini_get('upload_max_filesize') . ').';
 				}
-
-				$ext = explode('.', $_FILES[$file]['name']);
-				$ext = strtolower($ext[count($ext)-1]);
-				$name = basename($_FILES[$file]['name'], '.'.$ext);
-
-				if(strpos($extension, $ext)===false)
+				else if($uploadErr === UPLOAD_ERR_PARTIAL)
 				{
-					$this->alert('Chá»‰ há»— trá»£ upload file dáº¡ng '.$extension);
-					return false;
+					$this->lastUploadError = 'File "' . $origName . '" chỉ được tải lên một phần, vui lòng thử lại.';
 				}
-
-				if($newname=='' && file_exists($folder.$_FILES[$file]['name']))
-					for($i=0; $i<100; $i++)
-					{
-						if(!file_exists($folder.$name.$i.'.'.$ext))
-						{
-							$_FILES[$file]['name'] = $name.$i.'.'.$ext;
-							break;
-						}
-					}
-					else
-					{
-						$_FILES[$file]['name'] = $newname.'.'.$ext;
-					}
-
-					if(!copy($_FILES[$file]["tmp_name"], $folder.$_FILES[$file]['name']))	
-					{
-						if(!move_uploaded_file($_FILES[$file]["tmp_name"], $folder.$_FILES[$file]['name']))	
-						{
-							return false;
-						}
-					}
-
-					/* Resize image if width origin > config max width */
-					$array = getimagesize($folder.$_FILES[$file]['name']);
-					list($image_w, $image_h) = $array;
-					$maxWidth = $config['website']['upload']['max-width'];
-					$maxHeight = $config['website']['upload']['max-height'];
-					//$this->fix_orientation($folder.$_FILES[$file]['name']);
-					if($image_w > $maxWidth) $this->smartResizeImage($folder.$_FILES[$file]['name'],null,$maxWidth,$maxHeight,true);
-
-					return $_FILES[$file]['name'];
+				else
+				{
+					$this->lastUploadError = 'Upload file "' . $origName . '" thất bại (mã lỗi ' . $uploadErr . ').';
 				}
 				return false;
 			}
+
+			$maxBytes = $this->getMaxUploadBytes();
+			if($maxBytes > 0 && $_FILES[$file]['size'] > $maxBytes)
+			{
+				$limitLabel = round($maxBytes / 1048576, 1) . 'MB';
+				$this->lastUploadError = 'Dung lượng file không được vượt quá ' . $limitLabel . '.';
+				$this->alert($this->lastUploadError);
+				return false;
+			}
+
+			$extParts = explode('.', $_FILES[$file]['name']);
+			$ext = strtolower(end($extParts));
+			$name = basename($_FILES[$file]['name'], '.'.$ext);
+
+			if(strpos(strtolower((string)$extension), $ext) === false)
+			{
+				$this->lastUploadError = 'Chỉ hỗ trợ upload file dạng ' . $extension;
+				$this->alert($this->lastUploadError);
+				return false;
+			}
+
+			if($newname == '' && file_exists($folder.$_FILES[$file]['name']))
+			{
+				for($i=0; $i<100; $i++)
+				{
+					if(!file_exists($folder.$name.$i.'.'.$ext))
+					{
+						$_FILES[$file]['name'] = $name.$i.'.'.$ext;
+						break;
+					}
+				}
+			}
+			else if($newname != '')
+			{
+				$_FILES[$file]['name'] = $newname.'.'.$ext;
+			}
+
+			if(!copy($_FILES[$file]["tmp_name"], $folder.$_FILES[$file]['name']))
+			{
+				if(!move_uploaded_file($_FILES[$file]["tmp_name"], $folder.$_FILES[$file]['name']))
+				{
+					$this->lastUploadError = 'Không thể lưu file lên máy chủ (' . $folder . ').';
+					return false;
+				}
+			}
+
+			/* Resize image if width origin > config max width */
+			$array = @getimagesize($folder.$_FILES[$file]['name']);
+			if(!empty($array))
+			{
+				list($image_w, $image_h) = $array;
+				$maxWidth = $config['website']['upload']['max-width'];
+				$maxHeight = $config['website']['upload']['max-height'];
+				//$this->fix_orientation($folder.$_FILES[$file]['name']);
+				if($image_w > $maxWidth) $this->smartResizeImage($folder.$_FILES[$file]['name'],null,$maxWidth,$maxHeight,true);
+			}
+
+			return $_FILES[$file]['name'];
+		}
 
 			/* Delete folder */
 			public function removeDir($dirname='')

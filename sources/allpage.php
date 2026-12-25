@@ -6,8 +6,52 @@ $logo = $d->rawQueryOne("select id, photo from #_photo where type = ? and act = 
 
 // $banner = $d->rawQueryOne("select id, photo from #_photo where type = ? and act = ? limit 0,1",array('banner','photo_static'));
 
-$splistmenu = $d->rawQuery("select ten$lang, tenkhongdauvi, id,photo from #_product_list where type = ? and hienthi > 0 order by stt,id desc", array('san-pham'));
-$dv_listmenu = $d->rawQuery("select ten$lang, tenkhongdauvi, id,photo from #_news_list where type = ? and hienthi > 0 order by stt,id desc", array('dich-vu'));
+$splistmenu = $d->rawQuery("select ten$lang, tenkhongdauvi, id,photo from #_product_list where type = ? and hienthi > 0 order by stt asc, id asc", array('san-pham'));
+$dv_listmenu = $d->rawQuery("select ten$lang, tenkhongdauvi, id,photo from #_news_list where type = ? and hienthi > 0 order by stt asc, id asc", array('dich-vu'));
+
+/* Menu dropdown động đồng bộ từ Admin (Dịch vụ & Sản phẩm) */
+$dv_menu_all = $d->rawQuery("select id, id_list, ten$lang, tenkhongdauvi, noibat from #_news where type = ? and hienthi > 0 order by stt asc, id desc", array('dich-vu'));
+$dv_menu_by_list = array();
+if (!empty($dv_menu_all)) {
+    foreach ($dv_menu_all as $dvRow) {
+        $dv_menu_by_list[(int)$dvRow['id_list']][] = $dvRow;
+    }
+}
+
+$brandingCatId = 0;
+$quantriCatId = 0;
+if (!empty($dv_listmenu)) {
+    foreach ($dv_listmenu as $catIdx => $catRow) {
+        if ($catIdx === 0) $brandingCatId = (int)$catRow['id'];
+        if (($catRow['tenkhongdauvi'] ?? '') === 'branding-phat-trien') $brandingCatId = (int)$catRow['id'];
+        if (($catRow['tenkhongdauvi'] ?? '') === 'quan-tri-van-hanh') $quantriCatId = (int)$catRow['id'];
+    }
+}
+
+$brandingMenuItems = ($brandingCatId > 0 && !empty($dv_menu_by_list[$brandingCatId]))
+    ? $dv_menu_by_list[$brandingCatId]
+    : array();
+
+$quantriMenuItems = ($quantriCatId > 0 && !empty($dv_menu_by_list[$quantriCatId]))
+    ? $dv_menu_by_list[$quantriCatId]
+    : array();
+
+$qtFanpageRow = $d->rawQueryOne("select ten$lang, tenkhongdauvi from #_news where type = ? and tenkhongdauvi = ? and hienthi > 0 limit 0,1", array('tin-tuc', 'seo-fanpage-facebook-len-google'));
+if (!empty($qtFanpageRow['tenkhongdauvi'])) {
+    $hasFanpageSlug = false;
+    foreach ($quantriMenuItems as $qm) {
+        if (($qm['tenkhongdauvi'] ?? '') === 'seo-fanpage-facebook-len-google') {
+            $hasFanpageSlug = true;
+            break;
+        }
+    }
+    if (!$hasFanpageSlug) {
+        $quantriMenuItems[] = array(
+            'ten' . $lang => 'Quản trị fanpage',
+            'tenkhongdauvi' => $qtFanpageRow['tenkhongdauvi'],
+        );
+    }
+}
 
 $footer = $d->rawQueryOne("select ten$lang, noidung$lang, options, hienthi from #_static where type = ? limit 0,1", array('footer'));
 $footerDefaults = $config['static']['footer']['default_links'] ?? array();

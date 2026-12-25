@@ -203,9 +203,17 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li�
                     </article>
                     <?php } ?>
                 </div>
+                <div class="projects-empty" id="projects-empty" hidden>
+                    <p class="projects-empty-title">Chưa có dự án mẫu cho lĩnh vực <strong id="projects-empty-cat">này</strong>.</p>
+                    <p class="projects-empty-desc">Bạn có thể xem tất cả dự án hoặc nhắn SOTA gửi thêm mẫu phù hợp.</p>
+                    <div class="projects-empty-actions">
+                        <button type="button" class="projects-reset-btn">Xem tất cả dự án</button>
+                        <button type="button" class="projects-consult-btn">Nhận mẫu phù hợp &rarr;</button>
+                    </div>
+                </div>
             </div>
 
-            <div class="projects-nav">
+            <div class="projects-nav" id="projects-nav">
                 <button type="button" class="projects-nav-btn" id="proj-prev" aria-label="Dự án trước">←</button>
                 <span class="projects-nav-count" id="proj-counter">01 / <?= str_pad((string)count($duan), 2, '0', STR_PAD_LEFT) ?></span>
                 <button type="button" class="projects-nav-btn" id="proj-next" aria-label="Dự án sau">→</button>

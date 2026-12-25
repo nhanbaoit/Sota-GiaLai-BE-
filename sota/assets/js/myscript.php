@@ -736,6 +736,9 @@ function slugCheck() {
     var slugInput = $('.slug-input');
     var id = $('.slug-id').val();
     var copy = $('.slug-copy').val();
+    var com = $('.slug-com').val() || '';
+    var act = $('.slug-act').val() || '';
+    var type = $('.slug-type').val() || '';
 
     slugInput.each(function(index) {
         var slugId = $(this).attr('id');
@@ -751,7 +754,10 @@ function slugCheck() {
                     data: {
                         slug: slug,
                         id: id,
-                        copy: copy
+                        copy: copy,
+                        com: com,
+                        act: act,
+                        type: type
                     },
                     success: function(result) {
                         slugAlert(result, lang);
@@ -763,23 +769,105 @@ function slugCheck() {
 }
 
 /* Reader image */
-function readImage(inputFile, elementPhoto) {
-    if (inputFile[0].files[0]) {
-        if (inputFile[0].files[0].name.match(/.(jpg|jpeg|png|gif|webp)$/i)) {
-            var size = parseInt(inputFile[0].files[0].size) / 1024;
+var SOTA_SERVER_MAX_UPLOAD = <?=(int)$func->getMaxUploadBytes()?>;
+var SOTA_UPLOAD_MAX_WIDTH = <?=(int)($config['website']['upload']['max-width'] ?? 1600)?>;
+var SOTA_UPLOAD_MAX_HEIGHT = <?=(int)($config['website']['upload']['max-height'] ?? 1600)?>;
 
-            if (size <= 4096) {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    $(elementPhoto).attr('src', e.target.result);
+function compressImageBeforeUpload(file, maxBytes, callback) {
+    var img = new Image();
+    var objUrl = URL.createObjectURL(file);
+    img.onload = function() {
+        URL.revokeObjectURL(objUrl);
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        var maxW = Math.min(SOTA_UPLOAD_MAX_WIDTH, 1600);
+        var maxH = Math.min(SOTA_UPLOAD_MAX_HEIGHT, 1600);
+        if (w > maxW || h > maxH) {
+            var ratio = Math.min(maxW / w, maxH / h);
+            w = Math.max(1, Math.round(w * ratio));
+            h = Math.max(1, Math.round(h * ratio));
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        var outMime = /\.png$/i.test(file.name) ? 'image/png' : 'image/jpeg';
+        var quality = 0.90;
+        function tryEncode(mime, q) {
+            canvas.toBlob(function(blob) {
+                if (!blob) { callback(null); return; }
+                if (blob.size > maxBytes && mime === 'image/png') {
+                    tryEncode('image/jpeg', 0.88);
+                    return;
                 }
-                reader.readAsDataURL(inputFile[0].files[0]);
-            } else {
-                notifyDialog("Dung lượng hình ảnh lớn. Dung lượng cho phép <= 8MB ~ 8192KB");
+                if (blob.size > maxBytes && q > 0.65) {
+                    tryEncode('image/jpeg', Math.max(0.65, q - 0.12));
+                    return;
+                }
+                var baseName = file.name.replace(/\.[^.]+$/, '');
+                var ext = (mime === 'image/png') ? '.png' : '.jpg';
+                var compressed = new File([blob], baseName + ext, { type: mime, lastModified: Date.now() });
+                callback(compressed);
+            }, mime, q);
+        }
+        tryEncode(outMime, quality);
+    };
+    img.onerror = function() {
+        URL.revokeObjectURL(objUrl);
+        callback(null);
+    };
+    img.src = objUrl;
+}
+
+function readImage(inputFile, elementPhoto) {
+    if (inputFile[0] && inputFile[0].files && inputFile[0].files[0]) {
+        var file = inputFile[0].files[0];
+        if (file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) {
+            var maxBytes = Math.min(SOTA_SERVER_MAX_UPLOAD || 2097152, 16 * 1024 * 1024);
+            var hardClientMax = 25 * 1024 * 1024;
+            if (file.size > hardClientMax) {
+                inputFile.val('');
+                notifyDialog("Dung lượng hình ảnh quá lớn (> 25MB). Vui lòng chọn ảnh nhẹ hơn.");
                 return false;
             }
+            if (file.size > maxBytes) {
+                var isGif = /\.gif$/i.test(file.name);
+                if (!isGif && typeof DataTransfer !== 'undefined') {
+                    var $submitBtns = $('.submit-check');
+                    $submitBtns.prop('disabled', true);
+                    compressImageBeforeUpload(file, Math.floor(maxBytes * 0.9), function(compressed) {
+                        $submitBtns.prop('disabled', false);
+                        if (compressed && compressed.size <= maxBytes) {
+                            var dt = new DataTransfer();
+                            dt.items.add(compressed);
+                            inputFile[0].files = dt.files;
+                            var reader = new FileReader();
+                            reader.onload = function(e) {
+                                $(elementPhoto).attr('src', e.target.result);
+                            };
+                            reader.readAsDataURL(compressed);
+                        } else {
+                            inputFile.val('');
+                            notifyDialog("Dung lượng hình ảnh (" + (file.size / 1048576).toFixed(1) + "MB) vượt quá giới hạn máy chủ (" + (maxBytes / 1048576).toFixed(1) + "MB).");
+                        }
+                    });
+                    return true;
+                }
+                inputFile.val('');
+                notifyDialog("Dung lượng hình ảnh lớn. Giới hạn máy chủ hiện tại <= " + (maxBytes / 1048576).toFixed(1) + "MB.");
+                return false;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $(elementPhoto).attr('src', e.target.result);
+            }
+            reader.readAsDataURL(file);
         } else {
-            notifyDialog("Hình ảnh không hợp lệ");
+            inputFile.val('');
+            notifyDialog("Hình ảnh không hợp lệ (chỉ nhận jpg, jpeg, png, gif, webp)");
             return false;
         }
     } else {

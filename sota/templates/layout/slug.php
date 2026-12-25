@@ -16,6 +16,9 @@
 
         <input type="hidden" class="slug-id" value="<?=isset($id) ? $id : ''?>">
         <input type="hidden" class="slug-copy" value="<?=(isset($copy) && $copy == true) ? 1 : 0?>">
+        <input type="hidden" class="slug-com" value="<?=htmlspecialchars($com ?? '', ENT_QUOTES, 'UTF-8')?>">
+        <input type="hidden" class="slug-act" value="<?=htmlspecialchars($act ?? '', ENT_QUOTES, 'UTF-8')?>">
+        <input type="hidden" class="slug-type" value="<?=htmlspecialchars($type ?? '', ENT_QUOTES, 'UTF-8')?>">
 
         <div class="card card-primary card-outline card-outline-tabs">
             <div class="card-header p-0 border-bottom-0">
