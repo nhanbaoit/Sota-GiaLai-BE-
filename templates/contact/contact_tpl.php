@@ -3,15 +3,22 @@
     $ctEmail = !empty($optsetting['email']) ? $optsetting['email'] : 'info@sotagroup.vn';
     $ctAddress = !empty($optsetting['diachi']) ? $optsetting['diachi'] : '02 Trần Bình Trọng, P. Quy Nhơn, Tỉnh Gia Lai';
     $ctWorktime = !empty($optsetting['worktime']) ? $optsetting['worktime'] : 'Thứ 2 – Thứ 7 (08:00 – 17:30)';
+
+    $ctBadgeRaw = (!empty($lienhe['options'])) ? trim(strip_tags(htmlspecialchars_decode($lienhe['options'], ENT_QUOTES))) : '';
+    $ctBadge = ($ctBadgeRaw !== '') ? $ctBadgeRaw : 'Hỗ trợ nhanh chóng 24/7';
+    $ctTitleRaw = (!empty($lienhe['ten' . $lang])) ? trim(strip_tags(htmlspecialchars_decode($lienhe['ten' . $lang], ENT_QUOTES))) : '';
+    $ctTitle = ($ctTitleRaw !== '') ? $ctTitleRaw : 'Kết nối với SOTA Gia Lai';
+    $ctLeadRaw = (!empty($lienhe['mota' . $lang])) ? trim(strip_tags(htmlspecialchars_decode($lienhe['mota' . $lang], ENT_QUOTES))) : '';
+    $ctLead = ($ctLeadRaw !== '') ? $ctLeadRaw : 'Để lại thông tin hoặc ghé trực tiếp văn phòng — đội ngũ tư vấn & kỹ thuật của SOTA sẽ hỗ trợ bạn nhanh nhất.';
 ?>
 <h1 class="title"><?= (@$title_cat != '') ? $title_cat : @$title_crumb ?></h1>
 
 <div class="content-main w-clear">
     <div class="wrap-contact">
         <div class="article-contact">
-            <span class="contact-badge">Hỗ trợ nhanh chóng 24/7</span>
-            <h2 class="contact-panel-title">Kết nối với SOTA Gia Lai</h2>
-            <p class="contact-panel-lead">Để lại thông tin hoặc ghé trực tiếp văn phòng — đội ngũ tư vấn &amp; kỹ thuật của SOTA sẽ hỗ trợ bạn nhanh nhất.</p>
+            <span class="contact-badge"><?= htmlspecialchars($ctBadge, ENT_QUOTES, 'UTF-8') ?></span>
+            <h2 class="contact-panel-title"><?= htmlspecialchars($ctTitle, ENT_QUOTES, 'UTF-8') ?></h2>
+            <p class="contact-panel-lead"><?= nl2br(htmlspecialchars($ctLead, ENT_QUOTES, 'UTF-8')) ?></p>
 
             <?php
                 $lienheHtml = !empty($lienhe['noidung' . $lang]) ? htmlspecialchars_decode($lienhe['noidung' . $lang]) : '';

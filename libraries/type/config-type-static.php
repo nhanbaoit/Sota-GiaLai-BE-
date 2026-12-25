@@ -62,8 +62,13 @@
     /* Liên hệ */
     $nametype = "lienhe";
     $config['static'][$nametype]['title_main'] = "Liên hệ";
+    $config['static'][$nametype]['lienhe_badge'] = true;
+    $config['static'][$nametype]['tieude'] = true;
+    $config['static'][$nametype]['mota'] = true;
+    $config['static'][$nametype]['mota_cke'] = false;
     $config['static'][$nametype]['noidung'] = true;
     $config['static'][$nametype]['noidung_cke'] = true;
+    $config['static'][$nametype]['lienhe_summary'] = true;
  
     /* Footer */
     $nametype = "footer";

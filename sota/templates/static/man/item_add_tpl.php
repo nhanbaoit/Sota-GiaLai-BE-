@@ -119,6 +119,13 @@ if(isset($config['static'][$type]['gallery']) && count($config['static'][$type][
                                 <small class="form-text text-muted">Nhập các tên miền mẫu cách nhau bởi <strong>dấu phẩy (,)</strong> hoặc <strong>xuống dòng</strong>. Để trống sẽ dùng danh sách mặc định.</small>
                             </div>
                         <?php } ?>
+                        <?php if(isset($config['static'][$type]['lienhe_badge']) && $config['static'][$type]['lienhe_badge'] == true) { ?>
+                            <div class="form-group">
+                                <label for="lienhe_badge">Nhãn nổi bật phía trên tiêu đề (Badge):</label>
+                                <input type="text" class="form-control" name="data[options]" id="lienhe_badge" placeholder="Hỗ trợ nhanh chóng 24/7" value="<?=htmlspecialchars_decode(@$item['options'])?>">
+                                <small class="form-text text-muted">Hiển thị dạng nhãn nhỏ phía trên tiêu đề chính ở trang <code>/lien-he</code>.</small>
+                            </div>
+                        <?php } ?>
                         <?php if(
                             (isset($config['static'][$type]['tieude']) && $config['static'][$type]['tieude'] == true) || 
                             (isset($config['static'][$type]['mota']) && $config['static'][$type]['mota'] == true) || 
@@ -159,6 +166,24 @@ if(isset($config['static'][$type]['gallery']) && count($config['static'][$type][
                                             </div>
                                         <?php } ?>
                                     </div>
+                                </div>
+                            </div>
+                        <?php } ?>
+                        <?php if(isset($config['static'][$type]['lienhe_summary']) && $config['static'][$type]['lienhe_summary'] == true) { ?>
+                            <div class="callout callout-warning mt-4 mb-0">
+                                <h6 class="font-weight-bold mb-2"><i class="fas fa-info-circle mr-1 text-warning"></i> Thông tin hiển thị kèm &amp; Bản đồ Google Maps (đồng bộ từ Cài đặt cấu hình)</h6>
+                                <p class="text-sm text-muted mb-2">4 dòng thông tin liên hệ và bản đồ phía dưới form trên trang <code>/lien-he</code> được dùng chung toàn website từ <strong>Cài đặt cấu hình</strong>:</p>
+                                <ul class="text-sm mb-3 pl-3">
+                                    <li><strong>Hotline tư vấn:</strong> <?=htmlspecialchars(@$optsetting['hotline'] ?: 'Chưa nhập', ENT_QUOTES, 'UTF-8')?></li>
+                                    <li><strong>Email liên hệ:</strong> <?=htmlspecialchars(@$optsetting['email'] ?: 'Chưa nhập', ENT_QUOTES, 'UTF-8')?></li>
+                                    <li><strong>VP Chi nhánh (Gia Lai):</strong> <?=htmlspecialchars(@$optsetting['diachi'] ?: 'Chưa nhập', ENT_QUOTES, 'UTF-8')?></li>
+                                    <li><strong>Giờ làm việc:</strong> <?=htmlspecialchars(@$optsetting['worktime'] ?: 'Chưa nhập', ENT_QUOTES, 'UTF-8')?></li>
+                                    <li><strong>Bản đồ Google Maps:</strong> <?=(!empty($optsetting['toado_iframe'])) ? '<span class="badge badge-success">Đã gắn mã nhúng</span>' : '<span class="badge badge-secondary">Chưa gắn iframe bản đồ</span>'?></li>
+                                </ul>
+                                <div class="d-flex flex-wrap" style="gap: 8px;">
+                                    <a href="index.php?com=setting&act=capnhat" class="btn btn-sm bg-gradient-primary"><i class="fas fa-cogs mr-1"></i> Chỉnh Hotline, Địa chỉ &amp; Bản đồ</a>
+                                    <a href="index.php?com=contact&act=man&type=contact" class="btn btn-sm bg-gradient-info"><i class="fas fa-envelope-open-text mr-1"></i> Xem khách gửi form Liên hệ</a>
+                                    <a href="index.php?com=seopage&act=capnhat&type=lien-he" class="btn btn-sm btn-outline-secondary"><i class="fas fa-search mr-1"></i> Cài đặt SEO trang Liên hệ</a>
                                 </div>
                             </div>
                         <?php } ?>
