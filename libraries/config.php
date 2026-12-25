@@ -88,7 +88,7 @@
 			'recaptcha' => array(
 				'active' => false,
 				'urlapi' => 'https://www.google.com/recaptcha/api/siteverify',
-				'sitekey' => '66LcAQWMsAAAAAAveDNKR2vk-y7ldBGn2o5mC9lLA',
+				'sitekey' => '6LcAQWMsAAAAAAveDNKR2vk-y7ldBGn2o5mC9lLA',
 				'secretkey' => '6LcAQWMsAAAAAJZ21OeybmbGkrnQnOC3M3pHRdp4',
 				'linkgetkey' => 'https://www.google.com/recaptcha/admin/create',
 				//'sitekey' => '6Ld05qcZAAAAAJedNSmLEe1NOZdDtlYhwmltTIDC',
