@@ -7,7 +7,7 @@
 
 <!-- Css Files -->
 <?php
-    $css->setCache("cached");
+    $css->setCache(($source != 'index') ? "cached_sub" : "cached");
     $css->setCss("./assets/css/sota-gialai.css");
     if ($source != 'index') {
         $css->setCss("./assets/css/font-awesome.css");

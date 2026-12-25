@@ -104,7 +104,7 @@ if ($id != '') {
 	$per_page = 8;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select a.ten$lang, a.tenkhongdau$lang, a.photo,a.gia from #_product a where $where order by a.stt,a.id desc $limit";
+	$sql = "select a.id, a.id_list, a.ten$lang, a.tenkhongdau$lang, a.mota$lang, a.photo, a.gia, a.noibat from #_product a where $where order by a.stt,a.id desc $limit";
 	$product = $d->rawQuery($sql, $params);
 	$sqlNum = "select count(*) as 'num' from #_product a where $where order by a.stt,a.id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);
@@ -163,9 +163,14 @@ if ($id != '') {
 	$seoDB = $seo->getSeoDB($pro_list['id'], 'product', 'man_list', $pro_list['type']);
 	$seo->setSeo('h1', $pro_list['ten' . $lang]);
 	if (!empty($seoDB['title' . $seolang])) $seo->setSeo('title', $seoDB['title' . $seolang]);
-	else $seo->setSeo('title', $pro_list['ten' . $lang]);
+	else $seo->setSeo('title', $pro_list['ten' . $lang] . ' | SOTA Gia Lai');
 	if (!empty($seoDB['keywords' . $seolang])) $seo->setSeo('keywords', $seoDB['keywords' . $seolang]);
 	if (!empty($seoDB['description' . $seolang])) $seo->setSeo('description', $seoDB['description' . $seolang]);
+	else {
+		$catDesc = trim(preg_replace('/\s+/', ' ', strip_tags(htmlspecialchars_decode($mota_page ?: $noidung_page))));
+		if ($catDesc !== '') $seo->setSeo('description', mb_substr($catDesc, 0, 155, 'UTF-8'));
+		else $seo->setSeo('description', 'Danh sách ' . $pro_list['ten' . $lang] . ' chuyên nghiệp tại SOTA Gia Lai.');
+	}
 	$seo->setSeo('url', $func->getPageURL());
 	$img_json_bar = (isset($pro_list['options']) && $pro_list['options'] != '') ? json_decode($pro_list['options'], true) : null;
 	if ($img_json_bar == null || ($img_json_bar['p'] != $pro_list['photo'])) {
@@ -188,7 +193,7 @@ if ($id != '') {
 	$per_page = 20;
 	$startpoint = ($curPage * $per_page) - $per_page;
 	$limit = " limit " . $startpoint . "," . $per_page;
-	$sql = "select a.ten$lang, a.tenkhongdau$lang, a.photo,a.gia from #_product a where $where order by a.stt,a.id desc $limit";
+	$sql = "select a.id, a.id_list, a.ten$lang, a.tenkhongdau$lang, a.mota$lang, a.photo, a.gia, a.noibat from #_product a where $where order by a.stt,a.id desc $limit";
 	$product = $d->rawQuery($sql, $params);
 	$sqlNum = "select count(*) as 'num' from #_product a where $where order by a.stt,a.id desc";
 	$count = $d->rawQueryOne($sqlNum, $params);

@@ -208,7 +208,7 @@
                     <i class="fas fa-phone-alt"></i>
                     <div>
                         <strong>Hotline tuyển dụng</strong>
-                        <span><?= !empty($optsetting['hotline']) ? htmlspecialchars($optsetting['hotline'], ENT_QUOTES, 'UTF-8', false) : '0961.72.73.79' ?></span>
+                        <span><?= !empty($optsetting['hotline_tuyendung']) ? htmlspecialchars($optsetting['hotline_tuyendung'], ENT_QUOTES, 'UTF-8', false) : (!empty($optsetting['hotline']) ? htmlspecialchars($optsetting['hotline'], ENT_QUOTES, 'UTF-8', false) : '0961.72.73.70') ?></span>
                     </div>
                 </li>
                 <li>

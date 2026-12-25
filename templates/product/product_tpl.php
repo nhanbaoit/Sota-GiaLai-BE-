@@ -1,5 +1,12 @@
 <h1 class="title"><?= (@$title_cat != '') ? $title_cat : @$title_crumb ?></h1>
 
+<?php if ($source === 'search') { ?>
+    <form class="subpage-search-bar" action="tim-kiem" method="get" role="search">
+        <input type="text" name="keyword" value="<?= htmlspecialchars($_GET['keyword'] ?? '', ENT_QUOTES, 'UTF-8', false) ?>" placeholder="Nhập từ khóa sản phẩm, dịch vụ (vd: website, hosting, app...)" aria-label="Từ khóa tìm kiếm" />
+        <button type="submit">Tìm kiếm</button>
+    </form>
+<?php } ?>
+
 <?php
     $catNameMap = [];
     if (!empty($splistmenu)) {

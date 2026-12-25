@@ -77,12 +77,25 @@
         <div class="editorial-grid">
             <?php foreach ($news as $v) {
                 $cardBadge = ($isServiceType && !empty($v['id_list']) && isset($dvCatMap[(int)$v['id_list']])) ? $dvCatMap[(int)$v['id_list']] : '';
+                $safeTitle = htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false);
+                $hasThumb = (!empty($v['photo']) && is_file(UPLOAD_NEWS_L . $v['photo']));
             ?>
                 <article class="editorial-card">
-                    <a class="editorial-card-thumb" href="<?= $v[$sluglang] ?>" title="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
-                        <img onerror="this.src='<?= THUMBS ?>/420x260x2/assets/images/noimage.png';"
-                             src="<?= THUMBS ?>/420x260x2/<?= UPLOAD_NEWS_L . $v['photo'] ?>"
-                             alt="<?= htmlspecialchars($v['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
+                    <a class="editorial-card-thumb" href="<?= $v[$sluglang] ?>" title="<?= $safeTitle ?>">
+                        <?php if ($hasThumb) { ?>
+                            <img onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+                                 src="<?= THUMBS ?>/420x260x2/<?= UPLOAD_NEWS_L . $v['photo'] ?>"
+                                 alt="<?= $safeTitle ?>">
+                            <div class="boxproduct_placeholder" style="display:none;" aria-hidden="true">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                <span>SOTA GIA LAI</span>
+                            </div>
+                        <?php } else { ?>
+                            <div class="boxproduct_placeholder" aria-hidden="true">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                <span>SOTA GIA LAI</span>
+                            </div>
+                        <?php } ?>
                     </a>
                         <div class="editorial-card-body">
                             <?php if ($cardBadge !== '') { ?>

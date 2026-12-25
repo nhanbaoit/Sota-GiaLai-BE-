@@ -79,17 +79,19 @@
                     <li><a href="<?= $anchorPrefix ?>#projects">Thiết kế Website chuẩn SEO</a></li>
                     <li><a href="<?= $anchorPrefix ?>#domain-pricing">Đăng ký Tên miền chính chủ</a></li>
                     <li><a href="<?= $anchorPrefix ?>#pricing">Hosting NVMe SSD</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#services-showcase">Branding &amp; Quảng cáo Google</a></li>
+                    <li><a href="dich-vu">Branding &amp; Quảng cáo Google</a></li>
+                    <li><a href="san-pham">Sản phẩm &amp; Bảng giá</a></li>
                 </ul>
             </div>
 
             <div>
-                <div class="footer-col-title">Thông tin &amp; Quy trình</div>
+                <div class="footer-col-title">Thông tin &amp; Hỗ trợ</div>
                 <ul>
+                    <li><a href="gioi-thieu">Về SOTA Group</a></li>
                     <li><a href="<?= $anchorPrefix ?>#process">Quy trình thiết kế 6 bước</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#why-sota">Năng lực &amp; Đối tác SOTA</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#reviews">Cảm nhận khách hàng</a></li>
-                    <li><a href="<?= $anchorPrefix ?>#contact">Đăng ký tư vấn miễn phí</a></li>
+                    <li><a href="tin-tuc">Tin tức &amp; Kiến thức</a></li>
+                    <li><a href="tuyen-dung">Tuyển dụng Gia Lai</a></li>
+                    <li><a href="lien-he">Liên hệ &amp; Báo giá</a></li>
                 </ul>
             </div>
 

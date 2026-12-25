@@ -1406,8 +1406,8 @@
 
 			$image_ext = explode('.', $image_url);
 			$image_ext = trim(strtolower(end($image_ext)));
-			$image_name = explode('/', $image_url);
-			$image_name = trim(strtolower(end($image_name)));
+			$image_parts = explode('/', $image_url);
+			$image_name = trim(end($image_parts));
 
 			switch(strtoupper($image_ext))
 			{
@@ -1422,6 +1422,12 @@
 					$image = imagecreatefrompng($image_url);
 					$func='imagepng';
 					$mime_type = 'png';
+					break;
+
+				case 'WEBP':
+					$image = imagecreatefromwebp($image_url);
+					$func='imagewebp';
+					$mime_type = 'webp';
 					break;
 
 				case 'GIF':
@@ -1521,7 +1527,8 @@
 			}
 			
 			$upload_dir = '';
-			$folder_old = str_replace($image_name, '', $image_url);
+			$dir_old = dirname($image_url);
+			$folder_old = ($dir_old === '.' || $dir_old === '') ? '' : (rtrim($dir_old, '/\\') . '/');
 
 			if($watermark['hienthi'])
 			{
@@ -1558,7 +1565,13 @@
 						$overlay_image = imagecreatefrompng($overlay_url);
 						break;
 
-					case 'GIF':
+					case 'WEBP':
+					$image = imagecreatefromwebp($image_url);
+					$func='imagewebp';
+					$mime_type = 'webp';
+					break;
+
+				case 'GIF':
 						$overlay_image = imagecreatefromgif($overlay_url);
 						break;
 

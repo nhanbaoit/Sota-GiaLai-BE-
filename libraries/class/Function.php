@@ -1410,8 +1410,8 @@
 
 			$image_ext = explode('.', $image_url);
 			$image_ext = trim(strtolower(end($image_ext)));
-			$image_name = explode('/', $image_url);
-			$image_name = trim(strtolower(end($image_name)));
+			$image_parts = explode('/', $image_url);
+			$image_name = trim(end($image_parts));
 
 			switch(strtoupper($image_ext))
 			{
@@ -1531,7 +1531,8 @@
 			}
 			
 			$upload_dir = '';
-			$folder_old = str_replace($image_name, '', $image_url);
+			$dir_old = dirname($image_url);
+			$folder_old = ($dir_old === '.' || $dir_old === '') ? '' : (rtrim($dir_old, '/\\') . '/');
 
 			if($watermark['hienthi'])
 			{

@@ -1035,4 +1035,38 @@ document.addEventListener("DOMContentLoaded", () => {
       { passive: true },
     );
   }
+
+  // Product Detail Tabs & Gallery Switcher
+  const proTabTriggers = document.querySelectorAll(".ul-tabs-pro-detail li[data-tabs]");
+  if (proTabTriggers.length) {
+    proTabTriggers.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetCls = tab.dataset.tabs;
+        proTabTriggers.forEach((t) => {
+          t.classList.toggle("active", t === tab);
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        document.querySelectorAll(".content-tabs-pro-detail").forEach((panel) => {
+          panel.classList.toggle("active", panel.classList.contains(targetCls));
+        });
+      });
+    });
+  }
+
+  const proThumbBtns = document.querySelectorAll(".thumb-pro-detail[data-src]");
+  const proMainImg = document.querySelector("#Zoom-1 img");
+  const proMainLink = document.getElementById("Zoom-1");
+  if (proThumbBtns.length && proMainImg) {
+    proThumbBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextSrc = btn.dataset.src;
+        if (!nextSrc) return;
+        proMainImg.src = nextSrc;
+        proMainImg.style.display = "block";
+        if (proMainImg.nextElementSibling) proMainImg.nextElementSibling.style.display = "none";
+        if (proMainLink) proMainLink.href = nextSrc;
+        proThumbBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+  }
 });
