@@ -4,10 +4,20 @@
 	if(isset($_POST['id']))
 	{
 		$flag = 1;
-		$slug = (isset($_POST['slug'])) ? htmlspecialchars($_POST['slug']) : '';
-		$id = (isset($_POST['id'])) ? htmlspecialchars($_POST['id']) : 0;
-		$copy = (isset($_POST['copy'])) ? htmlspecialchars($_POST['copy']) : 0;
+		$slug = (isset($_POST['slug'])) ? trim(htmlspecialchars($_POST['slug'])) : '';
+		$id = (isset($_POST['id'])) ? (int)$_POST['id'] : 0;
+		$copy = (isset($_POST['copy'])) ? (int)$_POST['copy'] : 0;
 		$where = ($id && !$copy) ? "id <> $id AND " : "";
+
+		$reserved_slugs = array(
+			'lien-he', 'gioi-thieu', 'tin-tuc', 'du-an', 'dich-vu',
+			'tuyen-dung', 'video', 'san-pham', 'tim-kiem', 'tags-tin-tuc',
+			'gio-hang', 'ngon-ngu', 'vi', 'en', 'sitemap', 'index', 'account'
+		);
+		if($slug === '' || in_array($slug, $reserved_slugs, true))
+		{
+			$flag = 0;
+		}
 
 		$table = array(
 			"#_product_list",
@@ -24,7 +34,7 @@
 			"#_tags"
 		);
 
-		if(isset($table) && count($table) > 0)
+		if($flag && isset($table) && count($table) > 0)
 		{
 			foreach($table as $v)
 			{

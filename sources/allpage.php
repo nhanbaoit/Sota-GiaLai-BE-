@@ -47,22 +47,7 @@ $online = $statistic->getOnline();
 
 /* Newsletter */
 if (isset($_POST['submit-newsletter'])) {
-    $responseCaptcha = $_POST['recaptcha_response_newsletter'];
-    $resultCaptcha = $func->checkRecaptcha($responseCaptcha);
-    $scoreCaptcha = (isset($resultCaptcha['score'])) ? $resultCaptcha['score'] : 0;
-    $actionCaptcha = (isset($resultCaptcha['action'])) ? $resultCaptcha['action'] : '';
-    $testCaptcha = true;
-
-    $secret = $config['googleAPI']['recaptcha']['secretkey'];
-    $response = $_POST['g-recaptcha-response'];
-
-    $verify = file_get_contents(
-        "https://www.google.com/recaptcha/api/siteverify?secret=$secret&response=$response"
-    );
-
-    $result = json_decode($verify);
-
-    if (($result->success) || $testCaptcha == true) {
+    if ($func->verifyRecaptchaPost('recaptcha_response_newsletter', 'newsletter')) {
         $data = array();
         $data['ten'] = (isset($_REQUEST['name-newsletter']) && $_REQUEST['name-newsletter'] != '') ? htmlspecialchars($_REQUEST['name-newsletter']) : '';
         $data['dienthoai'] = (isset($_REQUEST['phone-newsletter']) && $_REQUEST['phone-newsletter'] != '') ? htmlspecialchars($_REQUEST['phone-newsletter']) : '';
@@ -201,26 +186,10 @@ if (isset($_POST['submit-newsletter'])) {
         $message = $contentAdmin;
         $file = 'file';
 
-        if ($config['website']['sendmail'] == true) {
-            if ($emailer->sendEmail("admin", $arrayEmail, $subject, $message, $file)) {
-                /* Send email customer */
-                /*$arrayEmail = array(
-                        "dataEmail" => array(
-                            "name" => $emailer->getEmail('tennguoigui'),
-                            "email" => $emailer->getEmail('emailnguoigui')
-                        )
-                    );
-                    $subject = "Thư liên hệ từ ".$setting['ten'.$lang];
-                    $message = $contentCustomer;
-                    $file = 'file';
-                    if($emailer->sendEmail("customer", $arrayEmail, $subject, $message, $file)) */
-                $func->transfer("Đăng ký nhận tin thành công!", $config_base);
-            } else {
-                $func->transfer("Đăng ký nhận tin thất bại. Vui lòng thử lại sau.", $config_base, false);
-            }
-        } else {
-            $func->transfer("Đăng ký nhận tin thành công!", $config_base);
+        if (!empty($config['website']['sendmail'])) {
+            $emailer->sendEmail("admin", $arrayEmail, $subject, $message, $file);
         }
+        $func->transfer("Đăng ký nhận tin thành công!", $config_base);
     } else {
         $func->transfer("Đăng ký nhận tin thất bại. Vui lòng thử lại sau.", $config_base, false);
     }

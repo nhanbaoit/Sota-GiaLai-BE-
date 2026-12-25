@@ -7,10 +7,10 @@
         <form class="contact-form" id="contact-form" method="post" action="ajax/ajax_tuvan.php">
             <input type="hidden" id="c-domain" name="domain" value="" />
             <label for="c-name">Họ và tên</label>
-            <input type="text" id="c-name" name="name" placeholder="Nguyễn Văn A" required />
+            <input type="text" id="c-name" name="name" placeholder="Nguyễn Văn A" pattern=".*\S.*" title="Vui lòng nhập họ tên hợp lệ (không chỉ khoảng trắng)" required />
 
             <label for="c-phone">Số điện thoại / Zalo</label>
-            <input type="tel" id="c-phone" name="phone" placeholder="0939 857 111" required />
+            <input type="tel" id="c-phone" name="phone" placeholder="0939 857 111" pattern="[0-9+][0-9\s.\-]{7,17}[0-9]" title="Nhập số điện thoại hợp lệ (9–15 chữ số, không bắt đầu bằng dấu trừ)" required />
 
             <label for="c-service">Dịch vụ quan tâm</label>
             <select id="c-service" name="service">

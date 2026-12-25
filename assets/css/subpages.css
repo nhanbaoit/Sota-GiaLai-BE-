@@ -1044,6 +1044,10 @@
   border-color: #14120c;
   color: #ffffff;
 }
+.ul-tabs-pro-detail li:focus-visible {
+  outline: 2px solid #d4a843;
+  outline-offset: 2px;
+}
 .content-tabs-pro-detail {
   display: none;
 }

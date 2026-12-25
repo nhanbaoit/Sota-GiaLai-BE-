@@ -74,15 +74,15 @@
             <div class="contact-form-grid">
                 <div class="contact-field">
                     <label for="ten"><?= hoten ?> <span class="req">*</span></label>
-                    <input type="text" class="form-control" id="ten" name="ten" autocomplete="name" placeholder="Nhập họ và tên..." required />
+                    <input type="text" class="form-control" id="ten" name="ten" autocomplete="name" placeholder="Nhập họ và tên..." pattern=".*\S.*" title="Vui lòng nhập họ tên hợp lệ (không chỉ khoảng trắng)" required />
                 </div>
                 <div class="contact-field">
                     <label for="dienthoai"><?= sodienthoai ?> <span class="req">*</span></label>
-                    <input type="tel" class="form-control" id="dienthoai" name="dienthoai" autocomplete="tel" placeholder="09xx xxx xxx" required />
+                    <input type="tel" class="form-control" id="dienthoai" name="dienthoai" autocomplete="tel" placeholder="09xx xxx xxx" pattern="[0-9+][0-9\s.\-]{7,17}[0-9]" title="Nhập số điện thoại hợp lệ (9–15 chữ số)" required />
                 </div>
                 <div class="contact-field">
                     <label for="diachi"><?= diachi ?> <span class="req">*</span></label>
-                    <input type="text" class="form-control" id="diachi" name="diachi" autocomplete="street-address" placeholder="Địa chỉ / Công ty" required />
+                    <input type="text" class="form-control" id="diachi" name="diachi" autocomplete="street-address" placeholder="Địa chỉ / Công ty" pattern=".*\S.*" title="Vui lòng nhập địa chỉ hợp lệ (không chỉ khoảng trắng)" required />
                 </div>
                 <div class="contact-field">
                     <label for="email">Email <span class="req">*</span></label>
@@ -92,7 +92,7 @@
 
             <div class="contact-field">
                 <label for="tieude"><?= chude ?> <span class="req">*</span></label>
-                <input type="text" class="form-control" id="tieude" name="tieude" placeholder="Bạn cần tư vấn về dịch vụ nào?" required />
+                <input type="text" class="form-control" id="tieude" name="tieude" placeholder="Bạn cần tư vấn về dịch vụ nào?" pattern=".*\S.*" title="Vui lòng nhập tiêu đề hợp lệ (không chỉ khoảng trắng)" required />
             </div>
 
             <div class="contact-field">
@@ -110,8 +110,8 @@
             </div>
 
             <?php if (!empty($config['googleAPI']['recaptcha']['active'])) { ?>
-                <div class="g-recaptcha" data-sitekey="<?= $config['googleAPI']['recaptcha']['sitekey'] ?>"></div>
-                <input type="hidden" name="recaptcha_response_contact" id="recaptchaResponseContact">
+                <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($config['googleAPI']['recaptcha']['sitekey'], ENT_QUOTES, 'UTF-8') ?>"></div>
+                <script src="https://www.google.com/recaptcha/api.js" async defer></script>
             <?php } ?>
 
             <div class="contact-form-actions">

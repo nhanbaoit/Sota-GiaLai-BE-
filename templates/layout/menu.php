@@ -65,7 +65,7 @@
                     <ul class="nav-dropdown" aria-label="Menu con Branding">
                         <li><a href="phat-trien-web">Phát Triển Web</a></li>
                         <li><a href="cai-tao-website-cu">Cải tạo Website cũ</a></li>
-                        <li><a href="thiet-ke-profile-cong-ty">Thiết kế hồ sơ năng lực</a></li>
+                        <li><a href="dich-vu-thiet-ke-profile-cong-ty">Thiết kế hồ sơ năng lực</a></li>
                         <li><a href="phat-trien-app">Phát triển App</a></li>
                         <li><a href="dich-vu-quang-cao">Quảng Cáo</a></li>
                         <li><a href="build-social">Build Social</a></li>

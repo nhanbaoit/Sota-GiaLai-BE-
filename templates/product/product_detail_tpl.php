@@ -121,10 +121,10 @@
 
         <div class="tabs-pro-detail">
             <ul class="ul-tabs-pro-detail w-clear" role="tablist">
-                <li class="active transition" role="tab" aria-selected="true" data-tabs="info-pro-detail">Thông tin chi tiết</li>
-                <li class="transition" role="tab" aria-selected="false" data-tabs="commentfb-pro-detail"><?= binhluan ?></li>
+                <li class="active transition" role="tab" tabindex="0" aria-selected="true" data-tabs="info-pro-detail">Thông tin chi tiết</li>
+                <li class="transition" role="tab" tabindex="0" aria-selected="false" data-tabs="commentfb-pro-detail"><?= binhluan ?></li>
                 <?php if (isset($config['product'][$type]['danhgia']) && $config['product'][$type]['danhgia'] == true) { ?>
-                    <li class="transition" role="tab" aria-selected="false" data-tabs="rating-pro-detail">Đánh giá</li>
+                    <li class="transition" role="tab" tabindex="0" aria-selected="false" data-tabs="rating-pro-detail">Đánh giá</li>
                 <?php } ?>
             </ul>
 

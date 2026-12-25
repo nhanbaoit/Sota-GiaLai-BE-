@@ -304,15 +304,19 @@
 		{
 			global $config;
 
-			$result = null;
-			$active = $config['googleAPI']['recaptcha']['active'];
+			$result = array();
+			$active = !empty($config['googleAPI']['recaptcha']['active']);
 
-			if($active == true && $response != '')
+			if($active && $response != '')
 		    {
-		        $recaptcha = file_get_contents($config['googleAPI']['recaptcha']['urlapi'].'?secret='.$config['googleAPI']['recaptcha']['secretkey'].'&response='.$response);
-				$recaptcha = json_decode($recaptcha);
-				$result['score'] = $recaptcha->score;
-				$result['action'] = $recaptcha->action;
+		        $url = $config['googleAPI']['recaptcha']['urlapi']
+		        	.'?secret='.urlencode($config['googleAPI']['recaptcha']['secretkey'])
+		        	.'&response='.urlencode($response);
+		        $raw = @file_get_contents($url);
+				$recaptcha = ($raw !== false) ? json_decode($raw) : null;
+				$result['success'] = !empty($recaptcha->success) ? true : false;
+				$result['score'] = isset($recaptcha->score) ? (float)$recaptcha->score : 0;
+				$result['action'] = isset($recaptcha->action) ? (string)$recaptcha->action : '';
 		    }
 		    else if(!$active)
 		    {
@@ -320,6 +324,107 @@
 		    }
 
 		    return $result;
+		}
+
+		/* Verify POST reCAPTCHA (supports v2 checkbox and v3 token; fails closed when active) */
+		public function verifyRecaptchaPost($v3Field='', $expectedAction='')
+		{
+			global $config;
+
+			if(empty($config['googleAPI']['recaptcha']['active']))
+			{
+				return true;
+			}
+
+			$v2Response = isset($_POST['g-recaptcha-response']) ? trim((string)$_POST['g-recaptcha-response']) : '';
+			if($v2Response !== '')
+			{
+				$res = $this->checkRecaptcha($v2Response);
+				return !empty($res['success']);
+			}
+
+			$v3Response = ($v3Field !== '' && isset($_POST[$v3Field])) ? trim((string)$_POST[$v3Field]) : '';
+			if($v3Response !== '')
+			{
+				$res = $this->checkRecaptcha($v3Response);
+				$score = isset($res['score']) ? (float)$res['score'] : 0;
+				$action = isset($res['action']) ? (string)$res['action'] : '';
+				return !empty($res['success']) && $score >= 0.5 && ($expectedAction === '' || $action === $expectedAction);
+			}
+
+			return false;
+		}
+
+		/* Validate phone number: rejects whitespace/negative values, requires 9-15 digits */
+		public function isValidPhone($phone='')
+		{
+			$phone = trim((string)$phone);
+			if($phone === '' || strpos($phone, '-') === 0) return false;
+			if(!preg_match('/^[0-9+(][0-9\s.\-()]{7,17}[0-9]$/', $phone)) return false;
+			$digits = preg_replace('/\D+/', '', $phone);
+			$len = strlen($digits);
+			return ($len >= 9 && $len <= 15);
+		}
+
+		/* Trim and validate Contact / Quote POST fields */
+		public function sanitizeContactPayload($post=array())
+		{
+			$ten = trim((string)($post['ten'] ?? ''));
+			$diachi = trim((string)($post['diachi'] ?? ''));
+			$dienthoai = trim((string)($post['dienthoai'] ?? ''));
+			$email = trim((string)($post['email'] ?? ''));
+			$tieude = trim((string)($post['tieude'] ?? ''));
+			$noidung = trim((string)($post['noidung'] ?? ''));
+
+			if($ten === '' || $diachi === '' || $tieude === '' || $noidung === '')
+			{
+				return array('ok' => false, 'message' => 'Vui lòng nhập đầy đủ thông tin bắt buộc (không chỉ chứa khoảng trắng).');
+			}
+			if(!$this->isValidPhone($dienthoai))
+			{
+				return array('ok' => false, 'message' => 'Số điện thoại không hợp lệ. Vui lòng nhập đúng 9–15 chữ số.');
+			}
+			if(!filter_var($email, FILTER_VALIDATE_EMAIL))
+			{
+				return array('ok' => false, 'message' => 'Địa chỉ email không hợp lệ.');
+			}
+
+			return array(
+				'ok' => true,
+				'data' => array(
+					'ten' => htmlspecialchars($ten),
+					'diachi' => htmlspecialchars($diachi),
+					'dienthoai' => htmlspecialchars($dienthoai),
+					'email' => htmlspecialchars($email),
+					'tieude' => htmlspecialchars($tieude),
+					'noidung' => htmlspecialchars($noidung),
+				)
+			);
+		}
+
+		/* Escape SQL LIKE wildcard characters (\, %, _) */
+		public function escapeLike($str='')
+		{
+			return str_replace(array('\\', '%', '_'), array('\\\\', '\\%', '\\_'), (string)$str);
+		}
+
+		/* Append parameterized LIKE filter onto WHERE clause and params array */
+		public function appendSearchFilter(&$where, &$params, $columns=array('tenvi', 'tenen'), $rawKeyword=null)
+		{
+			$raw = ($rawKeyword !== null) ? $rawKeyword : ($_REQUEST['keyword'] ?? '');
+			$kw = trim((string)$raw);
+			if($kw === '' || empty($columns)) return '';
+
+			$safeKw = htmlspecialchars($kw);
+			$like = '%' . $this->escapeLike($safeKw) . '%';
+			$clauses = array();
+			foreach($columns as $col)
+			{
+				$clauses[] = $col . ' LIKE ?';
+				$params[] = $like;
+			}
+			$where .= ' and (' . implode(' or ', $clauses) . ')';
+			return $safeKw;
 		}
 
 		/* Login */
@@ -624,6 +729,7 @@
 		{
 			if($text != '')
 			{
+				$text = html_entity_decode((string)$text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 				$text = strtolower($this->utf8convert($text));
 				$text = preg_replace("/[^a-z0-9-\s]/", "",$text);
 				$text = preg_replace('/([\s]+)/', '-', $text);

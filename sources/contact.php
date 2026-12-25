@@ -2,22 +2,14 @@
 if (!defined('SOURCES')) die("Error");
 
 if (isset($_POST['submit-contact'])) {
-	$recaptchaPassed = true;
-	if (!empty($config['googleAPI']['recaptcha']['active'])) {
-		$responseCaptcha = $_POST['recaptcha_response_contact'] ?? '';
-		$resultCaptcha = $func->checkRecaptcha($responseCaptcha);
-		$testCaptcha = isset($resultCaptcha['test']) ? $resultCaptcha['test'] : false;
-		$secret = $config['googleAPI']['recaptcha']['secretkey'];
-		$response = $_POST['g-recaptcha-response'] ?? '';
-		$verify = @file_get_contents(
-			"https://www.google.com/recaptcha/api/siteverify?secret=$secret&response=$response"
-		);
-		$result = ($verify !== false) ? json_decode($verify) : null;
-		$recaptchaPassed = ((!empty($result->success)) || $testCaptcha == false);
-	}
+	$recaptchaPassed = $func->verifyRecaptchaPost('recaptcha_response_contact', 'contact');
 
 	if ($recaptchaPassed) {
-		$data = array();
+		$validated = $func->sanitizeContactPayload($_POST);
+		if (!$validated['ok']) {
+			$func->transfer($validated['message'], $config_base . "lien-he", false);
+		}
+		$data = $validated['data'];
 
 		if (isset($_FILES["file"])) {
 			$file_name = $func->uploadName($_FILES["file"]["name"]);
@@ -26,12 +18,6 @@ if (isset($_POST['submit-contact'])) {
 			}
 		}
 
-		$data['ten'] = (isset($_POST['ten']) && $_POST['ten'] != '') ? htmlspecialchars($_POST['ten']) : '';
-		$data['diachi'] = (isset($_POST['diachi']) && $_POST['diachi'] != '') ? htmlspecialchars($_POST['diachi']) : '';
-		$data['dienthoai'] = (isset($_POST['dienthoai']) && $_POST['dienthoai'] != '') ? htmlspecialchars($_POST['dienthoai']) : '';
-		$data['email'] = (isset($_POST['email']) && $_POST['email'] != '') ? htmlspecialchars($_POST['email']) : '';
-		$data['tieude'] = (isset($_POST['tieude']) && $_POST['tieude'] != '') ? htmlspecialchars($_POST['tieude']) : '';
-		$data['noidung'] = (isset($_POST['noidung']) && $_POST['noidung'] != '') ? htmlspecialchars($_POST['noidung']) : '';
 		$data['ngaytao'] = time();
 		$data['type'] = 'contact';
 		$data['stt'] = 1;
@@ -259,39 +245,40 @@ if (isset($_POST['submit-contact'])) {
 				</tbody>
 			</table>';
 
-		/* Send email admin */
-		$arrayEmail = null;
-		$subject = "Thư liên hệ từ " . $setting['ten' . $lang];
-		$message = $contentAdmin;
-		$file = 'file';
-
-		if ($emailer->sendEmail("admin", $arrayEmail, $subject, $message, $file)) {
-			/* Send email customer */
-			$arrayEmail = array(
-				"dataEmail" => array(
-					"name" => $emailer->getEmail('tennguoigui'),
-					"email" => $emailer->getEmail('emailnguoigui')
-				)
-			);
+		/* Send email admin (non-blocking: DB lead is already persisted) */
+		if (!empty($config['website']['sendmail'])) {
+			$arrayEmail = null;
 			$subject = "Thư liên hệ từ " . $setting['ten' . $lang];
-			$message = $contentCustomer;
+			$message = $contentAdmin;
 			$file = 'file';
 
-			if ($emailer->sendEmail("customer", $arrayEmail, $subject, $message, $file)) $func->transfer("Gửi liên hệ thành công", $config_base);
-		} else $func->transfer("Gửi liên hệ thất bại. Vui lòng thử lại sau", $config_base, false);
+			if ($emailer->sendEmail("admin", $arrayEmail, $subject, $message, $file)) {
+				/* Send email customer */
+				$arrayEmail = array(
+					"dataEmail" => array(
+						"name" => $emailer->getEmail('tennguoigui'),
+						"email" => $emailer->getEmail('emailnguoigui')
+					)
+				);
+				$subject = "Thư liên hệ từ " . $setting['ten' . $lang];
+				$message = $contentCustomer;
+				$file = 'file';
+
+				$emailer->sendEmail("customer", $arrayEmail, $subject, $message, $file);
+			}
+		}
+		$func->transfer("Gửi liên hệ thành công", $config_base);
 	} else {
-		$func->transfer("Gửi liên hệ thất bại. Vui lòng thử lại sau", $config_base, false);
+		$func->transfer("Xác thực reCAPTCHA thất bại. Vui lòng thử lại sau", $config_base . "lien-he", false);
 	}
 }
 if (isset($_POST['submit-baogia'])) {
-	$responseCaptcha = $_POST['recaptcha_response_contact'];
-	$resultCaptcha = $func->checkRecaptcha($responseCaptcha);
-	$scoreCaptcha = (isset($resultCaptcha['score'])) ? $resultCaptcha['score'] : 0;
-	$actionCaptcha = (isset($resultCaptcha['action'])) ? $resultCaptcha['action'] : '';
-	$testCaptcha = (isset($resultCaptcha['test'])) ? $resultCaptcha['test'] : false;
-
-	if (($scoreCaptcha >= 0.5 && $actionCaptcha == 'contact') || $testCaptcha == false) {
-		$data = array();
+	if ($func->verifyRecaptchaPost('recaptcha_response_contact', 'contact')) {
+		$validated = $func->sanitizeContactPayload($_POST);
+		if (!$validated['ok']) {
+			$func->transfer($validated['message'], $config_base . "lien-he", false);
+		}
+		$data = $validated['data'];
 
 		if (isset($_FILES["file"])) {
 			$file_name = $func->uploadName($_FILES["file"]["name"]);
@@ -300,12 +287,6 @@ if (isset($_POST['submit-baogia'])) {
 			}
 		}
 
-		$data['ten'] = (isset($_POST['ten']) && $_POST['ten'] != '') ? htmlspecialchars($_POST['ten']) : '';
-		$data['diachi'] = (isset($_POST['diachi']) && $_POST['diachi'] != '') ? htmlspecialchars($_POST['diachi']) : '';
-		$data['dienthoai'] = (isset($_POST['dienthoai']) && $_POST['dienthoai'] != '') ? htmlspecialchars($_POST['dienthoai']) : '';
-		$data['email'] = (isset($_POST['email']) && $_POST['email'] != '') ? htmlspecialchars($_POST['email']) : '';
-		$data['tieude'] = (isset($_POST['tieude']) && $_POST['tieude'] != '') ? htmlspecialchars($_POST['tieude']) : '';
-		$data['noidung'] = (isset($_POST['noidung']) && $_POST['noidung'] != '') ? htmlspecialchars($_POST['noidung']) : '';
 		$data['ngaytao'] = time();
 		$data['type'] = 'baogia';
 		$data['stt'] = 1;

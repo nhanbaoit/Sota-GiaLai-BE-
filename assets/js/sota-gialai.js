@@ -527,6 +527,41 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const contactForm = document.getElementById("contact-form");
+  const isValidPhoneJS = (val) => {
+    const p = (val || "").trim();
+    if (!p || p.startsWith("-")) return false;
+    if (!/^[0-9+(][0-9\s.\-()]{7,17}[0-9]$/.test(p)) return false;
+    const digits = p.replace(/\D/g, "");
+    return digits.length >= 9 && digits.length <= 15;
+  };
+
+  document
+    .querySelectorAll('form.form-contact textarea[required], form.form-contact input[type="text"][required]')
+    .forEach((field) => {
+      const syncWsValidity = () => {
+        if (field.value && !field.value.trim()) {
+          field.setCustomValidity("Vui lòng nhập nội dung hợp lệ (không chỉ khoảng trắng).");
+        } else {
+          field.setCustomValidity("");
+        }
+      };
+      field.addEventListener("input", syncWsValidity);
+      field.addEventListener("change", syncWsValidity);
+    });
+
+  const mainContactForm = document.querySelector("form.form-contact");
+  if (mainContactForm) {
+    mainContactForm.addEventListener("submit", (e) => {
+      mainContactForm.querySelectorAll("textarea[required], input[type='text'][required]").forEach((f) => {
+        f.setCustomValidity(f.value && !f.value.trim() ? "Vui lòng nhập nội dung hợp lệ (không chỉ khoảng trắng)." : "");
+      });
+      if (!mainContactForm.checkValidity()) {
+        e.preventDefault();
+        mainContactForm.reportValidity();
+      }
+    });
+  }
+
   const formStatus = document.getElementById("form-status");
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async (e) => {
@@ -538,6 +573,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!name || !phone) {
         formStatus.textContent =
           "Vui lòng nhập đầy đủ Họ tên và Số điện thoại.";
+        formStatus.className = "form-status is-error";
+        return;
+      }
+      if (!isValidPhoneJS(phone)) {
+        formStatus.textContent =
+          "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9–15 chữ số.";
         formStatus.className = "form-status is-error";
         return;
       }
@@ -1037,18 +1078,32 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Product Detail Tabs & Gallery Switcher
-  const proTabTriggers = document.querySelectorAll(".ul-tabs-pro-detail li[data-tabs]");
+  const proTabTriggers = Array.from(document.querySelectorAll(".ul-tabs-pro-detail li[data-tabs]"));
   if (proTabTriggers.length) {
-    proTabTriggers.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const targetCls = tab.dataset.tabs;
-        proTabTriggers.forEach((t) => {
-          t.classList.toggle("active", t === tab);
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        document.querySelectorAll(".content-tabs-pro-detail").forEach((panel) => {
-          panel.classList.toggle("active", panel.classList.contains(targetCls));
-        });
+    const activateProTab = (tab) => {
+      const targetCls = tab.dataset.tabs;
+      proTabTriggers.forEach((t) => {
+        t.classList.toggle("active", t === tab);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      document.querySelectorAll(".content-tabs-pro-detail").forEach((panel) => {
+        panel.classList.toggle("active", panel.classList.contains(targetCls));
+      });
+    };
+
+    proTabTriggers.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateProTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateProTab(tab);
+        } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const dir = e.key === "ArrowRight" ? 1 : -1;
+          const next = proTabTriggers[(idx + dir + proTabTriggers.length) % proTabTriggers.length];
+          next.focus();
+          activateProTab(next);
+        }
       });
     });
   }

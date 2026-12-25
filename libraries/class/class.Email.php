@@ -71,6 +71,7 @@
 		{
 			global $config_base;
 
+			try {
 			$mail = new PHPMailer(true);
 			$config_host = '';
 			$config_port = 0;
@@ -153,6 +154,10 @@
 
 		    if($mail->Send()) return true;
 		    else return false;
+			} catch (\Throwable $e) {
+				error_log('SOTA sendEmail error: ' . $e->getMessage());
+				return false;
+			}
 		}
 	}
 ?>

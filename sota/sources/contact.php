@@ -38,19 +38,16 @@
 			$where .= " and type='$type' ";
 		}
 
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and ten LIKE '%$keyword%'";
-		}
+		$params = array();
+		$func->appendSearchFilter($where, $params, array('ten'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_contact where id<>0 $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql);
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_contact where id<>0 $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum);
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=contact&act=man&type='".$type."'";
 		$paging = $func->pagination($total,$per_page,$curPage,$url);

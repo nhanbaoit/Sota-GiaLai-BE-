@@ -1438,9 +1438,7 @@ class PHPMailer
             $this->mailHeader = '';
             $this->setError($exc->getMessage());
             if ($this->exceptions) {
-                echo $exc;
-                exit;
-                // throw $exc;
+                throw $exc;
             }
 
             return false;

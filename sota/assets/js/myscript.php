@@ -578,7 +578,7 @@ function seoChange() {
         var lang = element.substr(element.length - 2);
         if (seolang.indexOf(lang) >= 0) {
             if ($("#" + element).length) {
-                $('body').on("keyup", "#" + element, function() {
+                $('body').on("keyup change input", "#" + element, function() {
                     seoPreview(lang);
                 })
             }
@@ -641,7 +641,7 @@ function slugPress() {
         var lang = ten.substr(ten.length - 2);
         if (sluglang.indexOf(lang) >= 0) {
             if ($("#" + ten).length) {
-                $('body').on("keyup", "#" + ten, function() {
+                $('body').on("keyup change input", "#" + ten, function() {
                     var title = $("#" + ten).val();
 
                     if ((!id || $("#slugchange").prop("checked")) && seourlstatic) {
@@ -658,7 +658,7 @@ function slugPress() {
             }
 
             if ($("#slug" + lang).length) {
-                $('body').on("keyup", "#slug" + lang, function() {
+                $('body').on("keyup change input", "#slug" + lang, function() {
                     var title = $("#slug" + lang).val();
 
                     /* Slug preivew */
@@ -1199,7 +1199,7 @@ $(document).ready(function() {
 
     /* SEO */
     seoChange();
-    $('body').on("keyup", ".title-seo, .keywords-seo, .description-seo", function() {
+    $('body').on("keyup change input", ".title-seo, .keywords-seo, .description-seo", function() {
         seoCount($(this));
     })
     $('body').on("click", ".create-seo", function() {

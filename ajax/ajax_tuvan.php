@@ -17,6 +17,11 @@ if ($name === '' || $phone === '') {
     exit;
 }
 
+if (!$func->isValidPhone($phone)) {
+    echo json_encode(array('ok' => false, 'message' => 'Số điện thoại không hợp lệ. Vui lòng nhập đúng 9–15 chữ số.'), JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 $data = array(
     'ten' => $name,
     'dienthoai' => $phone,

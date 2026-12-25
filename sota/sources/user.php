@@ -321,19 +321,16 @@
 
 		$where = "";
 		
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and ten LIKE '%$keyword%'";
-		}
+		$params = array();
+		$func->appendSearchFilter($where, $params, array('ten'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_permission_group where id<>0 $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql);
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_permission_group where id<>0 $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum);
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=user&act=permission_group";
 		$paging = $func->pagination($total,$per_page,$curPage,$url);
@@ -510,19 +507,16 @@
 
 		$where = "";
 
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (username LIKE '%$keyword%' or ten LIKE '%$keyword%')";
-		}
+		$params = array();
+		$func->appendSearchFilter($where, $params, array('username', 'ten'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_user where id <> 1 $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql);
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_user where id <> 1 $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum);
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=user&act=man_admin";
 		$paging = $func->pagination($total,$per_page,$curPage,$url);
@@ -646,19 +640,16 @@
 
 		$where = "";
 
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (username LIKE '%$keyword%' or ten LIKE '%$keyword%')";
-		}
+		$params = array();
+		$func->appendSearchFilter($where, $params, array('username', 'ten'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_member where id <> 0 $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql);
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_member where id <> 0 $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum);
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=user&act=man";
 		$paging = $func->pagination($total,$per_page,$curPage,$url);

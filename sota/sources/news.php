@@ -215,19 +215,16 @@
 		if($idcat) $where .= " and id_cat=$idcat";
 		if($iditem) $where .= " and id_item=$iditem";
 		if($idsub) $where .= " and id_sub=$idsub";
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (tenvi LIKE '%$keyword%' or tenen LIKE '%$keyword%')";
-		}
+		$params = array($type);
+		$func->appendSearchFilter($where, $params, array('tenvi', 'tenen'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_news where type = ? $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql,array($type));
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_news where type = ? $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum,array($type));
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=news&act=man".$strUrl."&type=".$type;
 		$paging = $func->pagination($total,$per_page,$curPage,$url);
@@ -502,19 +499,16 @@
 		
 		$where = "";
 
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (tenvi LIKE '%$keyword%' or tenen LIKE '%$keyword%')";
-		}
+		$params = array($type);
+		$func->appendSearchFilter($where, $params, array('tenvi', 'tenen'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_news_list where type = ? $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql,array($type));
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_news_list where type = ? $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum,array($type));
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=news&act=man_list&type=".$type;
 		$paging = $func->pagination($total,$per_page,$curPage,$url);
@@ -738,19 +732,16 @@
 		$idlist = (isset($_REQUEST['id_list'])) ? htmlspecialchars($_REQUEST['id_list']) : 0;
 
 		if($idlist) $where .= " and id_list=$idlist";
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (tenvi LIKE '%$keyword%' or tenen LIKE '%$keyword%')";
-		}
+		$params = array($type);
+		$func->appendSearchFilter($where, $params, array('tenvi', 'tenen'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_news_cat where type = ? $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql,array($type));
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_news_cat where type = ? $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum,array($type));
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=news&act=man_cat".$strUrl."&type=".$type;
 		$paging = $func->pagination($total,$per_page,$curPage,$url);
@@ -937,19 +928,16 @@
 
 		if($idlist) $where .= " and id_list=$idlist";
 		if($idcat) $where .= " and id_cat=$idcat";
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (tenvi LIKE '%$keyword%' or tenen LIKE '%$keyword%')";
-		}
+		$params = array($type);
+		$func->appendSearchFilter($where, $params, array('tenvi', 'tenen'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_news_item where type = ? $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql,array($type));
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_news_item where type = ? $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum,array($type));
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=news&act=man_item".$strUrl."&type=".$type;
 		$paging = $func->pagination($total,$per_page,$curPage,$url);
@@ -1140,19 +1128,16 @@
 		if($idlist) $where .= " and id_list=$idlist";
 		if($idcat) $where .= " and id_cat=$idcat";
 		if($iditem) $where .= " and id_item=$iditem";
-		if(isset($_REQUEST['keyword']))
-		{
-			$keyword = htmlspecialchars($_REQUEST['keyword']);
-			$where .= " and (tenvi LIKE '%$keyword%' or tenen LIKE '%$keyword%')";
-		}
+		$params = array($type);
+		$func->appendSearchFilter($where, $params, array('tenvi', 'tenen'));
 
 		$per_page = 10;
 		$startpoint = ($curPage * $per_page) - $per_page;
 		$limit = " limit ".$startpoint.",".$per_page;
 		$sql = "select * from #_news_sub where type = ? $where order by stt,id desc $limit";
-		$items = $d->rawQuery($sql,array($type));
+		$items = $d->rawQuery($sql,$params);
 		$sqlNum = "select count(*) as 'num' from #_news_sub where type = ? $where order by stt,id desc";
-		$count = $d->rawQueryOne($sqlNum,array($type));
+		$count = $d->rawQueryOne($sqlNum,$params);
 		$total = $count['num'];
 		$url = "index.php?com=news&act=man_sub".$strUrl."&type=".$type;
 		$paging = $func->pagination($total,$per_page,$curPage,$url);

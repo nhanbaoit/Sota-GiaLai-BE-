@@ -6,9 +6,16 @@
 	if($keywordRaw !== ''){
 		$tukhoa = htmlspecialchars($keywordRaw);
 		$tukhoaSlug = $func->changeTitle($tukhoa);
+		$likeRaw = '%' . $func->escapeLike($keywordRaw) . '%';
 
-		$where = " (ten$lang LIKE ? or tenkhongdauvi LIKE ? or tenkhongdauen LIKE ? or mota$lang LIKE ?) and hienthi > 0";
-		$params = array("%$keywordRaw%", "%$tukhoaSlug%", "%$tukhoaSlug%", "%$keywordRaw%");
+		if($tukhoaSlug !== ''){
+			$likeSlug = '%' . $func->escapeLike($tukhoaSlug) . '%';
+			$where = " (ten$lang LIKE ? or tenkhongdauvi LIKE ? or tenkhongdauen LIKE ? or mota$lang LIKE ?) and hienthi > 0";
+			$params = array($likeRaw, $likeSlug, $likeSlug, $likeRaw);
+		}else{
+			$where = " (ten$lang LIKE ? or mota$lang LIKE ?) and hienthi > 0";
+			$params = array($likeRaw, $likeRaw);
+		}
 
 		$curPage = $get_page;
 		$per_page = 12;

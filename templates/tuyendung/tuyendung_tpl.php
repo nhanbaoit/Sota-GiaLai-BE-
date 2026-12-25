@@ -244,11 +244,11 @@
             <div class="career-form-row">
                 <div class="career-field">
                     <label for="ut-ten">Họ và tên *</label>
-                    <input id="ut-ten" name="ten" type="text" placeholder="Nguyễn Văn A" required>
+                    <input id="ut-ten" name="ten" type="text" placeholder="Nguyễn Văn A" pattern=".*\S.*" title="Vui lòng nhập họ tên hợp lệ (không chỉ khoảng trắng)" required>
                 </div>
                 <div class="career-field">
                     <label for="ut-dienthoai">Số điện thoại *</label>
-                    <input id="ut-dienthoai" name="dienthoai" type="tel" placeholder="09xx xxx xxx" required>
+                    <input id="ut-dienthoai" name="dienthoai" type="tel" placeholder="09xx xxx xxx" pattern="[0-9+][0-9\s.\-]{7,17}[0-9]" title="Nhập số điện thoại hợp lệ (9–15 chữ số)" required>
                 </div>
             </div>
 
@@ -344,6 +344,14 @@
             e.preventDefault();
             var btn = document.getElementById('career-submit-btn');
             var feedback = document.getElementById('career-form-feedback');
+            var tenVal = (document.getElementById('ut-ten')?.value || '').trim();
+            var phoneVal = (document.getElementById('ut-dienthoai')?.value || '').trim();
+            var phoneDigits = phoneVal.replace(/\D/g, '');
+            if (!tenVal || !/^[0-9+(][0-9\s.\-()]{7,17}[0-9]$/.test(phoneVal) || phoneDigits.length < 9 || phoneDigits.length > 15) {
+                feedback.textContent = 'Vui lòng nhập đúng Họ tên và Số điện thoại hợp lệ (9–15 chữ số).';
+                feedback.className = 'career-form-feedback is-error';
+                return;
+            }
             var fd = new FormData(formEl);
 
             btn.disabled = true;
