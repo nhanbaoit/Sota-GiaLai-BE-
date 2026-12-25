@@ -63,6 +63,12 @@ $thanhtuu = $d->rawQuery("select id, ten$lang, options from #_news where type = 
 /* 8. Đối tác & Hoạt động */
 $doitac_truong = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 and photo <> '' order by stt, id asc", array('doi-tac-truong', 'photo_static'));
 $doitac_dn = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 and photo <> '' order by stt, id asc", array('doi-tac-dn', 'photo_static'));
+$orbitSchoolCap = 12;
+$orbitBizCap = 16;
+$doitac_truong_orbit = array_slice($doitac_truong, 0, $orbitSchoolCap);
+$doitac_dn_orbit = array_slice($doitac_dn, 0, $orbitBizCap);
+$partners_total = count($doitac_truong) + count($doitac_dn);
+$partners_has_overflow = (count($doitac_truong) > $orbitSchoolCap || count($doitac_dn) > $orbitBizCap);
 $hoatdong = $d->rawQuery("select ten$lang, photo from #_photo where type = ? and act <> ? and hienthi > 0 and photo <> '' order by stt, id asc", array('hoat-dong', 'photo_static'));
 
 /* 9. Cảm nhận khách hàng (chia 3 cột) */

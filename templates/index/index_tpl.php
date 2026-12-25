@@ -468,37 +468,39 @@ $ctaBtn = !empty($ctaStatic['mota' . $lang]) ? $ctaStatic['mota' . $lang] : 'Li�
                 </div>
 
                 <div class="orbit-nodes">
-                    <!-- Vòng trong: tự động chia đều góc theo số lượng -->
-                    <div class="orbit-track orbit-track--1">
+                    <?php
+                    $orbitRings = array(
+                        array('trackClass' => 'orbit-track--1', 'nodeClass' => 'orbit-r1', 'offset' => 0, 'items' => $doitac_truong_orbit),
+                        array('trackClass' => 'orbit-track--2', 'nodeClass' => 'orbit-r2', 'offset' => -75, 'items' => $doitac_dn_orbit),
+                    );
+                    foreach ($orbitRings as $ring) {
+                        $cntRing = max(1, count($ring['items']));
+                    ?>
+                    <div class="orbit-track <?= $ring['trackClass'] ?>">
                         <?php
-                        $cnt1 = max(1, count($doitac_truong));
-                        foreach ($doitac_truong as $idx => $dt) {
-                            $angle = round(($idx * 360) / $cnt1, 1);
+                        foreach ($ring['items'] as $idx => $dt) {
+                            $angle = round($ring['offset'] + ($idx * 360) / $cntRing, 1);
+                            $partnerLabel = htmlspecialchars($dt['ten' . $lang] ?? '', ENT_QUOTES, 'UTF-8', false);
                         ?>
-                        <div class="orbit-node orbit-r1" style="--a: <?= $angle ?>deg">
-                            <div class="orbit-badge" data-label="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
-                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" />
+                        <div class="orbit-node <?= $ring['nodeClass'] ?>" style="--a: <?= $angle ?>deg">
+                            <div class="orbit-badge" data-label="<?= $partnerLabel ?>">
+                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= $partnerLabel ?>" loading="lazy" />
                             </div>
                         </div>
                         <?php } ?>
                     </div>
-
-                    <!-- Vòng ngoài: tự động chia đều góc theo số lượng -->
-                    <div class="orbit-track orbit-track--2">
-                        <?php
-                        $cnt2 = max(1, count($doitac_dn));
-                        foreach ($doitac_dn as $idx => $dt) {
-                            $angle = round(-75 + ($idx * 360) / $cnt2, 1);
-                        ?>
-                        <div class="orbit-node orbit-r2" style="--a: <?= $angle ?>deg">
-                            <div class="orbit-badge" data-label="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>">
-                                <img src="<?= UPLOAD_PHOTO_L . $dt['photo'] ?>" onerror="this.src='assets/images/noimage.png';" alt="<?= htmlspecialchars($dt['ten' . $lang], ENT_QUOTES, 'UTF-8', false) ?>" />
-                            </div>
-                        </div>
-                        <?php } ?>
-                    </div>
+                    <?php } ?>
                 </div>
             </div>
+
+            <?php if ($partners_has_overflow) { ?>
+            <div class="orbit-more-wrap">
+                <button type="button" class="orbit-more-btn" id="open-partners-modal" aria-haspopup="dialog" aria-controls="partners-modal">
+                    <span>Xem tất cả <?= (int)$partners_total ?> đối tác</span>
+                    <span class="orbit-more-count"><?= count($doitac_truong) ?> Trường học · <?= count($doitac_dn) ?> Doanh nghiệp</span>
+                </button>
+            </div>
+            <?php } ?>
 
             <div class="logos-head logos-head--sub">
                 <h2 class="logos-title">Hoạt động &amp; đội ngũ <span class="text-gold">SOTA</span></h2>

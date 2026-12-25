@@ -1069,4 +1069,83 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // Partners Overflow Modal (filter & live search when > orbit cap)
+  const partnersModal = document.getElementById("partners-modal");
+  const openPartnersBtn = document.getElementById("open-partners-modal");
+  const closePartnersBtn = document.getElementById("close-partners-modal");
+  const partnersBackdrop = document.getElementById("partners-modal-backdrop");
+  if (partnersModal && openPartnersBtn) {
+    const partnerSearch = document.getElementById("partners-modal-search");
+    const partnerTabs = Array.from(
+      partnersModal.querySelectorAll("[data-partner-filter]"),
+    );
+    const partnerCards = Array.from(
+      partnersModal.querySelectorAll(".partner-grid-card"),
+    );
+    const partnerEmpty = document.getElementById("partners-modal-empty");
+    let activeGroup = "all";
+
+    const normalizeSearch = (str) =>
+      (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\u0111/g, "d")
+        .trim();
+
+    const cardSearchIndex = partnerCards.map((card) => ({
+      el: card,
+      group: card.dataset.partnerGroup || "all",
+      text: normalizeSearch(card.dataset.partnerName || card.textContent),
+    }));
+
+    const filterPartnerCards = () => {
+      const q = normalizeSearch(partnerSearch ? partnerSearch.value : "");
+      let visibleCount = 0;
+      cardSearchIndex.forEach((item) => {
+        const matchGroup = activeGroup === "all" || item.group === activeGroup;
+        const matchQuery = !q || item.text.includes(q);
+        const show = matchGroup && matchQuery;
+        item.el.hidden = !show;
+        if (show) visibleCount++;
+      });
+      if (partnerEmpty) partnerEmpty.hidden = visibleCount > 0;
+    };
+
+    const openPartnersModal = () => {
+      partnersModal.removeAttribute("hidden");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => partnerSearch?.focus(), 60);
+    };
+    const closePartnersModal = () => {
+      partnersModal.setAttribute("hidden", "");
+      document.body.style.overflow = "";
+    };
+
+    openPartnersBtn.addEventListener("click", openPartnersModal);
+    if (closePartnersBtn)
+      closePartnersBtn.addEventListener("click", closePartnersModal);
+    if (partnersBackdrop)
+      partnersBackdrop.addEventListener("click", closePartnersModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !partnersModal.hasAttribute("hidden")) {
+        closePartnersModal();
+      }
+    });
+    partnerTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeGroup = tab.dataset.partnerFilter || "all";
+        partnerTabs.forEach((t) => {
+          const isAct = t === tab;
+          t.classList.toggle("is-active", isAct);
+          t.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+        filterPartnerCards();
+      });
+    });
+    if (partnerSearch) {
+      partnerSearch.addEventListener("input", filterPartnerCards);
+    }
+  }
 });
